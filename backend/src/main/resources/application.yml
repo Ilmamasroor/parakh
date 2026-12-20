@@ -9,6 +9,11 @@ spring:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/parakh}
     username: ${DB_USER:parakh}
     password: ${DB_PASSWORD:parakh}
+    hikari:
+      maximum-pool-size: 5
+      max-lifetime: 240000
+      idle-timeout: 120000
+      keepalive-time: 60000
   jpa:
     hibernate:
       ddl-auto: validate      # Flyway owns the schema
