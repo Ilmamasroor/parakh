@@ -11,6 +11,7 @@ spring:
     password: ${DB_PASSWORD:parakh}
     hikari:
       maximum-pool-size: 5
+      minimum-idle: 1
       max-lifetime: 240000
       idle-timeout: 120000
       keepalive-time: 60000
