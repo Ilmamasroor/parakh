@@ -24,8 +24,24 @@ All files are UTF-8 CSV with a header row. Codes must match "Shared codes" in `d
 `backend/.../seed/DataSeeder.java` loads these files when the backend starts:
 - A table that already has rows is skipped, so restarting is safe.
 - A missing or header-only file is skipped.
-- Bad rows are skipped and the first 5 errors are logged with their line numbers.
+- Bad rows are skipped and the first 5 errors are logged with their line numbers, plus a count of the rest.
+- An unknown code (specialty, procedure, facility_id) fails that row with a clear message; nothing is stored as NULL.
+- An unknown specialty code inside a facility's `specialties` list is logged as a warning; the facility still loads without that link.
 
-To reload a table after changing its CSV, run `TRUNCATE <table> CASCADE;` in the Neon SQL editor and restart the backend. Load order: specialties → procedures → facilities → benchmark_rates → service_prices → doctors.
+## Reloading a table
+The seeder only fills **empty** tables. To reload one after changing its CSV, empty it with plain `DELETE` in the Neon SQL editor and restart the backend. Never use `TRUNCATE ... CASCADE`: it silently empties every table that points to this one, including users, estimates, plans and bill checks.
+
+Delete child tables before their parents, and only the ones you need:
+
+| To reload | Run, in this order |
+| --- | --- |
+| doctors | `DELETE FROM doctors;` |
+| service_prices | `DELETE FROM service_prices;` |
+| benchmark_rates | `DELETE FROM benchmark_rates;` |
+| facilities | `DELETE FROM doctors; DELETE FROM service_prices; DELETE FROM facility_specialties; DELETE FROM facilities;` |
+
+If a `DELETE` fails with a foreign-key error, real app data (users, estimates, bill checks) still points at those rows. Stop and ask Ilma; don't force it.
+
+Load order: specialties → procedures → facilities → benchmark_rates → service_prices → doctors.
 
 Values: booleans `true/false`, money as whole rupees with no commas, codes exactly as in Shared codes.
