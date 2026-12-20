@@ -1,5 +1,5 @@
-﻿procedure_code,scheme,rate_inr,source_name,source_url,source_year
-CONSULT_GENMED,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
+procedure_code,scheme,rate_inr,source_name,source_url,source_year
+CONSULT_GENMED,CGHS,350,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 CONSULT_GENMED,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 CONSULT_ORTHO,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 CONSULT_ORTHO,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
@@ -15,7 +15,7 @@ CONSULT_OPHTH,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/Writ
 CONSULT_OPHTH,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 CONSULT_DERM,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 CONSULT_DERM,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
-CBC,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
+CBC,CGHS,270,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 CBC,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 LFT,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 LFT,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
@@ -25,11 +25,11 @@ LIPID,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadDat
 LIPID,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 HBA1C,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 HBA1C,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
-XRAY_CHEST,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
+XRAY_CHEST,CGHS,207,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 XRAY_CHEST,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 XRAY_KNEE,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 XRAY_KNEE,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
-ECG,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
+ECG,CGHS,158,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 ECG,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 ECHO,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 ECHO,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
@@ -37,15 +37,15 @@ USG_ABDOMEN,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteR
 USG_ABDOMEN,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 CT_HEAD,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 CT_HEAD,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
-MRI_KNEE,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
+MRI_KNEE,CGHS,2700,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 MRI_KNEE,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 MRI_BRAIN,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 MRI_BRAIN,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
-NORMAL_DELIVERY,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
+NORMAL_DELIVERY,CGHS,31500,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 NORMAL_DELIVERY,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
-C_SECTION,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
+C_SECTION,CGHS,47700,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 C_SECTION,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
-CATARACT,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
+CATARACT,CGHS,15300,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 CATARACT,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 APPENDECTOMY,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 APPENDECTOMY,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
@@ -55,11 +55,11 @@ GALLBLADDER_LAP,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/Wr
 GALLBLADDER_LAP,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 TONSILLECTOMY,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 TONSILLECTOMY,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
-KNEE_REPLACEMENT,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
+KNEE_REPLACEMENT,CGHS,136800,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 KNEE_REPLACEMENT,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 ANGIOGRAPHY,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 ANGIOGRAPHY,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
-ANGIOPLASTY,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
+ANGIOPLASTY,CGHS,87300,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 ANGIOPLASTY,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 DIALYSIS_SESSION,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 DIALYSIS_SESSION,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021

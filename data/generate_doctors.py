@@ -1,4 +1,5 @@
-﻿import csv, random
+﻿import csv
+import random
 
 random.seed(42)
 
@@ -15,19 +16,23 @@ rows = []
 doctor_id = 1
 
 for facility in facilities:
-    if facility.get("type", "").upper() != "HOSPITAL":
+    if facility["type"].upper() not in ("HOSPITAL", "CLINIC"):
         continue
 
-    specialties = [s.strip() for s in facility.get("specialties", "").split(",") if s.strip()]
-    if not specialties:
-        specialties = ["General Medicine"]
+    specialties = [
+        s.strip() for s in facility.get("specialties", "").split(";")
+        if s.strip()
+    ]
 
-    for _ in range(random.randint(2, 4)):
+    if not specialties:
+        continue
+
+    for specialty in specialties[:4]:
         rows.append({
-            "id": f"D{doctor_id:04d}",
-            "facility_id": facility["id"],
+            "id": doctor_id,
+            "facility_id": int(facility["id"]),
             "name": f"Dr. {random.choice(first_names)} {random.choice(last_names)}",
-            "specialty": random.choice(specialties),
+            "specialty": specialty,
             "qualification": random.choice(qualifications),
             "opd_days": random.choice(days),
             "opd_time": random.choice(times),
@@ -44,4 +49,4 @@ with open("data/doctors.csv", "w", encoding="utf-8-sig", newline="") as f:
     writer.writeheader()
     writer.writerows(rows)
 
-print(f"Created {len(rows)} synthetic doctor records.")
+print(f"Created {len(rows)} synthetic doctors.")

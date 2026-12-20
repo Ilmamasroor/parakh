@@ -1,4 +1,5 @@
-﻿import csv, random
+﻿import csv
+import random
 
 random.seed(42)
 
@@ -27,7 +28,7 @@ for i in range(150):
     mid = (low + high) / 2
 
     actual = round(mid * random.uniform(0.85, 1.15))
-    city_tier = "TIER_2" if facility["city"] == "Bhopal" else "TIER_3"
+    city_tier = 2 if facility["city"] == "Bhopal" else 3
 
     rows.append({
         "procedure_code": item["procedure_code"],

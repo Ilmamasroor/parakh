@@ -7,24 +7,31 @@ All generated demo records are synthetic unless explicitly stated otherwise.
 
 ## Files and record counts
 
-| File | Records | Description |
+| File | Records / Status | Description |
 |---|---:|---|
 | facilities.csv | 446 | OpenStreetMap facility records from Bhopal, Vidisha and Sehore |
-| doctors.csv | 946 | Synthetic doctor profiles; 2–4 per hospital |
+| doctors.csv | 1,268 | Synthetic doctor profiles linked to facilities and specialty codes |
 | procedures.csv | 32 | Shared procedure codes with English and Hindi names |
 | specialties.csv | 14 | Shared medical specialty codes |
-| benchmark_rates.csv | 64 | CGHS and PM-JAY reference entries; rates currently marked not found pending verification |
+| benchmark_rates.csv | 64 | 10 CGHS rates populated; PM-JAY rates pending verification |
 | service_prices.csv | 4,460 | Synthetic indicative service price ranges |
 | seed_reviews.csv | 150 | Synthetic demo cost feedback records |
+| cost_quantiles.csv | Fatima, Mon 6 PM | Exported by ml/cost_model.ipynb |
+| metrics.json | Fatima, Mon 6 PM | Exported by ml/cost_model.ipynb |
 
 ## Data sources and limitations
 
 - Facilities: OpenStreetMap data exported using Overpass Turbo.
+- Facility IDs: Converted to sequential numeric IDs to match the database BIGINT identifiers. Related doctor and service-price records use these IDs.
+- Facility categories: Assigned using facility-name-based rules for demo purposes. These classifications are preliminary and not independently verified.
+- PM-JAY: Some facilities have a synthetic PM-JAY flag for demo testing. These flags do not represent verified government empanelment.
 - Doctors: Fully synthetic names, qualifications, OPD schedules and consultation fees. Not real doctor listings.
+- Doctor specialties: Assigned using the specialty codes defined in specialties.csv. Multiple facility specialties are separated by semicolons.
 - Procedures and specialties: Project shared codes.
 - Benchmark rates: Reference links are included in benchmark_rates.csv. Exact procedure-level rates have not yet been verified. No official rate is claimed.
 - Service prices: Synthetic estimates generated for demo and testing. They are not actual hospital quotations.
 - Reviews: Synthetic records for testing only. They are not genuine patient reviews.
+- City tiers: Bhopal is represented as Tier 2; Vidisha and Sehore as Tier 3.
 
 ## Synthetic pricing assumptions
 
@@ -50,13 +57,14 @@ Random price variation: approximately ±15%.
 
 ## Important facility limitations
 
-Facility category is currently set to PRIVATE_STANDARD where category could not be verified.
-PM-JAY empanelment is not verified; false values must not be interpreted as confirmed non-empanelment.
+Facility categories are preliminary name-based demo classifications and require verification.
+PM-JAY flags are synthetic placeholders and must not be interpreted as actual empanelment or non-empanelment.
 Emergency availability flags are preliminary placeholders and require verification before real-world use.
 
 ## Generation scripts
 
-The following scripts generate synthetic demo data:
+The following scripts generate or prepare demo data:
+- prepare_facility_data.py
 - generate_doctors.py
 - generate_service_prices.py
 - generate_reviews.py
@@ -65,4 +73,4 @@ Run them from the project root using Python.
 
 ## Safety
 
-Do not present synthetic doctors, prices, reviews or unverified facility details as verified real-world information. All indicative prices must be labelled as estimates.
+Do not present synthetic doctors, prices, reviews, PM-JAY flags or unverified facility details as verified real-world information. All indicative prices must be labelled as estimates.
