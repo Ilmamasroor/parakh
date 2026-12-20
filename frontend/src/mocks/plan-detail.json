@@ -1,0 +1,57 @@
+{
+  "id": 7,
+  "title": "Papa's knee surgery",
+  "budget": 214100,
+  "spent": 18500,
+  "estimateId": 301,
+  "items": [
+    {
+      "id": 1,
+      "title": "Orthopedic consultation",
+      "dueDate": "2026-12-23",
+      "done": true
+    },
+    {
+      "id": 2,
+      "title": "MRI knee",
+      "dueDate": "2026-12-24",
+      "done": true
+    },
+    {
+      "id": 3,
+      "title": "Knee replacement surgery",
+      "dueDate": "2026-12-28",
+      "done": false
+    },
+    {
+      "id": 4,
+      "title": "Follow-up visit",
+      "dueDate": "2027-01-11",
+      "done": false
+    }
+  ],
+  "expenses": [
+    {
+      "id": 3,
+      "category": "TEST",
+      "amount": 9500,
+      "spentOn": "2026-12-24",
+      "note": "MRI"
+    },
+    {
+      "id": 4,
+      "category": "TRAVEL",
+      "amount": 9000,
+      "spentOn": "2026-12-24",
+      "note": "Bus + stay"
+    }
+  ],
+  "reminders": [
+    {
+      "id": 2,
+      "title": "Fasting before surgery",
+      "remindAt": "2026-12-27T22:00:00+05:30",
+      "done": false
+    }
+  ]
+}

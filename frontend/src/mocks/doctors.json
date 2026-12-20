@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "id": 5,
+      "name": "Dr. A. Sharma (sample)",
+      "specialty": "ORTHO",
+      "qualification": "MS Ortho",
+      "facilityId": 41,
+      "facilityName": "District Hospital Vidisha",
+      "distanceKm": 1.2,
+      "opdDays": "Mon,Wed,Fri",
+      "opdTime": "10:00-14:00",
+      "consultFee": 300,
+      "languages": "Hindi, English",
+      "synthetic": true
+    },
+    {
+      "id": 9,
+      "name": "Dr. R. Khan (sample)",
+      "specialty": "ORTHO",
+      "qualification": "MS Ortho",
+      "facilityId": 57,
+      "facilityName": "Sample Ortho Care Hospital",
+      "distanceKm": 54.0,
+      "opdDays": "Tue,Thu,Sat",
+      "opdTime": "11:00-16:00",
+      "consultFee": 700,
+      "languages": "Hindi, Urdu, English",
+      "synthetic": true
+    }
+  ],
+  "page": 0,
+  "size": 20,
+  "total": 2
+}

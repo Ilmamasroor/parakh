@@ -1,0 +1,11 @@
+{
+  "token": "mock-token",
+  "expiresIn": 86400,
+  "user": {
+    "id": 12,
+    "email": "patient@demo.local",
+    "role": "PATIENT",
+    "language": "hi",
+    "facilityId": null
+  }
+}

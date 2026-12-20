@@ -1,0 +1,109 @@
+{
+  "results": [
+    {
+      "rank": 1,
+      "facilityId": 41,
+      "name": "District Hospital Vidisha",
+      "score": 0.82,
+      "cost": {
+        "low": 60000,
+        "mid": 75000,
+        "high": 90000,
+        "confidence": "HIGH",
+        "method": "ML",
+        "label": "Indicative estimate",
+        "sources": [
+          {
+            "name": "CGHS rates",
+            "year": 2024,
+            "url": "..."
+          },
+          {
+            "name": "PM-JAY HBP package",
+            "year": 2024,
+            "url": "..."
+          },
+          {
+            "name": "Synthetic hospital prices",
+            "year": 2026,
+            "url": null
+          }
+        ]
+      },
+      "distanceKm": 1.2,
+      "pmjayEmpanelled": true,
+      "rating": 3.6,
+      "reason": "Lowest cost and accepts PM-JAY"
+    },
+    {
+      "rank": 2,
+      "facilityId": 63,
+      "name": "Sample Lake City Hospital",
+      "score": 0.64,
+      "cost": {
+        "low": 180000,
+        "mid": 220000,
+        "high": 260000,
+        "confidence": "MEDIUM",
+        "method": "ML",
+        "label": "Indicative estimate",
+        "sources": [
+          {
+            "name": "CGHS rates",
+            "year": 2024,
+            "url": "..."
+          },
+          {
+            "name": "PM-JAY HBP package",
+            "year": 2024,
+            "url": "..."
+          },
+          {
+            "name": "Synthetic hospital prices",
+            "year": 2026,
+            "url": null
+          }
+        ]
+      },
+      "distanceKm": 56.5,
+      "pmjayEmpanelled": true,
+      "rating": 4.4,
+      "reason": "Highest rating and accepts PM-JAY"
+    },
+    {
+      "rank": 3,
+      "facilityId": 57,
+      "name": "Sample Ortho Care Hospital",
+      "score": 0.51,
+      "cost": {
+        "low": 150000,
+        "mid": 190000,
+        "high": 230000,
+        "confidence": "MEDIUM",
+        "method": "ML",
+        "label": "Indicative estimate",
+        "sources": [
+          {
+            "name": "CGHS rates",
+            "year": 2024,
+            "url": "..."
+          },
+          {
+            "name": "PM-JAY HBP package",
+            "year": 2024,
+            "url": "..."
+          },
+          {
+            "name": "Synthetic hospital prices",
+            "year": 2026,
+            "url": null
+          }
+        ]
+      },
+      "distanceKm": 54.0,
+      "pmjayEmpanelled": false,
+      "rating": 4.1,
+      "reason": "Good rating but no PM-JAY"
+    }
+  ]
+}

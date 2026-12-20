@@ -1,0 +1,33 @@
+code,name_en,name_hi,specialty,type,typical_stay_days
+CONSULT_GENMED,General physician consultation,सामान्य चिकित्सक परामर्श,GENMED,CONSULT,0
+CONSULT_ORTHO,Orthopedic consultation,हड्डी रोग परामर्श,ORTHO,CONSULT,0
+CONSULT_CARDIO,Cardiology consultation,हृदय रोग परामर्श,CARDIO,CONSULT,0
+CONSULT_OBGYN,Gynecology consultation,स्त्री रोग परामर्श,OBGYN,CONSULT,0
+CONSULT_PEDS,Pediatric consultation,बाल रोग परामर्श,PEDS,CONSULT,0
+CONSULT_ENT,ENT consultation,"नाक, कान, गला परामर्श",ENT,CONSULT,0
+CONSULT_OPHTH,Eye consultation,नेत्र परामर्श,OPHTH,CONSULT,0
+CONSULT_DERM,Skin consultation,त्वचा रोग परामर्श,DERM,CONSULT,0
+CBC,Complete blood count,संपूर्ण रक्त गणना (CBC),DIAG,TEST,0
+LFT,Liver function test,लिवर फंक्शन टेस्ट,DIAG,TEST,0
+KFT,Kidney function test,किडनी फंक्शन टेस्ट,DIAG,TEST,0
+LIPID,Lipid profile,लिपिड प्रोफाइल,DIAG,TEST,0
+HBA1C,HbA1c (diabetes),HbA1c (मधुमेह जाँच),DIAG,TEST,0
+XRAY_CHEST,Chest X-ray,छाती का एक्स-रे,DIAG,TEST,0
+XRAY_KNEE,Knee X-ray,घुटने का एक्स-रे,DIAG,TEST,0
+ECG,ECG,ईसीजी,CARDIO,TEST,0
+ECHO,Echocardiography,इकोकार्डियोग्राफी,CARDIO,TEST,0
+USG_ABDOMEN,"Ultrasound, abdomen",पेट का अल्ट्रासाउंड,DIAG,TEST,0
+CT_HEAD,"CT scan, head",सिर का सीटी स्कैन,DIAG,TEST,0
+MRI_KNEE,"MRI, knee",घुटने का एमआरआई,DIAG,TEST,0
+MRI_BRAIN,"MRI, brain",मस्तिष्क का एमआरआई,DIAG,TEST,0
+NORMAL_DELIVERY,Normal delivery,सामान्य प्रसव,OBGYN,PROCEDURE,2
+C_SECTION,Caesarean section,सिज़ेरियन प्रसव,OBGYN,PROCEDURE,4
+CATARACT,Cataract surgery (one eye),मोतियाबिंद ऑपरेशन (एक आँख),OPHTH,PROCEDURE,0
+APPENDECTOMY,Appendix removal,अपेंडिक्स ऑपरेशन,GENSURG,PROCEDURE,3
+HERNIA_REPAIR,Hernia repair,हर्निया ऑपरेशन,GENSURG,PROCEDURE,2
+GALLBLADDER_LAP,Gallbladder removal (laparoscopic),पित्ताशय ऑपरेशन (लेप्रोस्कोपिक),GENSURG,PROCEDURE,2
+TONSILLECTOMY,Tonsil removal,टॉन्सिल ऑपरेशन,ENT,PROCEDURE,1
+KNEE_REPLACEMENT,Knee replacement (one knee),घुटना प्रत्यारोपण (एक घुटना),ORTHO,PROCEDURE,5
+ANGIOGRAPHY,Coronary angiography,कोरोनरी एंजियोग्राफी,CARDIO,PROCEDURE,1
+ANGIOPLASTY,Angioplasty with one stent,एंजियोप्लास्टी (एक स्टेंट),CARDIO,PROCEDURE,3
+DIALYSIS_SESSION,"Dialysis, one session",डायलिसिस (एक सत्र),NEPHRO,PROCEDURE,0

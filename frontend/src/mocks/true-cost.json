@@ -1,0 +1,28 @@
+{
+  "treatmentMid": 200000,
+  "lines": [
+    {
+      "name": "Travel",
+      "amount": 3600,
+      "formula": "60 km × ₹10/km × 2 × 3 trips × 2 people"
+    },
+    {
+      "name": "Attendant stay and food",
+      "amount": 6000,
+      "formula": "5 days × ₹1,200"
+    },
+    {
+      "name": "Lost wages",
+      "amount": 4500,
+      "formula": "(5 + 5) days × ₹450"
+    }
+  ],
+  "trueTotal": 214100,
+  "pmjay": {
+    "eligible": true,
+    "coveredUpTo": 80000,
+    "outOfPocketLow": 24000,
+    "outOfPocketHigh": 40000,
+    "note": "Only at PM-JAY empanelled hospitals; check with the Ayushman Mitra."
+  }
+}

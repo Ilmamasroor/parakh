@@ -1,0 +1,15 @@
+code,name_en,name_hi
+GENMED,General medicine,सामान्य चिकित्सा
+ORTHO,Orthopedics,हड्डी रोग
+CARDIO,Cardiology,हृदय रोग
+OBGYN,Obstetrics and gynecology,स्त्री एवं प्रसूति रोग
+PEDS,Pediatrics,बाल रोग
+ENT,"Ear, nose and throat","नाक, कान, गला"
+OPHTH,Ophthalmology,नेत्र रोग
+DERM,Dermatology,त्वचा रोग
+NEURO,Neurology,तंत्रिका रोग
+NEPHRO,Nephrology,गुर्दा रोग
+GENSURG,General surgery,सामान्य सर्जरी
+PSYCH,Psychiatry,मानसिक स्वास्थ्य
+DIAG,Diagnostics (lab and imaging),जाँच केंद्र
+EMERG,Emergency,आपातकालीन

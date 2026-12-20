@@ -1,0 +1,28 @@
+{
+  "modelVersion": "sklearn-gbr-2026-12-21",
+  "method": "ML",
+  "trainingRows": 4120,
+  "maeMedian": 6300,
+  "intervalCoverage": 0.81,
+  "trackRecord": {
+    "reviews": 150,
+    "withinRangeRate": 0.79,
+    "byConfidence": [
+      {
+        "confidence": "HIGH",
+        "reviews": 48,
+        "withinRangeRate": 0.9
+      },
+      {
+        "confidence": "MEDIUM",
+        "reviews": 70,
+        "withinRangeRate": 0.77
+      },
+      {
+        "confidence": "LOW",
+        "reviews": 32,
+        "withinRangeRate": 0.59
+      }
+    ]
+  }
+}

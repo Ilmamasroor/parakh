@@ -1,0 +1,15 @@
+{
+  "chainValid": true,
+  "items": [
+    {
+      "id": 55,
+      "action": "UPDATE",
+      "entity": "service_price",
+      "entityId": 912,
+      "by": "admin@demo.local",
+      "at": "2026-12-21T15:40:00+05:30",
+      "hash": "(sha-256)",
+      "prevHash": "(sha-256)"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "sessionId": 88,
+  "emergency": false,
+  "fallback": false,
+  "reply": "घुटने के लगातार दर्द के लिए हड्डी रोग विशेषज्ञ (Orthopedics) से मिलें। यह निदान नहीं है। कृपया किसी योग्य डॉक्टर से परामर्श करें।",
+  "specialties": [
+    {
+      "code": "ORTHO",
+      "name": "हड्डी रोग (Orthopedics)"
+    }
+  ],
+  "suggestedActions": [
+    "FIND_FACILITIES",
+    "ESTIMATE_COST"
+  ]
+}

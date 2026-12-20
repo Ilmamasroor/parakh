@@ -1,0 +1,16 @@
+{
+  "sessionId": 88,
+  "emergency": true,
+  "fallback": false,
+  "reply": "This may be an emergency. Call 108 now.",
+  "callNumber": "108",
+  "nearestEmergency": [
+    {
+      "id": 41,
+      "name": "District Hospital Vidisha",
+      "distanceKm": 1.2,
+      "lat": 23.525,
+      "lng": 77.808
+    }
+  ]
+}

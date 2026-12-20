@@ -1,0 +1,64 @@
+// Types match the API contract in /docs/design-pack.md. Change the contract first, then these.
+export type Confidence = 'LOW' | 'MEDIUM' | 'HIGH'
+export type Method = 'ML' | 'STATISTICAL'
+export type HospitalCategory = 'GOVT' | 'TRUST' | 'PRIVATE_STANDARD' | 'PRIVATE_PREMIUM'
+export type RoomCategory = 'NA' | 'GENERAL' | 'SEMI_PRIVATE' | 'PRIVATE'
+export type BillStatus = 'FAIR' | 'HIGH' | 'VERY_HIGH' | 'UNKNOWN'
+
+export interface Source { name: string; year: number | null; url: string | null }
+export interface Cost {
+  low: number; mid: number; high: number
+  confidence: Confidence; method: Method
+  label: string; sources: Source[]
+}
+export interface Page<T> { items: T[]; page: number; size: number; total: number }
+
+export interface Facility {
+  id: number; name: string; type: 'HOSPITAL' | 'CLINIC' | 'DIAGNOSTIC'; category: HospitalCategory
+  city: string; lat: number; lng: number; distanceKm?: number
+  specialties: string[]; pmjayEmpanelled: boolean; pmjaySynthetic: boolean
+  hasEmergency: boolean; rating: number | null; source: string
+  priceLow?: number; priceHigh?: number
+}
+export interface Doctor {
+  id: number; name: string; specialty: string; qualification: string
+  facilityId: number; facilityName: string; distanceKm?: number
+  opdDays: string; opdTime: string; consultFee: number; languages: string; synthetic: boolean
+}
+export interface AssistantReply {
+  sessionId: number; emergency: boolean; fallback: boolean; reply: string
+  specialties?: { code: string; name: string }[]
+  suggestedActions?: string[]
+  callNumber?: string
+  nearestEmergency?: { id: number; name: string; distanceKm: number; lat: number; lng: number }[]
+}
+export interface Estimate {
+  id: number; procedure: { code: string; name: string }; cost: Cost
+  items: { name: string; low: number; high: number }[]; fallback: boolean
+}
+export interface TrueCost {
+  treatmentMid: number
+  lines: { name: string; amount: number; formula: string }[]
+  trueTotal: number
+  pmjay: { eligible: boolean; coveredUpTo: number; outOfPocketLow: number; outOfPocketHigh: number; note: string }
+}
+export interface TrackRecord {
+  procedureCode: string; reviews: number; withinRangeRate: number | null
+  medianErrorPct: number | null; avgRating: number | null; includesSynthetic: boolean
+  byConfidence: { confidence: Confidence; reviews: number; withinRangeRate: number | null }[]
+}
+export interface BillCheckItem {
+  text: string; amount: number; matchedCode: string | null; matchedName: string | null
+  benchmarkLow: number | null; benchmarkHigh: number | null; status: BillStatus; question: string | null
+}
+export interface BillCheck {
+  id: number; totalBilled: number; fallback: boolean; items: BillCheckItem[]
+  summary: { fair: number; high: number; veryHigh: number; unknown: number; possibleExtra: number }
+}
+export interface Plan {
+  id: number; title: string; budget: number; spent: number; estimateId: number | null
+  items?: { id: number; title: string; dueDate: string | null; done: boolean }[]
+  expenses?: { id: number; category: string; amount: number; spentOn: string; note: string | null }[]
+  reminders?: { id: number; title: string; remindAt: string; done: boolean }[]
+}
+export interface ApiErrorBody { error: { code: string; message: string; field?: string } }

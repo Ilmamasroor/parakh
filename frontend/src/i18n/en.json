@@ -1,0 +1,11 @@
+{
+  "app": { "name": "Parakh", "tagline": "Right hospital, right price, no surprises" },
+  "nav": { "home": "Home", "assistant": "Ask", "discover": "Find care", "estimate": "Cost", "billCheck": "Check bill", "plans": "My plans", "profile": "Profile" },
+  "home": { "search": "Describe your problem…", "forYou": "For you" },
+  "emergency": { "title": "This may be an emergency", "call": "Call 108 now", "nearest": "Nearest emergency hospitals" },
+  "cost": { "indicative": "Indicative estimate", "confidence": "Confidence", "sources": "Sources", "LOW": "Low", "MEDIUM": "Medium", "HIGH": "High", "statistical": "Statistical estimate" },
+  "bill": { "FAIR": "Fair", "HIGH": "High", "VERY_HIGH": "Very high", "UNKNOWN": "No match" },
+  "common": { "loading": "Loading…", "error": "Something went wrong. Please try again.", "empty": "Nothing here yet.", "sampleData": "Sample data", "notDiagnosis": "This is not a diagnosis. Please consult a qualified doctor." },
+  "todo": "Screen to build",
+  "owner": "Owner"
+}

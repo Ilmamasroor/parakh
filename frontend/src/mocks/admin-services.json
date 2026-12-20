@@ -1,0 +1,11 @@
+[
+  {
+    "id": 912,
+    "procedureCode": "MRI_KNEE",
+    "roomCategory": "NA",
+    "priceLow": 6000,
+    "priceHigh": 7500,
+    "available": true,
+    "updatedAt": "2026-12-21T15:40:00+05:30"
+  }
+]

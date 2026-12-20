@@ -1,0 +1,258 @@
+[
+  {
+    "code": "CONSULT_GENMED",
+    "nameEn": "General physician consultation",
+    "nameHi": "सामान्य चिकित्सक परामर्श",
+    "specialty": "GENMED",
+    "type": "CONSULT",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "CONSULT_ORTHO",
+    "nameEn": "Orthopedic consultation",
+    "nameHi": "हड्डी रोग परामर्श",
+    "specialty": "ORTHO",
+    "type": "CONSULT",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "CONSULT_CARDIO",
+    "nameEn": "Cardiology consultation",
+    "nameHi": "हृदय रोग परामर्श",
+    "specialty": "CARDIO",
+    "type": "CONSULT",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "CONSULT_OBGYN",
+    "nameEn": "Gynecology consultation",
+    "nameHi": "स्त्री रोग परामर्श",
+    "specialty": "OBGYN",
+    "type": "CONSULT",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "CONSULT_PEDS",
+    "nameEn": "Pediatric consultation",
+    "nameHi": "बाल रोग परामर्श",
+    "specialty": "PEDS",
+    "type": "CONSULT",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "CONSULT_ENT",
+    "nameEn": "ENT consultation",
+    "nameHi": "नाक, कान, गला परामर्श",
+    "specialty": "ENT",
+    "type": "CONSULT",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "CONSULT_OPHTH",
+    "nameEn": "Eye consultation",
+    "nameHi": "नेत्र परामर्श",
+    "specialty": "OPHTH",
+    "type": "CONSULT",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "CONSULT_DERM",
+    "nameEn": "Skin consultation",
+    "nameHi": "त्वचा रोग परामर्श",
+    "specialty": "DERM",
+    "type": "CONSULT",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "CBC",
+    "nameEn": "Complete blood count",
+    "nameHi": "संपूर्ण रक्त गणना (CBC)",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "LFT",
+    "nameEn": "Liver function test",
+    "nameHi": "लिवर फंक्शन टेस्ट",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "KFT",
+    "nameEn": "Kidney function test",
+    "nameHi": "किडनी फंक्शन टेस्ट",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "LIPID",
+    "nameEn": "Lipid profile",
+    "nameHi": "लिपिड प्रोफाइल",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "HBA1C",
+    "nameEn": "HbA1c (diabetes)",
+    "nameHi": "HbA1c (मधुमेह जाँच)",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "XRAY_CHEST",
+    "nameEn": "Chest X-ray",
+    "nameHi": "छाती का एक्स-रे",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "XRAY_KNEE",
+    "nameEn": "Knee X-ray",
+    "nameHi": "घुटने का एक्स-रे",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "ECG",
+    "nameEn": "ECG",
+    "nameHi": "ईसीजी",
+    "specialty": "CARDIO",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "ECHO",
+    "nameEn": "Echocardiography",
+    "nameHi": "इकोकार्डियोग्राफी",
+    "specialty": "CARDIO",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "USG_ABDOMEN",
+    "nameEn": "Ultrasound, abdomen",
+    "nameHi": "पेट का अल्ट्रासाउंड",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "CT_HEAD",
+    "nameEn": "CT scan, head",
+    "nameHi": "सिर का सीटी स्कैन",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "MRI_KNEE",
+    "nameEn": "MRI, knee",
+    "nameHi": "घुटने का एमआरआई",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "MRI_BRAIN",
+    "nameEn": "MRI, brain",
+    "nameHi": "मस्तिष्क का एमआरआई",
+    "specialty": "DIAG",
+    "type": "TEST",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "NORMAL_DELIVERY",
+    "nameEn": "Normal delivery",
+    "nameHi": "सामान्य प्रसव",
+    "specialty": "OBGYN",
+    "type": "PROCEDURE",
+    "typicalStayDays": 2
+  },
+  {
+    "code": "C_SECTION",
+    "nameEn": "Caesarean section",
+    "nameHi": "सिज़ेरियन प्रसव",
+    "specialty": "OBGYN",
+    "type": "PROCEDURE",
+    "typicalStayDays": 4
+  },
+  {
+    "code": "CATARACT",
+    "nameEn": "Cataract surgery (one eye)",
+    "nameHi": "मोतियाबिंद ऑपरेशन (एक आँख)",
+    "specialty": "OPHTH",
+    "type": "PROCEDURE",
+    "typicalStayDays": 0
+  },
+  {
+    "code": "APPENDECTOMY",
+    "nameEn": "Appendix removal",
+    "nameHi": "अपेंडिक्स ऑपरेशन",
+    "specialty": "GENSURG",
+    "type": "PROCEDURE",
+    "typicalStayDays": 3
+  },
+  {
+    "code": "HERNIA_REPAIR",
+    "nameEn": "Hernia repair",
+    "nameHi": "हर्निया ऑपरेशन",
+    "specialty": "GENSURG",
+    "type": "PROCEDURE",
+    "typicalStayDays": 2
+  },
+  {
+    "code": "GALLBLADDER_LAP",
+    "nameEn": "Gallbladder removal (laparoscopic)",
+    "nameHi": "पित्ताशय ऑपरेशन (लेप्रोस्कोपिक)",
+    "specialty": "GENSURG",
+    "type": "PROCEDURE",
+    "typicalStayDays": 2
+  },
+  {
+    "code": "TONSILLECTOMY",
+    "nameEn": "Tonsil removal",
+    "nameHi": "टॉन्सिल ऑपरेशन",
+    "specialty": "ENT",
+    "type": "PROCEDURE",
+    "typicalStayDays": 1
+  },
+  {
+    "code": "KNEE_REPLACEMENT",
+    "nameEn": "Knee replacement (one knee)",
+    "nameHi": "घुटना प्रत्यारोपण (एक घुटना)",
+    "specialty": "ORTHO",
+    "type": "PROCEDURE",
+    "typicalStayDays": 5
+  },
+  {
+    "code": "ANGIOGRAPHY",
+    "nameEn": "Coronary angiography",
+    "nameHi": "कोरोनरी एंजियोग्राफी",
+    "specialty": "CARDIO",
+    "type": "PROCEDURE",
+    "typicalStayDays": 1
+  },
+  {
+    "code": "ANGIOPLASTY",
+    "nameEn": "Angioplasty with one stent",
+    "nameHi": "एंजियोप्लास्टी (एक स्टेंट)",
+    "specialty": "CARDIO",
+    "type": "PROCEDURE",
+    "typicalStayDays": 3
+  },
+  {
+    "code": "DIALYSIS_SESSION",
+    "nameEn": "Dialysis, one session",
+    "nameHi": "डायलिसिस (एक सत्र)",
+    "specialty": "NEPHRO",
+    "type": "PROCEDURE",
+    "typicalStayDays": 0
+  }
+]

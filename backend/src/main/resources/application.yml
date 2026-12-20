@@ -1,0 +1,38 @@
+# All secrets come from environment variables. Never put real values here.
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: parakh
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/parakh}
+    username: ${DB_USER:parakh}
+    password: ${DB_PASSWORD:parakh}
+  jpa:
+    hibernate:
+      ddl-auto: validate      # Flyway owns the schema
+    open-in-view: false
+  flyway:
+    enabled: true
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=5000,expireAfterWrite=24h
+  ai:
+    openai:
+      base-url: https://api.groq.com/openai
+      api-key: ${GROQ_API_KEY:missing}
+      chat:
+        options:
+          model: ${GROQ_MODEL:set-in-env}
+          temperature: 0.2
+
+app:
+  cors-origin: ${CORS_ORIGIN:http://localhost:5173}
+  jwt-secret: ${JWT_SECRET:change-me-in-env-at-least-32-characters}
+  data-dir: ${DATA_DIR:../data}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

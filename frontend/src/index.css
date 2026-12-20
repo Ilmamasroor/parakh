@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0F766E;
+  --color-accent: #F59E0B;
+  --color-danger: #DC2626;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body { @apply bg-slate-50 text-slate-900 font-sans; }
+button, a { min-height: 44px; }

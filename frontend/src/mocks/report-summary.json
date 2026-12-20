@@ -1,0 +1,16 @@
+{
+  "summary": "This sample report checks blood sugar and cholesterol. Two values are outside the printed normal range.",
+  "valuesOutsideRange": [
+    {
+      "test": "HbA1c",
+      "value": "7.1 %",
+      "normalRange": "4.0–5.6 %"
+    },
+    {
+      "test": "LDL cholesterol",
+      "value": "162 mg/dL",
+      "normalRange": "< 100 mg/dL"
+    }
+  ],
+  "disclaimer": "This is not a diagnosis. Discuss these results with your doctor."
+}

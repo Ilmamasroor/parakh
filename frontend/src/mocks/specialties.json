@@ -1,0 +1,72 @@
+[
+  {
+    "code": "GENMED",
+    "nameEn": "General medicine",
+    "nameHi": "सामान्य चिकित्सा"
+  },
+  {
+    "code": "ORTHO",
+    "nameEn": "Orthopedics",
+    "nameHi": "हड्डी रोग"
+  },
+  {
+    "code": "CARDIO",
+    "nameEn": "Cardiology",
+    "nameHi": "हृदय रोग"
+  },
+  {
+    "code": "OBGYN",
+    "nameEn": "Obstetrics and gynecology",
+    "nameHi": "स्त्री एवं प्रसूति रोग"
+  },
+  {
+    "code": "PEDS",
+    "nameEn": "Pediatrics",
+    "nameHi": "बाल रोग"
+  },
+  {
+    "code": "ENT",
+    "nameEn": "Ear, nose and throat",
+    "nameHi": "नाक, कान, गला"
+  },
+  {
+    "code": "OPHTH",
+    "nameEn": "Ophthalmology",
+    "nameHi": "नेत्र रोग"
+  },
+  {
+    "code": "DERM",
+    "nameEn": "Dermatology",
+    "nameHi": "त्वचा रोग"
+  },
+  {
+    "code": "NEURO",
+    "nameEn": "Neurology",
+    "nameHi": "तंत्रिका रोग"
+  },
+  {
+    "code": "NEPHRO",
+    "nameEn": "Nephrology",
+    "nameHi": "गुर्दा रोग"
+  },
+  {
+    "code": "GENSURG",
+    "nameEn": "General surgery",
+    "nameHi": "सामान्य सर्जरी"
+  },
+  {
+    "code": "PSYCH",
+    "nameEn": "Psychiatry",
+    "nameHi": "मानसिक स्वास्थ्य"
+  },
+  {
+    "code": "DIAG",
+    "nameEn": "Diagnostics (lab and imaging)",
+    "nameHi": "जाँच केंद्र"
+  },
+  {
+    "code": "EMERG",
+    "nameEn": "Emergency",
+    "nameHi": "आपातकालीन"
+  }
+]

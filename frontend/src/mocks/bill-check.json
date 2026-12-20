@@ -1,0 +1,54 @@
+{
+  "id": 19,
+  "totalBilled": 32700,
+  "fallback": false,
+  "items": [
+    {
+      "text": "Room charges 3 days",
+      "amount": 6000,
+      "matchedCode": null,
+      "matchedName": "Room (semi-private), per day",
+      "benchmarkLow": 1500,
+      "benchmarkHigh": 2500,
+      "status": "FAIR",
+      "question": null
+    },
+    {
+      "text": "MRI knee",
+      "amount": 9500,
+      "matchedCode": "MRI_KNEE",
+      "matchedName": "MRI knee",
+      "benchmarkLow": 5500,
+      "benchmarkHigh": 7500,
+      "status": "HIGH",
+      "question": "Why is the MRI ₹2,000 above the usual range?"
+    },
+    {
+      "text": "Consumables",
+      "amount": 14000,
+      "matchedCode": null,
+      "matchedName": "Consumables",
+      "benchmarkLow": 3000,
+      "benchmarkHigh": 7000,
+      "status": "VERY_HIGH",
+      "question": "Please give an itemised list of consumables."
+    },
+    {
+      "text": "Pharmacy",
+      "amount": 3200,
+      "matchedCode": null,
+      "matchedName": null,
+      "benchmarkLow": null,
+      "benchmarkHigh": null,
+      "status": "UNKNOWN",
+      "question": "Ask for an itemised pharmacy bill."
+    }
+  ],
+  "summary": {
+    "fair": 1,
+    "high": 1,
+    "veryHigh": 1,
+    "unknown": 1,
+    "possibleExtra": 9000
+  }
+}

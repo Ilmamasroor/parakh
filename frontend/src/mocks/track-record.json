@@ -1,0 +1,25 @@
+{
+  "procedureCode": "KNEE_REPLACEMENT",
+  "reviews": 41,
+  "withinRangeRate": 0.78,
+  "medianErrorPct": 6.1,
+  "avgRating": 4.2,
+  "includesSynthetic": true,
+  "byConfidence": [
+    {
+      "confidence": "HIGH",
+      "reviews": 12,
+      "withinRangeRate": 0.92
+    },
+    {
+      "confidence": "MEDIUM",
+      "reviews": 21,
+      "withinRangeRate": 0.76
+    },
+    {
+      "confidence": "LOW",
+      "reviews": 8,
+      "withinRangeRate": 0.5
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "procedureCode": "MRI_KNEE",
+    "name": "MRI knee",
+    "roomCategory": "NA",
+    "priceLow": 6500,
+    "priceHigh": 8000,
+    "available": true,
+    "synthetic": true
+  },
+  {
+    "procedureCode": "KNEE_REPLACEMENT",
+    "name": "Knee replacement",
+    "roomCategory": "GENERAL",
+    "priceLow": 60000,
+    "priceHigh": 90000,
+    "available": true,
+    "synthetic": true
+  }
+]

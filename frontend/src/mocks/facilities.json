@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": 41,
+      "name": "District Hospital Vidisha",
+      "type": "HOSPITAL",
+      "category": "GOVT",
+      "city": "Vidisha",
+      "lat": 23.525,
+      "lng": 77.808,
+      "distanceKm": 1.2,
+      "specialties": [
+        "ORTHO",
+        "GENMED"
+      ],
+      "pmjayEmpanelled": true,
+      "pmjaySynthetic": true,
+      "hasEmergency": true,
+      "rating": 3.6,
+      "source": "OSM"
+    },
+    {
+      "id": 57,
+      "name": "Sample Ortho Care Hospital",
+      "type": "HOSPITAL",
+      "category": "PRIVATE_STANDARD",
+      "city": "Bhopal",
+      "lat": 23.2599,
+      "lng": 77.4126,
+      "distanceKm": 54.0,
+      "specialties": [
+        "ORTHO",
+        "GENMED"
+      ],
+      "pmjayEmpanelled": false,
+      "pmjaySynthetic": true,
+      "hasEmergency": true,
+      "rating": 4.1,
+      "source": "OSM"
+    },
+    {
+      "id": 63,
+      "name": "Sample Lake City Hospital",
+      "type": "HOSPITAL",
+      "category": "PRIVATE_PREMIUM",
+      "city": "Bhopal",
+      "lat": 23.24,
+      "lng": 77.43,
+      "distanceKm": 56.5,
+      "specialties": [
+        "ORTHO",
+        "GENMED"
+      ],
+      "pmjayEmpanelled": true,
+      "pmjaySynthetic": true,
+      "hasEmergency": true,
+      "rating": 4.4,
+      "source": "OSM"
+    }
+  ],
+  "page": 0,
+  "size": 20,
+  "total": 3
+}
