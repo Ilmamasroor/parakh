@@ -1,1 +1,447 @@
-id,name,type,lat,lng,address,city,specialties,category,pmjayEmpanelled,hasEmergency,rating,source
+﻿id,name,type,lat,lng,address,city,specialties,category,pmjayEmpanelled,hasEmergency,rating,source
+way_360534229,Employees State Insurance Hospital,HOSPITAL,23.2504763,77.4682385,"Raisen Road, Near Bima Astal, Sonagiri, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+way_364479903,Gandhi Medical College and Hamidia Hospital,HOSPITAL,23.2591853,77.3909881,Bhopal,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+way_364479904,Sultania Zanana Hospital,HOSPITAL,23.2564379,77.4095038,Peer Gate Area,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+way_413600490,Sewa Sedan Eye Hospital Trust,HOSPITAL,23.2728319,77.3401066,Sant Hirdaram Nagar,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+way_414564458,Manoria Heart and Critical Care Hospital,HOSPITAL,23.2015756,77.4170405,"A-1/40, Chunabhatti Main Road,Near Mayuri Resturant, Kolar Road,Chunbhatti Petrol Pump",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+way_414905704,BANSAL HOSPITAL,HOSPITAL,23.1995774,77.4199160,"Kolar Road, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_2651560704,Manisha Hospital,HOSPITAL,23.2133570,77.3921666,"A-8,, Main Road 3, Gomti Colony,, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_4781134061,Anupam Hospital,HOSPITAL,23.1724664,77.4170971,"Akbarpur,Main Kolar Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_4798854898,"Shekhar Hospital, Bhopal",HOSPITAL,23.2016302,77.4263831,"A-69, Shahpura Near Manisha Market",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_4798865397,"Life Line Hospital, Bhopal",HOSPITAL,23.1984715,77.4264928,"A - 498 Near Manisha Market, Shahpura",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_4807059899,"Vardaan Hospital, Bhopal",HOSPITAL,23.2521256,77.4149495,"1st Floor,Shiv Narayan Complex Lily Talkies Square Jehangirabad",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_4836567801,"Khan Shakir ali khan aspataal, gas rahat, bhopal",HOSPITAL,23.2617176,77.4104527,BHRAT TALKIES ROAD,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013132532,Pushpa Kalyan Hospital,HOSPITAL,23.0129909,76.7316283,Ashta P.O,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7013132568,"Meenakshi Hospital, Bhopal",HOSPITAL,23.2133755,77.4299254,"E-5/38, Arera Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013166610,Prakash Eye Care and Laser Centre,HOSPITAL,23.2288798,77.4356157,"Plot No.131/14, Zone-2,Mp Nagar,Opposite Provident Fund Office,Near Pragati Petrol Pump",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013474294,Civil Hospital,HOSPITAL,23.8502858,77.9333009,Ganjbasoda,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7013484307,Mata Mandir Netra Sewa Kendra,HOSPITAL,23.2242238,77.4019808,"1/4, Sanjay Complex, Mata Mandir",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013484308,Kshitij Hospital,HOSPITAL,23.2629560,77.3803829,Bhopal,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013484309,Bhopal Care Hospital,HOSPITAL,23.2627832,77.3939585,"Noor Mahal Road, Chowki Imambara",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013590094,G.S.M.Hospital,HOSPITAL,23.2301825,77.3937517,"31-35,Mwa Mp Qwarters, Jawahar Chowk New Market",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013698771,Narmada Advance Trauma and Critical care Institute,HOSPITAL,23.2176480,77.4391609,"Add,E-3/23, Arera Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013698782,"Pushkom Maternity and Nursing Home, Bhopal",CLINIC,23.2534681,77.4309044,"52, Old Ashoka Garden",Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7013700387,Devmata Hospital,HOSPITAL,23.2684238,77.4731988,"Ahinsa Vihar Colony, Ayodhya Nagar, P O Phase-3",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013704094,Shri Maya Maternity and General Hospital,HOSPITAL,23.1945312,77.4731706,"H-1/642, Arvind Vihar, Bag Mugaliya",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013704107,Malti Hospital,HOSPITAL,23.2070006,77.4342786,"E-7, H/451, Opp, 1100 Qtrs, Hanuman Mandir Arera Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013744455,Jayshree Hospital,HOSPITAL,23.2528588,77.3988064,"No. 22, Retghat, Near Kamla Park",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013770350,Peoples General Hospital,HOSPITAL,23.2402937,77.4055132,"6, Malviya Nagar",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013804526,Shubham Hospital Fracture Accident Care,HOSPITAL,23.2624533,77.3939529,"103, Opposite Tazul Masjid",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013804552,Choudhary Hospital,HOSPITAL,23.2536634,77.4280921,"Gurunankrupa Raisen Road,Bpl, Near Capital Pertol Pump",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013804557,Citi Hospital,HOSPITAL,23.2304819,77.4360924,"115,Zonal-II,M.P Nagar,Behind Pragati Petrol Pump",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013804558,Gour Hospital And Maternity Home,HOSPITAL,23.2548783,77.4043921,Charbatti Budhwara,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013804661,"Adarsh Hospital, Bhopal",HOSPITAL,23.2678041,77.3950513,Shahjahanabad,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013865513,Nilay Hospital,HOSPITAL,23.1911005,77.4503008,"74-C, Vidhya Nagar , Hoshangabad Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013865527,Parul Hospital Pvt Ltd,HOSPITAL,23.2274392,77.4320886,"Hig-2, Ankur Colony Shivaji Nagar",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013865542,Bhopal Fracture Hospital,HOSPITAL,23.2128356,77.4391428,E-3-A Arera Colony,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013865548,Shukla Hospital and Maternity Home,HOSPITAL,23.2198621,77.3957902,"Behind Veerangana Laxmi Bai Parisar, Kotra Sultanabad",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013872912,"Siddharth Hospital, Sehore",HOSPITAL,23.0176555,76.7234972,"Budhwara Bazar Road,Astha",Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7013885330,Hafeez Maternity Home and Eye Hospital,HOSPITAL,23.2481629,77.4137650,"Safina Church Road , Opposite Lal Parade Ground",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013885339,Apex Hospital,HOSPITAL,23.2698098,77.4013451,"116-117, Sindhi Colony Berasia Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013919332,Pranjal Hospital and Child Care Center,HOSPITAL,23.2549380,77.4302284,"110, Old Ashoka Garden, Near Prabhat Petrol Pump",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013923398,Ajwani Eye Hospital,HOSPITAL,23.2696891,77.4013142,"115, Berasia Road Near Sindhi Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013924260,Anushree Hospital,HOSPITAL,23.2125817,77.4361414,"E- 4/20, Arera Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7013948320,Chiranjeevi Heart and Fracture Hospital,HOSPITAL,23.5223966,77.8207554,"7, Yuvraj Club Road",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7013950726,"Nahar Nursing Home, Bhopal",CLINIC,23.2373436,77.4018855,"Behind Panchanan Building, 73, Malviya Nagar",Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7013971836,Anantshree Multispeciality Hospital,HOSPITAL,23.2512606,77.4595530,"Inrapuri A- Sector, Opposite Bhel Gate No. 1, Above Canara Bank, Raisen Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7014129664,Venus Hospital and Medical Research Centre-Bhopal,HOSPITAL,23.2993465,77.4038060,"House No-2,Pipal Squre Karond",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7014129665,Aradhana Maternity And Kidney Hospital,HOSPITAL,23.2505940,77.4717195,"H-8, Sector-B, Sonagiri",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7014244270,L.B.S Hospital,HOSPITAL,23.2649458,77.3937383,"73, Tajul Masjid Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7014244271,Chirayu Medical College and Hospital,HOSPITAL,23.2688064,77.3081296,"Bhopal- Indore Highway, Near Bajragarh,Bhaisakheds, Baijragarh",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7014266231,"Yashoda Hospital, Bhopal",HOSPITAL,23.2652057,77.3936498,"Tajul Masjid Road, Opp Motiya Talab Near L.B.S Hospital",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7014694821,"Krishna Hospital, Bhopal",HOSPITAL,23.2523431,77.4155004,"# 106, Chiklod Road,Jehangirbad",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7014942436,Jashdeep Hospital,HOSPITAL,23.2338401,77.3961577,"30, M L A Quarters, Near DAV Maha vidyalaya, Bhadbhada Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7014942437,Naman Hospital,HOSPITAL,23.1927209,77.4337260,"E- 8- 353, Trilanga, Shahpura",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015238384,"Nav Jeevan Hospital, Bhopal",HOSPITAL,23.1948024,77.4704428,"Hig-652, Arvind Vihar , Near Mount Carmel School , Bagmugaliya",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015262894,"Niramaya Hospital, Bhopal",HOSPITAL,23.2112407,77.4329080,"E-2/13, Arera Colony , Opposite Habibganj Railway Station",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015262907,Ntr Hospital and Research Centre,HOSPITAL,23.2597415,77.4056527,31.Mangalwara Road,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015296487,Agrawal Hospital,HOSPITAL,23.2156753,77.4393775,"E-3/15, Arera Colony Near Habibganj Rly Crossing",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015296488,Bhopal Memorial Hospital and Research Center,HOSPITAL,23.3003492,77.4166846,"Raisen Bye Pass Road , Bhanpur",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015296499,Noble Multispeciality Hospital,HOSPITAL,23.1614005,77.4705541,"Plot No. 269/1, Opposite Misrod Police Station Misrod, Near Mpeb Sub Station",Bhopal,general;orthopaedics;radiology;cardiology,PRIVATE_STANDARD,false,true,,OSM
+node_7015548062,Navodaya Hospital And Research Centre,HOSPITAL,23.2302650,77.4368240,"41, Zone- Ii M P Nagar",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015810930,Akshaya Hospital,HOSPITAL,23.2174908,77.4236557,Char Imli Opp: Ekant Park Rishi Nagar,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015810938,Paliwal Hospital Pvt. Ltd.,HOSPITAL,23.2303599,77.4440525,"Near a Bhopal Talkies Chouraha, Berasia Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015810948,Rajdeep Hospital,HOSPITAL,23.2720029,77.3424774,"55, Main Road, In Front Of Krishna Plaza Bairagarh",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015810949,"Sanjeevani Hospital, Bhopal",HOSPITAL,23.2641502,77.3937863,"77, Op. Motia Talab , Tajul Masajid Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015816092,Sahara Fracture and General Hospital,HOSPITAL,23.1956985,77.4483964,"Plot No:113 Sector-B, Vidhya Nagar,Hoshangabad Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015954635,Peoples Hospital,HOSPITAL,23.2988834,77.4251068,"Peoples Campus , Bhanpur",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7015971605,Sujyoti Hospital and Maternity Home,HOSPITAL,23.1916178,77.4365044,"G-3/358, Near South Savoy Complex Gulmohar Colony, E-8",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016102821,Dewani Hospital And Research Centre,HOSPITAL,23.2104450,77.4315892,E-7 Arera Colony,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016102833,Pushpanjali Hsopital,HOSPITAL,23.2014132,77.4344569,"E-7/822, Arera Colony, Near Basant Kunj",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016102834,Suyash Mother and Child Hospital,HOSPITAL,23.2083848,77.4180633,"45-A, Janki Nagar,Chuna Bhatti, Kolar Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016104858,Global Liver and Gastroenterology Centre,HOSPITAL,23.2140521,77.4291180,"E-5/24,Opp Arera Petrol Pump,Arena Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016150778,Asha Niketan Hospital,HOSPITAL,23.2102929,77.4396715,"E-6, Arera Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016150779,National Hospital For Heart and Critical Care,HOSPITAL,23.2169754,77.4360666,"E- 3/61, Arera Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016150780,Ajwani Eye Tech Centre,HOSPITAL,23.2137751,77.4274743,"E-5/61, Arera Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016168278,"Charak Hospital/A Unit Of Mrityunjay Health Care Pvt Ltd,",HOSPITAL,23.2514910,77.4151021,Old Nav Bharat Press Building Jahangirabad,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016168371,New Bhopal Hospital and Research Foundation,HOSPITAL,23.2283782,77.4364391,"172, Zone 2, Near Sargam Talkies, Maharanapratap Nagar",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016172592,Sharda Hospital and Diagnostic Center,HOSPITAL,23.2215210,77.3959123,"189 A, Aradhana Nagar, Kotra Sultanabad",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016217250,Saarthi Hospital (Maternity and Urological Centre),HOSPITAL,23.2029589,77.4457088,"C-2, Narayan Nagar, Opposite Barkutallah University, Hoshangabad Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016243059,Tanushree Female Hospital,HOSPITAL,23.2516574,77.4167892,"84, Chiklol Road, Near Petrol Pump",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016405057,"Shivam Hospital, Bhopal",HOSPITAL,23.2353103,77.4410230,"Mig-215, Gautam Nagar, Govindpura",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016451736,Sankalp Netralya Hospital,HOSPITAL,23.2302816,77.4364857,109 Zone 2 Mp Nagar,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016451737,"Vatsalya Hospital, Bhopal",HOSPITAL,23.2339407,77.4400197,"B-66 Kasturba Nagar, Near Chetak Bridge",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016451742,"Lakecity Hospital, Bhopal",HOSPITAL,23.2321079,77.4405538,"B-27, Kasturba Nagar , Near Chetak Bridge",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016451755,Al - Rasheed Hospital,HOSPITAL,23.2617624,77.3977843,"No:3, Chowki Imam Bada, Noor Mahal Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016451762,"Sanjeevni Hospital, Vidisha",HOSPITAL,23.5189950,77.8084435,"District Hospital, Down Under Brige",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7016528077,Kid Kare,HOSPITAL,23.2676723,77.3897070,"Pari Park Road , Opposite Babe Aali",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016638593,Asian Globus Liver And Gastroenterology Centre,CLINIC,23.2147497,77.4269749,"E-5/24, Arera Colony,Opposite Arera Petrol Pump",Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7016647042,Ankur Maternity And Nursing Home,HOSPITAL,23.2711503,77.3887213,"104-105,Prince Colony, Lower Idgah Hills",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016647059,"Rainbow Children Hospital, Bhopal",HOSPITAL,23.2356788,77.3983128,"Sahkar Brown,Rangmahal Square,New Market",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016647089,Hi-Tech Eye Care and Laser Center,HOSPITAL,23.2616106,77.3938631,"E- 1/100, Arera Colony+106 Old Tas Market",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016714429,Ayush Hospital and Research Centre,HOSPITAL,23.2527700,77.4309996,"11, Old Ashoka Garden, Behind Prabhat Petrol Pump",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016767826,Siddharth Eye Hospital,HOSPITAL,23.2330810,77.3953892,45 Mla Qtrs. Jawahar Chowk . T.T Nagar,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7016787945,Vijaya Maternity and Nursing Home,CLINIC,23.2377429,77.4378110,Bhopal,Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7016826974,Jaiswal Hospital,HOSPITAL,23.2004819,77.0868051,Near New Bus Stand,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7017074866,Swami Vivekanand Regional Spine Centre,HOSPITAL,23.2405328,77.4307877,"Kisan Bhawan Campus, Near R. B.I., Opposite Maida Mill",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7017098522,Miracles Children Hospital,HOSPITAL,23.2369443,77.4343295,"Z-17, M P Nagar Zone 1, Infront Of Chittod Complex",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7017098523,"Mayo Hospital, Bhopal",HOSPITAL,23.2622106,77.3890002,"State Bank Chouraha, Sultania Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7017098524,Roshan Maternity Child Care And General Hospital,HOSPITAL,23.2527836,77.4390656,"First Floor, 8-A, Govind Garden Raisen Road, Govindpura",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7017098529,Bhambhani Hospital,HOSPITAL,23.2697538,77.3367957,"Bairagarh, Under Central Bank, Sarafa Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7017170463,R.A Stone and Surgical Care,HOSPITAL,23.2332387,77.3952263,"48, Mla Quarter, Jawahar Chowk",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7017180604,Suditi Hospital - Bhopal,HOSPITAL,23.2766683,77.3657897,"6-C, Vijay Nagar, Near Railway Crossing, Lalghatti",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7017489010,Jeevan Dhara Hospital Pvt Ltd,HOSPITAL,23.5187838,77.8151053,"Opp to CRISP academy, Civil Lines, Sagar Road",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7017489021,S.V Eye Care and Research Centre,HOSPITAL,23.2613802,77.3924240,"Hig-5, Shalimar Complex, Opposite S.B.I Sultania Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7017489027,Muskan Maternity and General Hospital,HOSPITAL,23.2728295,77.4650335,"Indus Muskan Plaza By Pass Road, Ayodhya Nagar",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7017551831,Indu Jain Maternity and Heart Hospital,HOSPITAL,23.5213994,77.8100077,Hospital Road,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7017905353,Pathak's Clinic and Hi-Tech Diagnostic,CLINIC,23.2122810,77.4406502,"3 - Nupur Kunj, E3 Arera Colony, Near Habibganj Railway Crossing",Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7018318348,Hajela Hospital,HOSPITAL,23.2249287,77.3934285,"Geetanjali Complex Main Road, No.2, Near .Mata Mandir,T T Nagar",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7088099826,PHC Baibori,HOSPITAL,22.6828633,77.2730738,Government Hospital,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7088518408,UPHC ANAND NAGAR,DIAGNOSTIC,23.2514775,77.4836446,"Anand Nagar Choraha,",Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7089008040,Government Hospital Ichhawar,HOSPITAL,23.0315817,77.0169201,CHC Ichhawar,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7089244955,Government Hospital Toomda,HOSPITAL,23.3149468,77.1909271,Toomda,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7089365417,PHC Barwai,DIAGNOSTIC,24.1588269,77.9592120,"Behind SBI Bank, Kurwai, Kurwai, Vidisha",Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7095366147,Government Hospital Shyampur,HOSPITAL,23.4147398,77.0817330,CHC Shyampur,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7095928693,PHC Siddiganj,DIAGNOSTIC,22.8555165,76.6139477,PHC Siddiganj,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7096029747,PHC Kulhar,DIAGNOSTIC,23.9716034,78.0569688,PRIMARY HEALTH CENTER KULHAR,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7096050462,PHC RATIBAD,DIAGNOSTIC,23.1622106,77.4686417,Ratibad,Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7096134206,PHC Layra,HOSPITAL,24.1733939,78.0862123,"Kurwai, Kurwai, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7096134246,PHC Amlaha,HOSPITAL,23.1201697,76.9066156,PHC Amlaha,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7096140058,Civil Hospital,HOSPITAL,23.2721125,77.3402470,Main Road,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7097944310,CHC Kurwai,DIAGNOSTIC,24.1183996,78.0425365,ward no. 1,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7101079325,CHC GANDHINAGAR,DIAGNOSTIC,23.2998885,77.3474126,Ward No 1,Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7101275472,UPHC Saibaba Nagar,DIAGNOSTIC,23.2070647,77.4413113,J 329,Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7101474127,PHC Balabarkheda,DIAGNOSTIC,23.5411157,77.5854526,"Meena Mohalla, Vidisha, Vidisha, Vidisha",Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7101724820,Government hospital BERASIA,HOSPITAL,23.6235136,77.4306254,Berasia Bhopal Road,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7101724831,CHC Tyonda,DIAGNOSTIC,23.8053858,78.1961466,COMMUNITY HEALTH CENTER,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7102291542,CHC Bilkisganj,DIAGNOSTIC,23.1171157,77.2399177,CHC bilkisganj,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7103220292,"Government Hospital,Ladkui",HOSPITAL,22.8070789,77.2241288,Hospital Campus,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7103460478,"District Hospital, Vidisha",DIAGNOSTIC,23.5200947,77.8085902,"Bazar Mohalla, Vidisha, Vidisha, Vidisha",Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7103460537,PHC Diwadia,DIAGNOSTIC,22.9659975,76.9817738,PHC Diwadia,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7103460542,KAILASH NATH KATJU,HOSPITAL,23.2339794,77.3973834,Jawahar Chowk,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7104277810,CHC Budni,DIAGNOSTIC,22.7836945,77.6825619,CHC Budni,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7104437077,PHC PHANDA,DIAGNOSTIC,23.2259677,77.2069681,Phanda,Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7104452716,Government hospital Shahganj,HOSPITAL,22.8492656,77.7955896,PHC Shahganj,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7104704261,PHC Itawa Itarasi,DIAGNOSTIC,22.6472495,77.1317904,PHC Itawa Itarasi,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7104814403,Government hospital Gulabganj,HOSPITAL,23.6830277,77.9107502,PRATHMIK SWASTHYA KENDRA GULABGANJ,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7105029095,Government hospital Lateri,HOSPITAL,24.0589971,77.4058565,"Samshabad Road, Lateri, Lateri, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7106625176,UPHC BARKHEDA PATHANI,DIAGNOSTIC,23.2129207,77.4792646,Barkheda Pathani,Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7106710075,"All India Institute of Medical Sciences (AIIMS), Bhopal",HOSPITAL,23.2093426,77.4584547,"C-Wing, Second Floor, Medical College Building,",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7106835443,CHC Doraha,DIAGNOSTIC,23.3981309,77.1607858,CHC Doraha,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7107499590,UPHC Ashoka Gardern,DIAGNOSTIC,23.2583812,77.4360488,Punjabi Bagh,Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7107683358,Civil Dispensary 1100 Quarter,DIAGNOSTIC,23.2089715,77.4285038,Behind Hanuman Mandir,Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7107708060,Government Hospital,HOSPITAL,22.7379562,77.4373323,CHC Rehti,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7108262174,MASTERLAL SINGH HOSPITAL,HOSPITAL,23.2714472,77.3916972,MLS Hospital,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7108297763,"District Hospital,SEHORE",HOSPITAL,23.1981078,77.0812948,District Hospital Sehore,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7112063491,PHC Sayar,DIAGNOSTIC,23.4883588,77.6074239,"Near Panchyat Bhavan, Vidisha, Vidisha, Vidisha",Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7112621941,PHC Kothri,DIAGNOSTIC,23.0772698,76.8352984,PHC Kothri,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7113102459,Government Hospital Pathari,HOSPITAL,23.9368039,78.2255276,"Kurwai, Kurwai, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7113263345,Government Hospital Gyaraspur,HOSPITAL,23.6644714,78.1114438,Gyaraspur,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502754,Jaanki Hospital Bhopal,HOSPITAL,23.1824750,77.4381490,"Rohit Nagar, Bawadiya Kalan, Gulmohar Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502757,"Gastrocare, Liver & Digestive Disease Center",HOSPITAL,23.2124750,77.4375640,"Link Road Number 3, Near Personal Branch Sbi, Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502759,J.K Hospital,HOSPITAL,23.1790170,77.4279170,"Signature Residency, Kolar Road Near, J.K Town, Sarvadharam C Sector, C, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502761,Malti Hospital & Test Tube Baby Centre,HOSPITAL,23.2099230,77.4315690,"Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502763,RKDF Medical College Hospital & Research Centre,HOSPITAL,23.1760760,77.4789250,"Behind Vrindavan Garoaden, Hoshangabad Road, Jatkhedi, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502765,Manahi Hospital,HOSPITAL,23.2085200,77.4384020,"Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502766,B.S.Sacklecha Hospital And Trauma Centre,HOSPITAL,23.1729510,77.4604980,"Hoshangabad Road, Inside Vrindavan Garoaden, Shri Ram Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502767,Orthocare Hospital,HOSPITAL,23.1709998,77.4281443,"Danish Kunj Chouraha, Danish Kunj Kolar Road, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502769,Kanha Maternity & Child Care Hospital,HOSPITAL,23.1960310,77.4345620,"Akashganga Colony, Shahpura, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502770,Mishra Hospital,HOSPITAL,23.1658350,77.4155950,"Lalita Nagar, Kolar Rd, Gehun Kheda",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502772,Mount Hospital Bhopal,HOSPITAL,23.1942180,77.4738070,"Bagmugaliya, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502773,L.G.M. Hospital,HOSPITAL,23.1630290,77.4687700,"Misrod, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502776,Dulaar Children Hospital,HOSPITAL,23.1536440,77.4749170,"Hoshangabad Rd, Misrod, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502777,Shree Vinayak Hospital,HOSPITAL,23.1847754,77.4201867,"Mandakini Society, Mandakini Colony, Kolar Road, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502779,Colony Care Multi-Speciality Hospital,HOSPITAL,23.2149023,77.4333550,"Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502783,Jainmshree Hospital,HOSPITAL,23.2120918,77.4309133,"Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502784,V Care Children Hospital,HOSPITAL,23.1720945,77.4233654,"Kolar Road, Near Mpeb Office, Danish Kunj, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502786,CGHS health Centre,DIAGNOSTIC,23.2001790,77.4348770,"Lala Lajpat Rai Society, Shahupura Village, Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7288502787,Siddhanta Hospital,HOSPITAL,23.1713390,77.4253420,"Kolar Bypass Road, Danish Kunj, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502792,Ojas Hospital,HOSPITAL,23.1955430,77.4657937,"Bagsewania Main Road, Om Nagar, Bhel Sangam Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502795,Sks Hospital Bhopal,HOSPITAL,23.1315350,77.4084467,"Near Mother Teresa School, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502798,RBM Advanced Eye Hospital,HOSPITAL,23.2090260,77.4183020,"Kolar Road, Janki Nagar, Chuna Bhatti, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502802,University Hospital,HOSPITAL,23.2022780,77.4507100,"Barkatullah University, Habib Ganj, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502807,Swasth Hospital,HOSPITAL,23.2012990,77.4466394,"Hoshangabad Road, Surendra Palace, Narayan Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502810,Shri Siddhi Vinayak Miracles Hospital,HOSPITAL,23.1912010,77.4326850,"Pragya Sagar Apartment, Mahakali Society, Trilanga, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502811,Bhopal City Hospital,HOSPITAL,23.1623654,77.4693157,"Hoshangabad Road,Main Road Madan Market, Opposite Government Hospital, Misrod, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502813,Krishna Hospital,HOSPITAL,23.1866880,77.4353360,"Police Station Sahyog Vihar Near Shahpura, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502817,Central Reserve Police Force - Composite Hospital,HOSPITAL,23.1387028,77.5354616,"Bangrasia, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502818,bansal hospital,HOSPITAL,23.2133840,77.3963770,"Residential Quarters, Vaishali Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502822,Astha Hospital,HOSPITAL,23.2111800,77.4324440,"Motia Talab Road, Taj-Ul-Masjid Road, E-4, Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502823,LN Medical Collage and J.K Hospital,HOSPITAL,23.1772740,77.4282470,"80 Feet Road, Kolar Road, Near J.K Hospital, Sarvadharam, Sector C, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502826,Dr Kamlesh Talesara,HOSPITAL,23.1994680,77.4142680,"Ground Floor Bansal Hospital, Chuna Bhatti, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502828,Shalya Joint Care Hospital,HOSPITAL,23.1978545,77.4301604,"Shahpura, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502832,Divya Hospital,HOSPITAL,23.1637560,77.4143100,"Wala Road, Swagat Bunglow, Rajharsh Colony, Kolar Road, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502834,Matratva Hospital,HOSPITAL,23.1878590,77.4173600,"Kolar Road, Sarvdharm Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502836,rkdf hospital,HOSPITAL,23.1852040,77.4508750,"Chinar Fortune City, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502839,Bhabha General Hospital,HOSPITAL,23.1734420,77.4717410,"Jatkhedi, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502841,Shri Satya Sai Hospital,HOSPITAL,23.2021320,77.4463070,"Hoshangabad Road, Narayan Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502842,Ubbuntu Heart Hospital,HOSPITAL,23.1722091,77.4590072,"Hoshangabad Road, Sneh Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502845,Galaxy hospital,HOSPITAL,23.1713740,77.4222640,"Banjari, Near Jain Mandir, Danish Kunj, Kolar Road, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288502847,The Glory Skin Clinic,CLINIC,23.1991380,77.4472140,"Vidhya Vihar Opposite, Hoshangabad Rd, Barkatullah University, Bhopal",Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7288502848,Shivalaya Hospital,HOSPITAL,23.1587783,77.4286130,"Rajharsh Colony, Kolar Rd, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631338,All Care Hospital,HOSPITAL,23.2533590,77.4264000,"Raisen Road, Near Hindustan Hall, New Subhash Nagar, Lala Lajpat Rai Colony, Old Subhash Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631339,Sant Hirdaram Yoga and Nature cure Hospital,HOSPITAL,23.2660280,77.3391740,"One Tree Hill Road, Sant Hiroadaram Nagar, Behata, Bairagarh, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631340,Jamna Hospital,HOSPITAL,23.2527630,77.4861220,"Hatai Kheda Road, Bhawani Chowk, Ashok Vihar, Anandnagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631341,Cmas Koh E Fiza Hospital,HOSPITAL,23.2649250,77.3805240,"Sultania Road, Lal Ghati Road, Kohefiza, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631342,Unani Hospital,HOSPITAL,23.2521287,77.4041094,"Hathikhana, Hathi Khana, Budhwara, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631343,Silver Line Hospital,HOSPITAL,23.2637460,77.3938390,"Old Taj Market, Taj-Ul-Masjid Road, Motia Talab, Kohefiza, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631344,Maheshwari Hospital,HOSPITAL,23.2770620,77.3723060,"Gufa Mandir Road, Om Shiv Nagar, Om Shiv Colony, Lalghati",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631345,Paras Hospital,HOSPITAL,23.2632152,77.3939200,"Motia Talab Road, Opposite, Taj-Ul-Masjid Road, Lbs Hospital, Kali Basti, Kohefiza, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631346,Nandan Hospital,HOSPITAL,23.2500507,77.4169728,"Paul Street Church Rd, Jinsi, Pratap Nagar, Jahangirabad, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631347,Metro Multispeciality & Fracture Hospital,HOSPITAL,23.2385890,77.4959018,"Khajuri Kala Roadkhajuri Kala, Near Krishna Mandir, Regal Town, Gopal Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631348,Madhavbaug cardiac clinic,HOSPITAL,23.2766490,77.3725500,"Gufa Mandir Road, Lalghati, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631349,Maxcare Hospital,HOSPITAL,23.2580560,77.3957463,"Sultania Rd, Fatehgarh, Nakkar Khana, Peer Gate Area, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631350,Gayatri Hospital And Trauma Centre,HOSPITAL,23.2491340,77.4883080,"Bhopal Bypass Rd, Bijli Colony, Anandnagar",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631351,Hayat Hospital,HOSPITAL,23.2697662,77.4074972,"Kabadkhana Road, Liyaqat Market, Near Bus Stand, Ibrahimganj",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631352,Srijan Hospital,HOSPITAL,23.2553250,77.4359970,"Raisen Road, Punjabi Bagh, Shanshah Garoaden, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631354,Colony Hospital,HOSPITAL,23.2210970,77.4345570,"Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631355,Zindagi Hospital,HOSPITAL,23.2696030,77.4673510,"Ayodhya Bypass Rd, Bhawanidham, Chhatrapati Nagar, Narela Shankri, Ayodhya Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631356,Thyrocare Centre,HOSPITAL,23.2195151,77.4826762,"Shubhalay Villas Adhar Shilla Near Avadhpuri Police Station Ke Paas, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631357,Gas Rahat Hospital,HOSPITAL,23.2538620,77.4311342,"Iqbal Colony, New Ashoka Garden",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631358,Bhopal Memorial & Gas Rahat Hospital,HOSPITAL,23.2668298,77.4200427,"Kapda Mill Gate, Chandbarh",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631359,MP Hospital Bhopal,HOSPITAL,23.2514169,77.4599857,"Indrapuri B Sector, Indrapuri, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631360,Ballabh ENT Hospital,HOSPITAL,23.2633324,77.3992566,"Old Saifia College Road, Kali Basti, Peer Gate Area",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631361,Mehko Hospital,HOSPITAL,23.2511390,77.4125900,"Infront Jain Mandir, Murghi Bazar, Berkhedi, Jahangirabad, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631362,Hindustan Hospital,HOSPITAL,23.2615613,77.4287580,"Mayur Vihar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631363,Gayatri Hospital Anand Nagar,HOSPITAL,23.2504261,77.4846100,"Shiv Nagar, Anandnagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631364,Batra Hospital,HOSPITAL,23.2337463,77.4347058,"Chetak Bridge, Zone-I, Maharana Pratap Nagar, Near Jyoti Talkies, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631365,Care Infinity Hospital,HOSPITAL,23.2737457,77.3668008,"Bairagarh Road, Near Vatika, Vijay Nagar, Lalghati",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631366,Pulse hospital,HOSPITAL,23.2604152,77.4053093,"New Itwara Rd, Indra Prasth, Mangalwara, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631367,M J Hospital,HOSPITAL,23.2500240,77.4881688,"Raisen Rd, Anandnagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631368,Career Hospital,HOSPITAL,23.2314706,77.4504262,"Kalibadi Road, A-Sector, Sector A, Habib Ganj, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631369,Shree Shubh Hospital,HOSPITAL,23.2498466,77.4417120,"Near Durga Mandir, Soubhagya Nagar, Govindpura, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631370,Sakshi co-operative hospital,HOSPITAL,23.2280354,77.4864343,"Druga Chowk, Samanvay Nagar, Awadhpuri, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631371,Darbari Hospital,HOSPITAL,23.2705381,77.4015169,"Berasia Road, Sindhi Colony Crossing, Near Durga Temple",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631372,Hope s s hospital,HOSPITAL,23.2575130,77.4784460,"Mohan Nagar, Prakash Nagar, Mamta Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631373,Mona Hospital,HOSPITAL,23.2532240,77.4336780,"Punjabi Bagh, Shanshah Garoaden, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631374,aashirwad multispeciality hospital,HOSPITAL,23.2222510,77.4848380,"Awadhpuri, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631375,Shubh Hospital,HOSPITAL,23.2655073,77.4726603,"Unnamed Road, Ahinsa Vihar Colony, Ayodhya Bypass, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631376,Parulkar Hospitals,HOSPITAL,23.2201390,77.4303760,"Arera Colony, Near Bittan Market, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631377,R.K. Hospital and Research Centre (A Unit of R.K Healthcare),HOSPITAL,23.2525270,77.4661630,"Raisen Road, Indrapuri C Sector,Indrapuri, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631378,Central Hospital & Research Center,HOSPITAL,23.2646039,77.3941763,"Motia Talab, Near Taj-Ul-Masajid, Motia Talab",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631379,"Arnav Hospital, Bhopal",HOSPITAL,23.2520940,77.5040640,"Raisen Road, Near Nri College, Patel Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631380,Unique Hospital,HOSPITAL,23.2635646,77.3938354,"Motia Talab Road, Motia Talab, Kali Basti, Kohefiza, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631381,ECHS Polyclinic,CLINIC,23.2768950,77.3336300,"Bairagarh, Bhopal",Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7288631382,Nagpur Hospital,HOSPITAL,23.2513700,77.5030470,"Patel Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631383,Dolphin Children Hospital,HOSPITAL,23.2619190,77.4625700,"Karamveer Nagar Road, Hazrat, Nizamuddin Road, Ayodhya Nagar",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631384,Rudransh Multispeciality Hospital,HOSPITAL,23.2506810,77.5025130,"Raisen Rd, Patel Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631385,Vaishno Hospital bhopal,HOSPITAL,23.2380758,77.4962629,"Near Krishna Mandir, Khajuri Kala, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631386,T B Hospital,HOSPITAL,23.2750528,77.3781166,"Near Cancer Hospital, Bda Colony, Idgah Hills",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631387,Indira Gandhi Hospital,HOSPITAL,23.2610396,77.4010633,"Kazipura Station Road Nearest, Sultania Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631388,Police Hospital,HOSPITAL,23.2465243,77.4113718,"Phq Jhangirabad Bhopal, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631389,G.S.M. Hospital,HOSPITAL,23.2337404,77.3959966,"Jawahar Chowk, Tt Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631390,Tripti Hospital,HOSPITAL,23.2736790,77.3707370,"Tripti Hospital, Gufa Mandir Road, Lalghati Chauraha",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631391,Superintendent Office Sultania Zanana Hospital,HOSPITAL,23.2552746,77.4081332,"Sultania Road City Center Thana Talaiya, Band Master Square, Quasipura ,Budhwara",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631392,Protima Mullik Police Lady Hospital,HOSPITAL,23.2435872,77.4104892,"Roshanpura Road, Jahangirabad, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631393,MKM Stone & Urology Hospital,HOSPITAL,23.2207305,77.4306234,"Near Rbi Awasiya Parisar, Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631394,Saluja Hospital,HOSPITAL,23.2683160,77.4010970,"Teela Jamalpura Road, Putlighar, Shanti Nagar, Shahjahanabad",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631395,Global Hospital,HOSPITAL,23.2166190,77.4242380,"Ekant Park, Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631396,Jaimini Hospital,HOSPITAL,23.2534020,77.4139190,"Anekant Nagar, Near Lily Complex,, Jahangirabad, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631397,Sunetra Eye Hospital,HOSPITAL,23.2660970,77.4007910,"Hamidia Road, Near, Bhopal Talkies, Ghora Nakkas ,Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631398,Navodaya Cancer Hospital,HOSPITAL,23.2530320,77.4617010,"Nizamuddin Road, Opp Bhel, Indrapuri, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631399,Anand Joint Replacement Centre,HOSPITAL,23.2649868,77.4656512,"Narela Sankri Road, Narela, Bhawani Campus, Paras Nagar, Ayodhya Bypass, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631400,OM Hospital,HOSPITAL,23.2507344,77.4306540,"R.K Plaza , Near Prabhat Petrol Pump, Padmanabh Nagar, Govindpura",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631401,Jupiter Hospital,HOSPITAL,23.2503903,77.4226280,"Chiklod Road, Jinsi, Jahangirabad, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631402,Indira IVF Bhopal,HOSPITAL,23.2310720,77.4435820,"Manya Arcade ,Commercial Scheme Zone Waroad",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631403,Hardev Hospital,HOSPITAL,23.2725020,77.3444750,"Bhopal Bypass Road, Sant Hiroadaram Nagar, Hemu Kalani, Bairagarh, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631404,Chirayu Health & Medicare Pvt. Ltd.,HOSPITAL,23.2581350,77.3971610,"Nakkar Khana, Peer Gate, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631405,Sachin Mamta Hospital,HOSPITAL,23.2495640,77.4716530,"Raisen Rd, Sonagiri Square,Bhel, Piplani, Sonagiri, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631406,A.K. Hospital,HOSPITAL,23.2241120,77.3998110,"Sanjay Complex, 7Th Block, Mata Mandir Square, Aradhana Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631407,Nandan Hospital,HOSPITAL,23.2704374,77.4014810,"Raj Deo Colony, Qazi Camp, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631408,Mansi Hospital,HOSPITAL,23.2570990,77.4186070,"Pul Bogda Road Near Chadakyapuri, Railway Gate, Ganpati Chowk, Aish Bagh, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631409,Aggrawal's Bombay Children Hospital,HOSPITAL,23.2457650,77.4002823,"Near Mlb Girls College, Professors Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631410,25Th Battalion Hospital,HOSPITAL,23.2218100,77.3802680,"Bhadbhada Road, Police Radio Colony, Tt Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631411,Suyash Hospital,HOSPITAL,23.2696244,77.3956623,"Janki Nagar, Chunabhatti",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631412,Dr Rahul Agarwal ENT Clinic,HOSPITAL,23.2197879,77.4341465,"Arera Colony, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631413,Swastik Hospital,HOSPITAL,23.2522680,77.4965810,"Patel Nagar, Raisen Road, Patel Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631414,Narayan Shri Homeopathic Hospital,HOSPITAL,23.2644390,77.4194740,"Ashok Garoaden Bank Colony, Pushpa Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631415,ASG Eye Hospital,HOSPITAL,23.2154253,77.4388478,"Market Road , Near Habibganj Naka, Arera Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631416,Devi Rajeshwari Hospital,HOSPITAL,23.2516410,77.4585230,"Raisen Rd, Indrapuri Sector, A, Indrapuri, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631417,ABM Muntispeciality Hospital,HOSPITAL,23.2633705,77.3938848,"Thelay Wali Sadak, Kohefiza, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631418,Muskan Children's & General Hospital Bhopal,HOSPITAL,23.2768125,77.4028700,"Green Park Colony Main Road, Berasiya Road, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631419,Apple hospital,HOSPITAL,23.2511711,77.4150939,"Pratap Nagar, Jahangirabad, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631420,Sahaj Hospital,HOSPITAL,23.2617720,77.4284130,"Mayur Vihar, Ashoka Garden, Ashoka Garden, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631421,Peoples General Hospital,HOSPITAL,23.2743460,77.4027430,"Raj Deo Colony, Qazi Camp ,Congress Nagar, Raj Deo Colony, Jp Nagar",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631422,Pulse Hospital,HOSPITAL,23.2605895,77.4049403,"Mangalwara, Azad Market, Peer Gate Area, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631423,Balaji Fracture & General Hospital,HOSPITAL,23.2503440,77.4716330,"Raisen Road , Sonagiri, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631424,Himalaya Optical Bhopal,HOSPITAL,23.2329790,77.4297340,"Db City, Arera Hill Road, Maharana Pratap Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631425,Cancer Hospital,HOSPITAL,23.2730800,77.3805770,Idgah Hills,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631426,Lord Buddha Hospital,HOSPITAL,23.2386597,77.4859876,"Awadhpuri Road, Tagore Nagar, Awadhpuri, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631427,Jindal Maternity Hospital,HOSPITAL,23.2305830,77.3932195,"Saraswati Nagar, Jawahar Chowk, Stt Nagar, Shastri Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631428,Kiishnani Hospital,HOSPITAL,23.2720075,77.3452807,Sant Hiroadaram Ki Kutiya Ke Samne Main Road Bairagad,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288631429,Manya Hospital,HOSPITAL,23.2676797,77.3947884,"Aali Manzil Rd, Badabagh, Shahjahanabad, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793800,Global Hospital,HOSPITAL,23.3234750,77.4050680,Lambakheda,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793801,Srijan General Hospital And Nursing Home,HOSPITAL,23.2813234,77.4662053,"Housing Boaroad Colony, Ayodhya Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793804,Mohit Day Care Hospital,HOSPITAL,23.2803360,77.4656150,"Near St Thomas School, Ayodhya Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793808,New star hospital,HOSPITAL,23.2781820,77.4030200,"Komal Complexdig Bunglow, Berasiya Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793809,Aadhar Hospital,HOSPITAL,23.3029930,77.4085620,"Radha Krishna Colony, Karond, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793810,Datar Hospital,HOSPITAL,23.5215600,77.8109620,"Nikasa, Baripura, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793813,Sight Advance Eye Hospital,HOSPITAL,23.5192249,77.8152660,"Sherpura, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793816,New medical college and hospital,HOSPITAL,23.5172370,77.7985790,"Near Satya Sai Agro Limited, Shastri Nagar, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793822,Central Hospital,HOSPITAL,23.2817728,77.3592499,"Indira Vihar, Airport Road, Tilak Society, Lalghati",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793828,Pile Clinic,HOSPITAL,23.5227330,77.8091936,"Swarn Kar Colony, Near Syndicate Bank, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793831,Shri Sai Hospital,HOSPITAL,23.3030480,77.4122100,"Bypass Road Near Hotel Vyanjan, Bhanpur, Karond, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793834,Shradha Hospital,HOSPITAL,23.2955194,77.3457958,"Airport Road, Gandhi Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793840,Promise Children & general Hospital,HOSPITAL,23.2926896,77.4037377,"Fiza Colony, Berasiya Road, Infront Of Triveni Heights, Housing Boaroad Colony, Karond",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793842,Mahaveer Institute of Medical Sciences and Research,HOSPITAL,23.3123573,77.3653810,"Near Rgpv, Opposite Central Jail, By Pass Road, Adjacent To It Park",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793843,"Divisional Railway Hospital, Bhopal",HOSPITAL,23.2800110,77.4223070,Nishatpura,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793845,Vidhata Multi Speciality Hospital,HOSPITAL,23.3041550,77.4363580,"Raslakhedi, Bhanpur Vidish Road",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793846,New Apex Hospital,HOSPITAL,23.2779560,77.4030850,"Berasiya Road, Dig Bunglow, Sindhi Colony",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793847,Capital Hospital,HOSPITAL,23.3029552,77.4061754,"Radha Krishna Colony, Karond, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793850,Peoples College Of Paramedical Science & Research Center,HOSPITAL,23.3015440,77.4196810,"New Bhanpur Bridge Road, Peoples Campus, Bhanpur, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793851,AnupVerma Hospital,HOSPITAL,23.5186883,77.7979077,"Sanchi Road, Shastri Nagar, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793858,Jeevan Dhara Hospital,HOSPITAL,23.5123348,77.8123317,"Royal City Colony, Durga Nagar, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793860,Carewell Multispeciality Hospital,HOSPITAL,23.2813490,77.3767580,"Gufa Mandir Road, Vitthal Nagar, Nayapura, Lalghati",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793863,Maa Hospital And Research Center,HOSPITAL,23.5327356,77.8161431,"Unnamed Road, Shri Ram Nagar, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793866,Jeevanti Hospital,HOSPITAL,23.5226780,77.8212245,"Civil Line, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793870,Jeewanshree Hospital,HOSPITAL,23.3030040,77.4089620,"Radha Krishna Colony, Karond, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793871,Dr. Hari Shankar Memorial Hospital,HOSPITAL,23.5223169,77.8086595,"Baripura, Swarnkar Colony, Baripura, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793872,Sarvottam Hospital,HOSPITAL,23.2775970,77.3725020,"Gufa Mandir Road Opp Sbi, Janki Nagar, Lalghati",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793874,Jeevan Shree Hospital,HOSPITAL,23.3029110,77.4088230,"Radha Krishna Colony, Karond, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793875,Akash Jyothi Hospital,HOSPITAL,23.5193466,77.8155411,"Durganagar, Chowraha, Civil Lines, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793881,Max Hospital,HOSPITAL,23.2920061,77.4147566,"Bhopal Mandi, Bhanpur, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793884,Sparsh Med care Hospital,HOSPITAL,23.2820810,77.4034130,"Near V-Mart, Dig Banglow Square, Sheetal Heights Building, Sheetal Nagar, Berasia Road, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793888,centre for sight eye care,HOSPITAL,23.5239333,77.8125832,"Station Road, Swarnkar Colony, Baripura, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793891,Miracle Hospital & Maternity Home,HOSPITAL,23.5224870,77.8113490,"Old Bus Stand, Hospital Road, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793893,Somnath Hospital,HOSPITAL,23.2958957,77.3450567,"Ayodhya Bypass Road, Adarsh Colony, Gandhi Nagar, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7288793894,Atal Bihari Vajpayee Medical College,HOSPITAL,23.5146238,77.8002594,"Atal Bihari Vajpayee Medical College, Shastri Nagar, Vidisha",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423119,Sanjivani Hospital,HOSPITAL,23.3630531,77.3999805,Eint Khedi,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423120,Dirghayu Hospital,HOSPITAL,23.1983350,77.0848745,"Guljari Ka Bagicha, Sindhi Colony, Sehore",Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423122,Rajeev Gandhi Memorial Hospital,HOSPITAL,24.0908255,77.6699179,Sironj,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423125,Preetanand Hospital,HOSPITAL,23.7485517,77.8012155,Kagpur,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423126,Tripti Hospital & Maternity,HOSPITAL,23.4152668,77.0809098,Shyampur,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423134,Sharma Hospital,HOSPITAL,23.9252050,77.7028943,Satpada Hat,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423145,Chandsi Hospital,HOSPITAL,23.8526184,77.9285316,"Sirong Road, Ganj Basoda",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423146,Sai Seva Hospital,HOSPITAL,23.1973610,77.0887178,"Badiyakheri, Sehore",Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423157,Nidan Hitech Hospital,HOSPITAL,23.2014050,77.0849397,"Near New Bus Stand, Sindhi Colony, Sehore",Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423163,Metro Hospital,HOSPITAL,24.1051630,77.6940139,"Chatri Naka Road, Sironj",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423167,Government Hospital,HOSPITAL,23.6138960,78.1959780,Haidergarh Basoda,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423168,Rudra Hospital & Maternity Trauma Centre,HOSPITAL,23.1527049,77.1526925,Barkhedi,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423169,Sudama Hospital,HOSPITAL,23.3664024,77.4013890,Eint Khedi,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423181,Aastha Hospital,HOSPITAL,23.8576659,77.9465046,Behlot,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423190,Kriparam Hospital,HOSPITAL,23.8587032,77.9412513,"Basoda - Bareth Road, Ganj Basoda",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423191,Surya Hospital,HOSPITAL,23.1983365,77.0834803,"Sindhi Colony, Sagar Road, Sehore",Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423201,Kalptaru Hospital,HOSPITAL,23.8555103,77.9400435,Ganj Basoda,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423202,Sisodiya Hospital,HOSPITAL,23.1980826,77.0832589,"Sindhi Colony, Sehore",Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423205,Basant Bhanwar Nursing Home,HOSPITAL,23.2250706,77.0754353,"Narsing Gad Road, Bijori",Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423212,Sudha Hospital,HOSPITAL,23.8595580,77.9425030,"Bareth Road, Ganj Basoda",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423219,Sai Hospital,HOSPITAL,24.1030070,77.6980730,"Link Road, Chatri Naka Road, Sironj",Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423220,"Government Hospital, Maian",HOSPITAL,23.1711271,76.6621156,Maina,Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423224,Pratigya Hospital,HOSPITAL,23.3796596,77.1666241,"Jod, Tehsil, Shampur, Duraha",Sehore,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423225,Mona Hospital and Dental Clinic,HOSPITAL,23.8579735,77.9408410,Ganj Basoda,Vidisha,,PRIVATE_STANDARD,false,true,,OSM
+node_7518423232,Dev Shree Hospital,HOSPITAL,23.6253793,77.4235648,Tikankhedi,Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_7594160425,"SubCentre,Lasudliya Par",DIAGNOSTIC,22.9599455,76.6662803,Lasudliya Par,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7594256445,"SubCentre,Arnia Johari",DIAGNOSTIC,22.8982157,76.8161561,Arnia Johari,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7594418820,"Civil Hospital,Ashta",DIAGNOSTIC,23.0226890,76.7245138,"Sai Colony,Ashta",Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7594803724,"SubCentre,Bager",DIAGNOSTIC,22.9753137,76.8040909,Bager,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7594976782,"SubCentre,Rithwar",DIAGNOSTIC,22.7428344,77.2907013,Rithwar,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7595010868,"SubCentre,Seelkanth",DIAGNOSTIC,22.5928259,77.2421332,Seelkanth,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7595023700,"SubCentre,Semalpani Kadeem",DIAGNOSTIC,22.7025454,77.1897644,Semalpani Kadeem,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7595217048,"SubCentre,Singhpur",DIAGNOSTIC,22.8240670,77.1955814,Singhpur,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_7622955139,"SubCentre,Sangul",DIAGNOSTIC,23.8877519,77.6348072,Nateran,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7623494443,"SubCentre,Kodiya",DIAGNOSTIC,23.2017879,77.2586341,Huzur,Bhopal,,PRIVATE_STANDARD,false,false,,OSM
+node_7632557664,"SubCentre,Bichiya",DIAGNOSTIC,23.7704532,77.5795792,Nateran,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7883415375,"SubCentre, Mahothi",DIAGNOSTIC,24.2171112,77.3639489,Mahothi,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7883445611,"SubCentre, Kirvaya",DIAGNOSTIC,23.9602469,77.9570751,Kirvaya,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7883464229,"SubCentre, Uhar",DIAGNOSTIC,24.0055961,77.8094925,Uhar,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7883479302,"SubCentre, Okhali Kheda",DIAGNOSTIC,24.2155079,77.4531278,Okhali Kheda,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7883485550,"SubCentre, Masoodpur",DIAGNOSTIC,23.9908563,77.9377544,Masoodpur,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_7919371309,"SubCentre, Ahmadpur",DIAGNOSTIC,23.5982721,77.6872699,Ahmadpur,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8002140897,"SubCentre, Dhuradakalan",DIAGNOSTIC,22.8583514,76.5434700,Dhuradakalan,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8002147159,"SubCentre, Jhalki",DIAGNOSTIC,22.9914760,76.9748976,Jhalki,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8002174210,"SubCentre, Vasudev",DIAGNOSTIC,22.6854008,77.1387172,Vasudev,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8002183711,"SubCentre, Nandner",DIAGNOSTIC,22.8331447,77.9678630,Nandner,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8002223884,"SubCentre, Aarya",DIAGNOSTIC,22.9215669,76.9418880,Aarya,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8002257810,"SubCentre, Harnawada",DIAGNOSTIC,23.0767089,76.5484130,Harnawada,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8002287086,"SubCentre, Chhitgaon Mouji",DIAGNOSTIC,22.7394170,77.2469182,Chhingaon Mouji,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8002394186,"SubCentre, Johad",DIAGNOSTIC,23.8429554,77.8450719,Johad,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8005234842,"SubCentre, Hatiyakheda",DIAGNOSTIC,23.4638370,77.2412601,Hatiyakheda,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005241693,"SubCentre, Chandbad",DIAGNOSTIC,23.5920067,77.1578488,Chandbad,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005249289,"SubCentre, Darkheda",DIAGNOSTIC,23.0064894,76.5591194,Darkheda,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005263395,"SubCentre, Sothi",DIAGNOSTIC,23.4506569,77.1170993,Sothi,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005266025,"SubCentre, Jawaharkheda",DIAGNOSTIC,22.8897163,77.8577263,Jawaharkheda,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005274045,"SubCentre, Semli Jadid",DIAGNOSTIC,23.0312864,77.1367115,Semli Jadid,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005280158,"SubCentre, Balondiya",DIAGNOSTIC,23.0047487,77.2526300,Balondiya,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005303284,"SubCentre, Sardarnagar",DIAGNOSTIC,22.8479086,77.8967880,Sardarnagar,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005320797,"SubCentre, Hakimabad",DIAGNOSTIC,23.0850516,76.7020999,Hakimabad,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005320875,"SubCentre, Nipaniya Kalan",DIAGNOSTIC,23.2935166,77.0361174,Nipaniya Kalan,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005359066,"SubCentre, Bedakhedi",DIAGNOSTIC,23.0599311,76.7967340,Bedakhedi,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005403727,"SubCentre, Chhingaon Kachhi",DIAGNOSTIC,22.5915964,77.2982959,Chhingaon Kachhi,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005480467,"SubCentre, Lasudiya Goyal",DIAGNOSTIC,23.0413526,76.9221497,Lasudiya Goyal,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005495884,"SubCentre, Dhabla Ray",DIAGNOSTIC,23.0182299,76.8827850,Dhabla Ray,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005546424,"SubCentre, Golukhedi",DIAGNOSTIC,23.0627345,76.9138610,Golukhedi,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005567389,"SubCentre, Pagariahat",DIAGNOSTIC,22.8934457,76.6534510,Pagariahat,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005579826,"SubCentre, Patan",DIAGNOSTIC,23.3957567,77.2158690,Patan,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005655680,"SubCentre, Brijishnagar",DIAGNOSTIC,22.9562574,77.1316276,Brijishnagar,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005665415,"SubCentre, Siradi",DIAGNOSTIC,23.3606643,77.1171744,Siradi,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005706077,"SubCentre, Tiladia",DIAGNOSTIC,22.6361209,77.3208332,Tiladia,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005731327,"SubCentre, Dodi",DIAGNOSTIC,23.2861444,77.1789442,Dodi,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005743861,"SubCentre, Panguradia",DIAGNOSTIC,22.7039923,77.5205693,Panguradia,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8005757835,"SubCentre, Jharkheda",DIAGNOSTIC,23.3699803,77.1832064,Jharkheda,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8006093854,"SubCentre, Kuakhedi",DIAGNOSTIC,23.5565512,77.9032058,Kuakhedi,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8008247067,"SubCentre, Banya",DIAGNOSTIC,22.7350557,77.5525667,Banya,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8008262491,"Primary Health Centre, Maina",DIAGNOSTIC,23.1652142,76.6660497,Maina,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8008263356,"SubCentre, Satrana",DIAGNOSTIC,22.7108635,77.3520836,Satrana,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8008280250,"SubCentre, Rolagaon",DIAGNOSTIC,22.8740738,76.7668378,Rolagaon,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8008299432,"Primary Health Centre, Mardanpur",DIAGNOSTIC,22.6502036,77.4588058,Mardanpur,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8008313356,"SubCentre, Chakaldi",DIAGNOSTIC,22.7910006,77.3739694,Chakaldi,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8008314083,"SubCentre, Nipania Kalan",DIAGNOSTIC,23.1395831,76.7867370,Nipania Kalan,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8008344517,"SubCentre, Gilloar",DIAGNOSTIC,22.6598177,77.1938856,Gilloar,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8008842674,"SubCentre, Rawan",DIAGNOSTIC,23.7317344,77.7373038,Rawan,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8008870282,"Primary Health Centre, Gamakhar",DIAGNOSTIC,23.8019219,77.8737451,Gamakhar,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8012241652,"SubCentre, Anandpur",DIAGNOSTIC,24.1619425,77.4383130,Anandpur,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8012299389,"SubCentre, Ghatwar",DIAGNOSTIC,24.0931013,77.8889787,Ghatwar,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8015496358,"SubCentre, Pangra",DIAGNOSTIC,22.6786995,77.4809791,Pangra,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8015514993,"SubCentre, Mugali",DIAGNOSTIC,23.0100987,76.7739630,Mugali,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8015528872,"SubCentre, Muwada",DIAGNOSTIC,23.0324436,77.1614461,Muwada,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8015536112,"SubCentre, Gajikhedi",DIAGNOSTIC,22.9969546,77.1223096,Gajikhedi,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8015555022,"SubCentre, Gwakheda",DIAGNOSTIC,23.0404723,76.8482725,Gwakheda,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8015556505,"SubCentre, Guradia Varma",DIAGNOSTIC,22.9177957,76.5159801,Guradia Varma,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8015570182,"SubCentre, Borkheda",DIAGNOSTIC,22.6690968,77.2266340,Borkheda,Sehore,,PRIVATE_STANDARD,false,false,,OSM
+node_8015595633,"SubCentre, Bareth",DIAGNOSTIC,23.9136144,77.9977915,Bareth,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8015603470,"SubCentre, Unarshikalan",DIAGNOSTIC,24.3050354,77.3455873,Unarshikalan,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8015631897,"SubCentre, Khamkheda",DIAGNOSTIC,23.8379085,78.2241432,Khamkheda,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8015647088,"SubCentre, Bashkhedi",DIAGNOSTIC,24.2257092,77.6037901,Bashkhedi,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8015648562,"SubCentre, Murariya",DIAGNOSTIC,24.0403604,77.4788587,Murariya,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8015663380,"SubCentre, Manora",DIAGNOSTIC,23.6349402,78.0847947,Manora,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8020593894,"SubCentre, Jawati",DIAGNOSTIC,24.1527964,77.4049064,Jawati,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8020653751,"SubCentre, Chhirkheda",DIAGNOSTIC,23.5575969,77.7322047,Chhirkheda,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8020855515,"SubCentre, Sonther",DIAGNOSTIC,23.3759140,77.9980931,Sonther,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8020870020,"SubCentre, Inderwas",DIAGNOSTIC,23.7023121,78.0564089,Inderwas,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8020907716,"SubCentre, Kolua",DIAGNOSTIC,23.6764526,78.1891539,Kolua,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8020933561,"SubCentre, Dhanwas",DIAGNOSTIC,23.9387382,77.5187377,Dhanwas,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8020975889,"SubCentre, Khamkheda Kasba",DIAGNOSTIC,23.5843467,77.6347509,Khamkheda Kasba,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8020991326,"SubCentre, Jhukar Jogi",DIAGNOSTIC,24.0180388,77.4423547,Jhukar Jogi,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021004948,"SubCentre, Rusalli",DIAGNOSTIC,24.1135188,77.5286380,Rusalli,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021098803,"SubCentre, Tharr",DIAGNOSTIC,23.5129057,77.9567300,Tharr,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021120321,"SubCentre, Dhamnod",DIAGNOSTIC,23.6557423,78.2286492,Dhamnod,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021121243,"SubCentre, Devkhajuri",DIAGNOSTIC,23.6730983,77.7737291,Devkhajuri,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021140974,"SubCentre, Chatholi",DIAGNOSTIC,23.6507436,77.9707867,Chatholi,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021164277,"SubCentre, Pipaliyahat",DIAGNOSTIC,24.2400147,77.6169090,Pipaliyahat,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021190415,"SubCentre, Pipraha",DIAGNOSTIC,23.7756207,78.2435156,Pipraha,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021198719,"SubCentre, Pawai",DIAGNOSTIC,23.7556002,77.9459752,Pawai,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021213637,"Primary Health Centre, Kagpur",DIAGNOSTIC,23.7434387,77.7989672,Kagpur,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021291357,"SubCentre, Gunnotha",DIAGNOSTIC,23.5663879,78.1959924,Gunnotha,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021453148,"SubCentre, Imlani",DIAGNOSTIC,24.0081507,77.7267899,Imlani,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021482111,"SubCentre, Puragosai",DIAGNOSTIC,23.5441162,78.0878209,Puragosai,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021725032,"SubCentre, Hinotiya Mali",DIAGNOSTIC,23.9471293,77.6252478,Hinotiya Mali,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8021746654,"SubCentre, Jaroda",DIAGNOSTIC,23.9256195,77.8945389,Jaroda,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8023730535,"SubCentre, Saharwasa",DIAGNOSTIC,24.0055911,78.1057817,Saharwasa,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8023740251,"SubCentre, Atasemar",DIAGNOSTIC,23.7259292,78.0094623,Atasemar,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_8023754703,"SubCentre, Imlabda",DIAGNOSTIC,23.6572019,78.0221061,Imlabda,Vidisha,,PRIVATE_STANDARD,false,false,,OSM
+node_9103869480,Modi Hospital,HOSPITAL,23.2759059,77.4561599,"SDX-90, New minal, Bhopal",Bhopal,general,PRIVATE_STANDARD,false,true,,OSM
+node_9889725284,Hind Spine Clinic,CLINIC,23.2104222,77.4315482,"E7 ,HIG - 454 Arera Colony, Infront of 1100 Quaters, Hanuman Temple, Beside Multi Hospital, Bhopal, Arera Colony, ,Maharashtra, India, Bhopal",Bhopal,physiotherapist;spine,PRIVATE_STANDARD,false,false,,OSM
+node_11002939999,CIVIL HOSPITAL,HOSPITAL,23.2564166,77.4094808,"Sultania Road, Bhopal",Bhopal,,PRIVATE_STANDARD,false,true,,OSM
+node_11763334804,Siddharth Homeopathic Clinic,CLINIC,23.1806052,77.4568483,Bhopal,Bhopal,homeopathy,PRIVATE_STANDARD,false,false,,OSM
+node_12072440214,Umang Speech And Hearing Clinic,CLINIC,23.2172189,77.4300205,"S/7, 2nd Floor, Metro Plaza, Bittan Market, Arera Colony, Bhopal",Bhopal,cochlear_implants;hearing_aids,PRIVATE_STANDARD,false,false,,OSM
+node_13204625025,Krishna Kids Clinic,CLINIC,23.2692928,77.4705185,"Surbhi Parisar Complex, First Floor, Ayodhya Bypass Road, Bhopal",Bhopal,paediatrics;general,PRIVATE_STANDARD,false,false,,OSM

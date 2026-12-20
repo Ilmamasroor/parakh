@@ -1,1 +1,947 @@
-id,facility_id,name,specialty,qualification,opd_days,opd_time,consult_fee_inr,languages,synthetic
+﻿id,facility_id,name,specialty,qualification,opd_days,opd_time,consult_fee_inr,languages,synthetic
+D0001,way_360534229,Dr. Vivaan Sharma,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0002,way_360534229,Dr. Vivaan Mishra,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+D0003,way_360534229,Dr. Rohan Patel,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0004,way_360534229,Dr. Kavita Jain,General Medicine,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+D0005,way_364479903,Dr. Rohan Singh,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0006,way_364479903,Dr. Meera Singh,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0007,way_364479904,Dr. Aisha Jain,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+D0008,way_364479904,Dr. Rohan Jain,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+D0009,way_413600490,Dr. Rahul Singh,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0010,way_413600490,Dr. Karan Verma,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+D0011,way_413600490,Dr. Karan Mishra,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0012,way_414564458,Dr. Priya Jain,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0013,way_414564458,Dr. Neha Gupta,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0014,way_414564458,Dr. Amit Mishra,General Medicine,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+D0015,way_414905704,Dr. Aisha Ansari,General Medicine,MBBS,Mon-Fri,10:00-14:00,600,"Hindi,English",true
+D0016,way_414905704,Dr. Aditya Gupta,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0017,node_2651560704,Dr. Aisha Sharma,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+D0018,node_2651560704,Dr. Priya Khan,General Medicine,MBBS,Tue-Sun,10:00-14:00,500,"Hindi,English",true
+D0019,node_2651560704,Dr. Arjun Verma,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0020,node_4781134061,Dr. Sana Mishra,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0021,node_4781134061,Dr. Arjun Singh,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0022,node_4781134061,Dr. Vivaan Verma,General Medicine,MBBS,Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0023,node_4781134061,Dr. Neha Mishra,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0024,node_4798854898,Dr. Amit Patel,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0025,node_4798854898,Dr. Neha Verma,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0026,node_4798854898,Dr. Kavita Mishra,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+D0027,node_4798854898,Dr. Rahul Sharma,General Medicine,MBBS,Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0028,node_4798865397,Dr. Rohan Jain,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+D0029,node_4798865397,Dr. Sana Ansari,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+D0030,node_4798865397,Dr. Priya Singh,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0031,node_4798865397,Dr. Rahul Verma,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+D0032,node_4807059899,Dr. Rohan Mishra,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+D0033,node_4807059899,Dr. Neha Patel,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+D0034,node_4836567801,Dr. Meera Sharma,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+D0035,node_4836567801,Dr. Neha Patel,General Medicine,MBBS,Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0036,node_4836567801,Dr. Priya Jain,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0037,node_4836567801,Dr. Rohan Jain,General Medicine,MBBS,Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0038,node_7013132532,Dr. Kavita Ansari,General Medicine,MBBS,Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0039,node_7013132532,Dr. Kavita Verma,General Medicine,"MBBS, DNB",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0040,node_7013132568,Dr. Aarav Yadav,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0041,node_7013132568,Dr. Rahul Singh,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0042,node_7013132568,Dr. Rahul Jain,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+D0043,node_7013132568,Dr. Kavita Yadav,General Medicine,MBBS,Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0044,node_7013166610,Dr. Arjun Verma,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0045,node_7013166610,Dr. Meera Mishra,General Medicine,MBBS,Tue-Sun,09:00-13:00,250,"Hindi,English",true
+D0046,node_7013166610,Dr. Karan Verma,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+D0047,node_7013474294,Dr. Amit Singh,General Medicine,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+D0048,node_7013474294,Dr. Vivaan Gupta,General Medicine,MBBS,Mon-Fri,16:00-20:00,250,"Hindi,English",true
+D0049,node_7013484307,Dr. Karan Khan,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+D0050,node_7013484307,Dr. Arjun Khan,General Medicine,"MBBS, MS",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+D0051,node_7013484307,Dr. Aarav Jain,General Medicine,MBBS,Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0052,node_7013484307,Dr. Rohan Verma,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+D0053,node_7013484308,Dr. Arjun Gupta,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0054,node_7013484308,Dr. Meera Patel,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0055,node_7013484309,Dr. Rohan Patel,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0056,node_7013484309,Dr. Aarav Patel,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+D0057,node_7013484309,Dr. Ananya Mishra,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0058,node_7013590094,Dr. Kavita Jain,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0059,node_7013590094,Dr. Sana Singh,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+D0060,node_7013698771,Dr. Amit Gupta,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+D0061,node_7013698771,Dr. Rahul Singh,General Medicine,MBBS,Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0062,node_7013700387,Dr. Ananya Gupta,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0063,node_7013700387,Dr. Priya Khan,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+D0064,node_7013700387,Dr. Rohan Gupta,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+D0065,node_7013704094,Dr. Aisha Ansari,General Medicine,MBBS,Tue-Sun,16:00-20:00,200,"Hindi,English",true
+D0066,node_7013704094,Dr. Meera Patel,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+D0067,node_7013704107,Dr. Rohan Ansari,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0068,node_7013704107,Dr. Amit Gupta,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0069,node_7013744455,Dr. Aarav Verma,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0070,node_7013744455,Dr. Aisha Patel,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0071,node_7013744455,Dr. Aisha Mishra,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0072,node_7013744455,Dr. Amit Ansari,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0073,node_7013770350,Dr. Rahul Patel,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+D0074,node_7013770350,Dr. Karan Singh,General Medicine,MBBS,Mon-Sat,10:00-14:00,250,"Hindi,English",true
+D0075,node_7013770350,Dr. Priya Khan,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+D0076,node_7013804526,Dr. Neha Gupta,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0077,node_7013804526,Dr. Amit Sharma,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+D0078,node_7013804526,Dr. Sana Gupta,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+D0079,node_7013804526,Dr. Priya Ansari,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0080,node_7013804552,Dr. Meera Ansari,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0081,node_7013804552,Dr. Rahul Gupta,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0082,node_7013804557,Dr. Ananya Patel,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+D0083,node_7013804557,Dr. Sana Gupta,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0084,node_7013804557,Dr. Aisha Sharma,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+D0085,node_7013804558,Dr. Rohan Sharma,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0086,node_7013804558,Dr. Vivaan Yadav,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0087,node_7013804661,Dr. Kavita Verma,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0088,node_7013804661,Dr. Kavita Gupta,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0089,node_7013804661,Dr. Amit Jain,General Medicine,MBBS,Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0090,node_7013804661,Dr. Ananya Verma,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0091,node_7013865513,Dr. Ananya Ansari,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0092,node_7013865513,Dr. Sana Mishra,General Medicine,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+D0093,node_7013865513,Dr. Meera Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0094,node_7013865527,Dr. Kavita Gupta,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+D0095,node_7013865527,Dr. Neha Patel,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+D0096,node_7013865527,Dr. Amit Jain,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+D0097,node_7013865527,Dr. Priya Ansari,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0098,node_7013865542,Dr. Karan Patel,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+D0099,node_7013865542,Dr. Aisha Mishra,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0100,node_7013865548,Dr. Karan Jain,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+D0101,node_7013865548,Dr. Vivaan Mishra,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+D0102,node_7013865548,Dr. Amit Yadav,General Medicine,MBBS,Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0103,node_7013872912,Dr. Aditya Jain,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+D0104,node_7013872912,Dr. Aisha Jain,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0105,node_7013872912,Dr. Karan Ansari,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+D0106,node_7013885330,Dr. Meera Ansari,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0107,node_7013885330,Dr. Kavita Sharma,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+D0108,node_7013885330,Dr. Vivaan Mishra,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+D0109,node_7013885339,Dr. Meera Yadav,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0110,node_7013885339,Dr. Rahul Patel,General Medicine,MBBS,Mon-Sat,10:00-14:00,250,"Hindi,English",true
+D0111,node_7013885339,Dr. Aisha Verma,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+D0112,node_7013919332,Dr. Neha Jain,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0113,node_7013919332,Dr. Meera Ansari,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0114,node_7013919332,Dr. Vivaan Mishra,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+D0115,node_7013919332,Dr. Aarav Khan,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0116,node_7013923398,Dr. Karan Gupta,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+D0117,node_7013923398,Dr. Aarav Gupta,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0118,node_7013923398,Dr. Rahul Yadav,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0119,node_7013923398,Dr. Aisha Ansari,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0120,node_7013924260,Dr. Ananya Gupta,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+D0121,node_7013924260,Dr. Priya Ansari,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0122,node_7013924260,Dr. Ananya Jain,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0123,node_7013948320,Dr. Neha Gupta,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0124,node_7013948320,Dr. Neha Sharma,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+D0125,node_7013948320,Dr. Arjun Ansari,General Medicine,MBBS,Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0126,node_7013948320,Dr. Aisha Sharma,General Medicine,MBBS,Mon-Sat,09:00-13:00,400,"Hindi,English",true
+D0127,node_7013971836,Dr. Rahul Khan,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+D0128,node_7013971836,Dr. Neha Patel,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0129,node_7014129664,Dr. Amit Khan,General Medicine,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+D0130,node_7014129664,Dr. Karan Sharma,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0131,node_7014129664,Dr. Aisha Ansari,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+D0132,node_7014129664,Dr. Meera Patel,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0133,node_7014129665,Dr. Amit Ansari,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0134,node_7014129665,Dr. Aditya Mishra,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+D0135,node_7014129665,Dr. Arjun Ansari,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+D0136,node_7014244270,Dr. Sana Jain,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+D0137,node_7014244270,Dr. Meera Mishra,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+D0138,node_7014244270,Dr. Vivaan Patel,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0139,node_7014244271,Dr. Amit Verma,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+D0140,node_7014244271,Dr. Ananya Sharma,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+D0141,node_7014244271,Dr. Rohan Mishra,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+D0142,node_7014244271,Dr. Kavita Gupta,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+D0143,node_7014266231,Dr. Karan Ansari,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0144,node_7014266231,Dr. Aisha Khan,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0145,node_7014266231,Dr. Priya Jain,General Medicine,"MBBS, MS",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+D0146,node_7014266231,Dr. Vivaan Patel,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+D0147,node_7014694821,Dr. Priya Jain,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+D0148,node_7014694821,Dr. Kavita Singh,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0149,node_7014694821,Dr. Vivaan Sharma,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+D0150,node_7014694821,Dr. Aditya Verma,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+D0151,node_7014942436,Dr. Sana Mishra,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+D0152,node_7014942436,Dr. Sana Jain,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+D0153,node_7014942437,Dr. Meera Gupta,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0154,node_7014942437,Dr. Aisha Verma,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0155,node_7015238384,Dr. Vivaan Patel,General Medicine,MBBS,Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0156,node_7015238384,Dr. Vivaan Ansari,General Medicine,"MBBS, DNB",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0157,node_7015238384,Dr. Aarav Jain,General Medicine,MBBS,Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0158,node_7015262894,Dr. Priya Ansari,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0159,node_7015262894,Dr. Vivaan Ansari,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+D0160,node_7015262907,Dr. Neha Patel,General Medicine,MBBS,Tue-Sun,16:00-20:00,200,"Hindi,English",true
+D0161,node_7015262907,Dr. Priya Jain,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0162,node_7015262907,Dr. Rohan Yadav,General Medicine,MBBS,Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0163,node_7015296487,Dr. Rohan Verma,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0164,node_7015296487,Dr. Sana Yadav,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0165,node_7015296487,Dr. Karan Khan,General Medicine,MBBS,Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0166,node_7015296487,Dr. Sana Patel,General Medicine,MBBS,Mon-Sat,16:00-20:00,200,"Hindi,English",true
+D0167,node_7015296488,Dr. Amit Gupta,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+D0168,node_7015296488,Dr. Aisha Yadav,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+D0169,node_7015296499,Dr. Aisha Jain,general;orthopaedics;radiology;cardiology,MBBS,Mon-Fri,17:00-21:00,400,"Hindi,English",true
+D0170,node_7015296499,Dr. Priya Verma,general;orthopaedics;radiology;cardiology,"MBBS, DNB",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0171,node_7015296499,Dr. Kavita Khan,general;orthopaedics;radiology;cardiology,"MBBS, MD",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+D0172,node_7015296499,Dr. Kavita Mishra,general;orthopaedics;radiology;cardiology,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0173,node_7015548062,Dr. Meera Mishra,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0174,node_7015548062,Dr. Ananya Ansari,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0175,node_7015810930,Dr. Rahul Jain,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0176,node_7015810930,Dr. Meera Verma,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+D0177,node_7015810930,Dr. Aisha Sharma,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0178,node_7015810938,Dr. Meera Sharma,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+D0179,node_7015810938,Dr. Aisha Patel,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0180,node_7015810938,Dr. Meera Mishra,General Medicine,MBBS,Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0181,node_7015810948,Dr. Sana Yadav,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+D0182,node_7015810948,Dr. Amit Jain,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,250,"Hindi,English",true
+D0183,node_7015810948,Dr. Kavita Gupta,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+D0184,node_7015810948,Dr. Aisha Patel,General Medicine,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+D0185,node_7015810949,Dr. Karan Singh,General Medicine,MBBS,Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0186,node_7015810949,Dr. Aarav Verma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0187,node_7015810949,Dr. Neha Gupta,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0188,node_7015816092,Dr. Karan Yadav,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0189,node_7015816092,Dr. Kavita Sharma,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0190,node_7015954635,Dr. Karan Singh,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0191,node_7015954635,Dr. Aditya Gupta,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+D0192,node_7015954635,Dr. Aarav Gupta,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+D0193,node_7015971605,Dr. Kavita Gupta,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0194,node_7015971605,Dr. Ananya Khan,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0195,node_7015971605,Dr. Rohan Gupta,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0196,node_7016102821,Dr. Rohan Singh,General Medicine,MBBS,Mon-Fri,10:00-14:00,300,"Hindi,English",true
+D0197,node_7016102821,Dr. Ananya Khan,General Medicine,MBBS,Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0198,node_7016102821,Dr. Aditya Yadav,General Medicine,MBBS,Mon-Sat,17:00-21:00,400,"Hindi,English",true
+D0199,node_7016102833,Dr. Sana Yadav,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0200,node_7016102833,Dr. Vivaan Ansari,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+D0201,node_7016102833,Dr. Aisha Verma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0202,node_7016102833,Dr. Ananya Jain,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0203,node_7016102834,Dr. Sana Sharma,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0204,node_7016102834,Dr. Aditya Sharma,General Medicine,MBBS,Tue-Sun,09:00-13:00,500,"Hindi,English",true
+D0205,node_7016102834,Dr. Rahul Khan,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0206,node_7016102834,Dr. Aisha Yadav,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+D0207,node_7016104858,Dr. Sana Singh,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0208,node_7016104858,Dr. Aisha Gupta,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+D0209,node_7016104858,Dr. Kavita Khan,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0210,node_7016150778,Dr. Vivaan Jain,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+D0211,node_7016150778,Dr. Rahul Gupta,General Medicine,MBBS,Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0212,node_7016150778,Dr. Rohan Singh,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+D0213,node_7016150778,Dr. Vivaan Jain,General Medicine,MBBS,Tue-Sun,10:00-14:00,500,"Hindi,English",true
+D0214,node_7016150779,Dr. Aditya Khan,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0215,node_7016150779,Dr. Ananya Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0216,node_7016150779,Dr. Rohan Jain,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+D0217,node_7016150780,Dr. Sana Gupta,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0218,node_7016150780,Dr. Aarav Ansari,General Medicine,MBBS,Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0219,node_7016150780,Dr. Sana Khan,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0220,node_7016168278,Dr. Meera Ansari,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0221,node_7016168278,Dr. Aisha Singh,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+D0222,node_7016168371,Dr. Ananya Verma,General Medicine,"MBBS, MD",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0223,node_7016168371,Dr. Arjun Ansari,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0224,node_7016172592,Dr. Karan Patel,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+D0225,node_7016172592,Dr. Karan Verma,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0226,node_7016217250,Dr. Meera Ansari,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+D0227,node_7016217250,Dr. Aarav Yadav,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0228,node_7016243059,Dr. Vivaan Mishra,General Medicine,MBBS,Mon-Fri,17:00-21:00,400,"Hindi,English",true
+D0229,node_7016243059,Dr. Aarav Gupta,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0230,node_7016243059,Dr. Ananya Patel,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0231,node_7016243059,Dr. Aisha Singh,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+D0232,node_7016405057,Dr. Amit Ansari,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0233,node_7016405057,Dr. Arjun Sharma,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+D0234,node_7016451736,Dr. Sana Patel,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+D0235,node_7016451736,Dr. Vivaan Singh,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+D0236,node_7016451737,Dr. Neha Ansari,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0237,node_7016451737,Dr. Priya Yadav,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+D0238,node_7016451742,Dr. Rahul Jain,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0239,node_7016451742,Dr. Neha Singh,General Medicine,MBBS,Tue-Sun,17:00-21:00,300,"Hindi,English",true
+D0240,node_7016451742,Dr. Rahul Sharma,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+D0241,node_7016451755,Dr. Meera Yadav,General Medicine,MBBS,Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0242,node_7016451755,Dr. Sana Singh,General Medicine,"MBBS, DNB",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+D0243,node_7016451762,Dr. Ananya Singh,General Medicine,MBBS,Mon-Sat,16:00-20:00,400,"Hindi,English",true
+D0244,node_7016451762,Dr. Ananya Jain,General Medicine,MBBS,Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0245,node_7016451762,Dr. Aisha Gupta,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+D0246,node_7016528077,Dr. Karan Ansari,General Medicine,MBBS,Mon-Sat,09:00-13:00,400,"Hindi,English",true
+D0247,node_7016528077,Dr. Aditya Ansari,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+D0248,node_7016528077,Dr. Aisha Jain,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0249,node_7016528077,Dr. Rohan Verma,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0250,node_7016647042,Dr. Aisha Yadav,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+D0251,node_7016647042,Dr. Karan Gupta,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+D0252,node_7016647042,Dr. Ananya Verma,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,500,"Hindi,English",true
+D0253,node_7016647059,Dr. Kavita Khan,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0254,node_7016647059,Dr. Aditya Jain,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+D0255,node_7016647059,Dr. Aisha Jain,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0256,node_7016647059,Dr. Rahul Jain,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0257,node_7016647089,Dr. Amit Yadav,General Medicine,MBBS,Mon-Fri,09:00-13:00,200,"Hindi,English",true
+D0258,node_7016647089,Dr. Rahul Yadav,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0259,node_7016647089,Dr. Arjun Mishra,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0260,node_7016647089,Dr. Priya Jain,General Medicine,MBBS,Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0261,node_7016714429,Dr. Neha Ansari,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+D0262,node_7016714429,Dr. Ananya Singh,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+D0263,node_7016714429,Dr. Rohan Ansari,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+D0264,node_7016767826,Dr. Aarav Jain,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0265,node_7016767826,Dr. Arjun Yadav,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0266,node_7016826974,Dr. Neha Jain,General Medicine,MBBS,Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0267,node_7016826974,Dr. Neha Patel,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0268,node_7016826974,Dr. Neha Yadav,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+D0269,node_7017074866,Dr. Arjun Jain,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+D0270,node_7017074866,Dr. Aarav Yadav,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+D0271,node_7017098522,Dr. Neha Mishra,General Medicine,MBBS,Mon-Sat,09:00-13:00,400,"Hindi,English",true
+D0272,node_7017098522,Dr. Ananya Singh,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0273,node_7017098522,Dr. Aarav Sharma,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0274,node_7017098522,Dr. Neha Khan,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0275,node_7017098523,Dr. Amit Jain,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+D0276,node_7017098523,Dr. Ananya Singh,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+D0277,node_7017098523,Dr. Neha Jain,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0278,node_7017098523,Dr. Rahul Yadav,General Medicine,"MBBS, MD",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0279,node_7017098524,Dr. Vivaan Patel,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+D0280,node_7017098524,Dr. Priya Patel,General Medicine,"MBBS, DNB",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0281,node_7017098524,Dr. Rohan Mishra,General Medicine,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+D0282,node_7017098524,Dr. Neha Mishra,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+D0283,node_7017098529,Dr. Karan Mishra,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0284,node_7017098529,Dr. Rohan Ansari,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+D0285,node_7017170463,Dr. Kavita Mishra,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+D0286,node_7017170463,Dr. Aarav Jain,General Medicine,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0287,node_7017180604,Dr. Rohan Patel,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0288,node_7017180604,Dr. Amit Yadav,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+D0289,node_7017180604,Dr. Rohan Sharma,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+D0290,node_7017489010,Dr. Sana Khan,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+D0291,node_7017489010,Dr. Rahul Patel,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+D0292,node_7017489010,Dr. Rahul Yadav,General Medicine,MBBS,Mon-Sat,17:00-21:00,250,"Hindi,English",true
+D0293,node_7017489010,Dr. Arjun Sharma,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+D0294,node_7017489021,Dr. Karan Yadav,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0295,node_7017489021,Dr. Aisha Mishra,General Medicine,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+D0296,node_7017489027,Dr. Ananya Khan,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+D0297,node_7017489027,Dr. Ananya Jain,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0298,node_7017551831,Dr. Vivaan Gupta,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+D0299,node_7017551831,Dr. Arjun Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0300,node_7017551831,Dr. Sana Jain,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+D0301,node_7018318348,Dr. Amit Patel,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+D0302,node_7018318348,Dr. Priya Mishra,General Medicine,MBBS,Tue-Sun,16:00-20:00,500,"Hindi,English",true
+D0303,node_7018318348,Dr. Rohan Patel,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0304,node_7088099826,Dr. Ananya Gupta,General Medicine,"MBBS, MD",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0305,node_7088099826,Dr. Neha Mishra,General Medicine,MBBS,Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0306,node_7088099826,Dr. Arjun Mishra,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0307,node_7088099826,Dr. Neha Verma,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0308,node_7089008040,Dr. Aditya Mishra,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+D0309,node_7089008040,Dr. Sana Jain,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+D0310,node_7089008040,Dr. Rohan Yadav,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0311,node_7089244955,Dr. Aisha Sharma,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0312,node_7089244955,Dr. Aditya Khan,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+D0313,node_7095366147,Dr. Vivaan Mishra,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0314,node_7095366147,Dr. Priya Mishra,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0315,node_7095366147,Dr. Neha Mishra,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+D0316,node_7096134206,Dr. Aditya Jain,General Medicine,MBBS,Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0317,node_7096134206,Dr. Sana Sharma,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0318,node_7096134206,Dr. Aarav Ansari,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+D0319,node_7096134246,Dr. Aisha Patel,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0320,node_7096134246,Dr. Kavita Singh,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0321,node_7096140058,Dr. Rohan Gupta,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+D0322,node_7096140058,Dr. Rahul Gupta,General Medicine,MBBS,Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0323,node_7096140058,Dr. Ananya Gupta,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+D0324,node_7096140058,Dr. Sana Mishra,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+D0325,node_7101724820,Dr. Sana Ansari,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0326,node_7101724820,Dr. Rohan Jain,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+D0327,node_7103220292,Dr. Aisha Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0328,node_7103220292,Dr. Rohan Yadav,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0329,node_7103460542,Dr. Rohan Patel,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+D0330,node_7103460542,Dr. Arjun Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0331,node_7104452716,Dr. Ananya Jain,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0332,node_7104452716,Dr. Sana Ansari,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+D0333,node_7104452716,Dr. Aarav Yadav,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+D0334,node_7104452716,Dr. Arjun Yadav,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0335,node_7104814403,Dr. Priya Yadav,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+D0336,node_7104814403,Dr. Amit Ansari,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0337,node_7105029095,Dr. Aisha Ansari,General Medicine,MBBS,Mon-Fri,09:00-13:00,600,"Hindi,English",true
+D0338,node_7105029095,Dr. Aarav Sharma,General Medicine,"MBBS, MD",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+D0339,node_7105029095,Dr. Aditya Sharma,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+D0340,node_7105029095,Dr. Rahul Yadav,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0341,node_7106710075,Dr. Priya Sharma,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+D0342,node_7106710075,Dr. Meera Gupta,General Medicine,MBBS,Mon-Fri,10:00-14:00,250,"Hindi,English",true
+D0343,node_7106710075,Dr. Rohan Yadav,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+D0344,node_7106710075,Dr. Ananya Gupta,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+D0345,node_7107708060,Dr. Rahul Sharma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0346,node_7107708060,Dr. Neha Sharma,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+D0347,node_7108262174,Dr. Sana Singh,General Medicine,MBBS,Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0348,node_7108262174,Dr. Arjun Yadav,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+D0349,node_7108262174,Dr. Arjun Jain,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+D0350,node_7108262174,Dr. Kavita Khan,General Medicine,MBBS,Tue-Sun,10:00-14:00,500,"Hindi,English",true
+D0351,node_7108297763,Dr. Kavita Gupta,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0352,node_7108297763,Dr. Amit Singh,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+D0353,node_7113102459,Dr. Kavita Yadav,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0354,node_7113102459,Dr. Neha Patel,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0355,node_7113102459,Dr. Kavita Gupta,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+D0356,node_7113263345,Dr. Aditya Gupta,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+D0357,node_7113263345,Dr. Vivaan Sharma,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+D0358,node_7113263345,Dr. Aditya Verma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0359,node_7288502754,Dr. Vivaan Singh,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0360,node_7288502754,Dr. Priya Gupta,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+D0361,node_7288502757,Dr. Karan Jain,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0362,node_7288502757,Dr. Priya Jain,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0363,node_7288502759,Dr. Rohan Ansari,General Medicine,"MBBS, DNB",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+D0364,node_7288502759,Dr. Aarav Gupta,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+D0365,node_7288502759,Dr. Priya Yadav,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0366,node_7288502761,Dr. Aditya Gupta,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+D0367,node_7288502761,Dr. Priya Jain,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0368,node_7288502761,Dr. Aisha Khan,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+D0369,node_7288502763,Dr. Vivaan Gupta,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+D0370,node_7288502763,Dr. Rahul Khan,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0371,node_7288502763,Dr. Neha Yadav,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+D0372,node_7288502763,Dr. Arjun Mishra,General Medicine,MBBS,Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0373,node_7288502765,Dr. Kavita Sharma,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0374,node_7288502765,Dr. Vivaan Jain,General Medicine,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+D0375,node_7288502765,Dr. Neha Yadav,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0376,node_7288502765,Dr. Karan Gupta,General Medicine,MBBS,Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0377,node_7288502766,Dr. Neha Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0378,node_7288502766,Dr. Amit Ansari,General Medicine,MBBS,Tue-Sun,09:00-13:00,600,"Hindi,English",true
+D0379,node_7288502766,Dr. Vivaan Sharma,General Medicine,MBBS,Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0380,node_7288502767,Dr. Aisha Khan,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0381,node_7288502767,Dr. Rahul Khan,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0382,node_7288502769,Dr. Arjun Patel,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0383,node_7288502769,Dr. Rohan Patel,General Medicine,MBBS,Mon-Fri,10:00-14:00,300,"Hindi,English",true
+D0384,node_7288502769,Dr. Ananya Patel,General Medicine,MBBS,Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0385,node_7288502769,Dr. Rahul Singh,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+D0386,node_7288502770,Dr. Kavita Khan,General Medicine,MBBS,Mon-Sat,16:00-20:00,200,"Hindi,English",true
+D0387,node_7288502770,Dr. Rohan Jain,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,500,"Hindi,English",true
+D0388,node_7288502770,Dr. Priya Gupta,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0389,node_7288502772,Dr. Aisha Khan,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0390,node_7288502772,Dr. Ananya Ansari,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+D0391,node_7288502772,Dr. Rohan Gupta,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+D0392,node_7288502772,Dr. Meera Ansari,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0393,node_7288502773,Dr. Aarav Jain,General Medicine,"MBBS, MS",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0394,node_7288502773,Dr. Amit Ansari,General Medicine,MBBS,Tue-Sun,16:00-20:00,500,"Hindi,English",true
+D0395,node_7288502773,Dr. Meera Sharma,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0396,node_7288502776,Dr. Sana Patel,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+D0397,node_7288502776,Dr. Meera Verma,General Medicine,MBBS,Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0398,node_7288502776,Dr. Kavita Singh,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+D0399,node_7288502776,Dr. Sana Sharma,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+D0400,node_7288502777,Dr. Karan Yadav,General Medicine,MBBS,Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0401,node_7288502777,Dr. Karan Khan,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0402,node_7288502777,Dr. Sana Gupta,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+D0403,node_7288502779,Dr. Vivaan Verma,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+D0404,node_7288502779,Dr. Ananya Yadav,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+D0405,node_7288502779,Dr. Sana Mishra,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0406,node_7288502783,Dr. Ananya Jain,General Medicine,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0407,node_7288502783,Dr. Sana Sharma,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0408,node_7288502783,Dr. Arjun Khan,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+D0409,node_7288502784,Dr. Arjun Khan,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+D0410,node_7288502784,Dr. Ananya Jain,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+D0411,node_7288502784,Dr. Rahul Jain,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+D0412,node_7288502784,Dr. Rohan Ansari,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0413,node_7288502787,Dr. Amit Singh,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0414,node_7288502787,Dr. Rohan Gupta,General Medicine,MBBS,Mon-Fri,16:00-20:00,300,"Hindi,English",true
+D0415,node_7288502792,Dr. Aditya Gupta,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0416,node_7288502792,Dr. Rahul Khan,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+D0417,node_7288502792,Dr. Kavita Ansari,General Medicine,MBBS,Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0418,node_7288502795,Dr. Amit Gupta,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0419,node_7288502795,Dr. Karan Verma,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+D0420,node_7288502795,Dr. Aisha Yadav,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+D0421,node_7288502795,Dr. Neha Gupta,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+D0422,node_7288502798,Dr. Ananya Singh,General Medicine,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+D0423,node_7288502798,Dr. Rahul Khan,General Medicine,MBBS,Mon-Fri,09:00-13:00,200,"Hindi,English",true
+D0424,node_7288502802,Dr. Rohan Sharma,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+D0425,node_7288502802,Dr. Amit Gupta,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+D0426,node_7288502802,Dr. Vivaan Mishra,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0427,node_7288502807,Dr. Sana Verma,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0428,node_7288502807,Dr. Vivaan Gupta,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+D0429,node_7288502807,Dr. Amit Khan,General Medicine,MBBS,Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0430,node_7288502807,Dr. Neha Singh,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0431,node_7288502810,Dr. Amit Verma,General Medicine,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+D0432,node_7288502810,Dr. Vivaan Jain,General Medicine,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+D0433,node_7288502810,Dr. Neha Yadav,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+D0434,node_7288502811,Dr. Rahul Verma,General Medicine,MBBS,Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0435,node_7288502811,Dr. Aarav Ansari,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+D0436,node_7288502811,Dr. Aisha Gupta,General Medicine,"MBBS, MS",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0437,node_7288502811,Dr. Ananya Jain,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0438,node_7288502813,Dr. Sana Mishra,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+D0439,node_7288502813,Dr. Sana Jain,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0440,node_7288502817,Dr. Karan Yadav,General Medicine,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+D0441,node_7288502817,Dr. Neha Patel,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0442,node_7288502818,Dr. Aisha Singh,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+D0443,node_7288502818,Dr. Amit Jain,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+D0444,node_7288502822,Dr. Aditya Jain,General Medicine,MBBS,Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0445,node_7288502822,Dr. Arjun Singh,General Medicine,MBBS,Mon-Fri,10:00-14:00,600,"Hindi,English",true
+D0446,node_7288502823,Dr. Vivaan Yadav,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0447,node_7288502823,Dr. Karan Singh,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+D0448,node_7288502823,Dr. Rohan Verma,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0449,node_7288502826,Dr. Neha Ansari,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+D0450,node_7288502826,Dr. Neha Jain,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0451,node_7288502828,Dr. Karan Yadav,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+D0452,node_7288502828,Dr. Amit Patel,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+D0453,node_7288502828,Dr. Meera Khan,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+D0454,node_7288502828,Dr. Neha Verma,General Medicine,MBBS,Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0455,node_7288502832,Dr. Rohan Gupta,General Medicine,MBBS,Tue-Sun,09:00-13:00,200,"Hindi,English",true
+D0456,node_7288502832,Dr. Vivaan Patel,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0457,node_7288502834,Dr. Neha Sharma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0458,node_7288502834,Dr. Priya Gupta,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0459,node_7288502836,Dr. Neha Khan,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+D0460,node_7288502836,Dr. Arjun Mishra,General Medicine,MBBS,Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0461,node_7288502836,Dr. Aditya Gupta,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+D0462,node_7288502839,Dr. Neha Mishra,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+D0463,node_7288502839,Dr. Aditya Sharma,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0464,node_7288502839,Dr. Sana Ansari,General Medicine,"MBBS, MD",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0465,node_7288502841,Dr. Rohan Jain,General Medicine,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+D0466,node_7288502841,Dr. Aditya Patel,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+D0467,node_7288502841,Dr. Kavita Khan,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0468,node_7288502841,Dr. Aarav Verma,General Medicine,"MBBS, MD",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0469,node_7288502842,Dr. Aarav Singh,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+D0470,node_7288502842,Dr. Aarav Sharma,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0471,node_7288502842,Dr. Ananya Gupta,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0472,node_7288502845,Dr. Amit Gupta,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0473,node_7288502845,Dr. Rahul Yadav,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0474,node_7288502848,Dr. Amit Sharma,General Medicine,MBBS,Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0475,node_7288502848,Dr. Rohan Yadav,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+D0476,node_7288631338,Dr. Rohan Singh,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0477,node_7288631338,Dr. Aarav Jain,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+D0478,node_7288631339,Dr. Amit Sharma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0479,node_7288631339,Dr. Arjun Gupta,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+D0480,node_7288631340,Dr. Sana Yadav,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0481,node_7288631340,Dr. Karan Sharma,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0482,node_7288631340,Dr. Aditya Gupta,General Medicine,MBBS,Mon-Fri,16:00-20:00,500,"Hindi,English",true
+D0483,node_7288631341,Dr. Arjun Ansari,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+D0484,node_7288631341,Dr. Aarav Verma,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0485,node_7288631341,Dr. Aisha Mishra,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+D0486,node_7288631341,Dr. Aarav Gupta,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0487,node_7288631342,Dr. Vivaan Jain,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0488,node_7288631342,Dr. Aditya Jain,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0489,node_7288631342,Dr. Neha Ansari,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+D0490,node_7288631343,Dr. Ananya Khan,General Medicine,MBBS,Tue-Sun,17:00-21:00,400,"Hindi,English",true
+D0491,node_7288631343,Dr. Karan Patel,General Medicine,MBBS,Mon-Sat,09:00-13:00,200,"Hindi,English",true
+D0492,node_7288631343,Dr. Rahul Singh,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0493,node_7288631344,Dr. Aisha Ansari,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+D0494,node_7288631344,Dr. Arjun Sharma,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+D0495,node_7288631344,Dr. Rohan Patel,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0496,node_7288631345,Dr. Rohan Khan,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+D0497,node_7288631345,Dr. Aisha Gupta,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0498,node_7288631345,Dr. Kavita Yadav,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+D0499,node_7288631346,Dr. Kavita Yadav,General Medicine,MBBS,Mon-Fri,16:00-20:00,500,"Hindi,English",true
+D0500,node_7288631346,Dr. Arjun Singh,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0501,node_7288631346,Dr. Kavita Ansari,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+D0502,node_7288631346,Dr. Kavita Yadav,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0503,node_7288631347,Dr. Aarav Ansari,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+D0504,node_7288631347,Dr. Karan Jain,General Medicine,MBBS,Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0505,node_7288631348,Dr. Neha Singh,General Medicine,"MBBS, DNB",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0506,node_7288631348,Dr. Rohan Gupta,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0507,node_7288631348,Dr. Karan Mishra,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,250,"Hindi,English",true
+D0508,node_7288631348,Dr. Arjun Patel,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0509,node_7288631349,Dr. Amit Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+D0510,node_7288631349,Dr. Arjun Verma,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0511,node_7288631349,Dr. Neha Khan,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+D0512,node_7288631350,Dr. Meera Verma,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+D0513,node_7288631350,Dr. Meera Yadav,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0514,node_7288631350,Dr. Rahul Gupta,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0515,node_7288631350,Dr. Aditya Yadav,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0516,node_7288631351,Dr. Rahul Jain,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+D0517,node_7288631351,Dr. Rohan Ansari,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0518,node_7288631351,Dr. Rahul Singh,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0519,node_7288631351,Dr. Ananya Jain,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0520,node_7288631352,Dr. Aisha Patel,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0521,node_7288631352,Dr. Aarav Ansari,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+D0522,node_7288631354,Dr. Aarav Yadav,General Medicine,"MBBS, MS",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0523,node_7288631354,Dr. Ananya Mishra,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+D0524,node_7288631354,Dr. Neha Khan,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+D0525,node_7288631354,Dr. Ananya Patel,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+D0526,node_7288631355,Dr. Karan Ansari,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+D0527,node_7288631355,Dr. Arjun Patel,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+D0528,node_7288631355,Dr. Meera Khan,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0529,node_7288631355,Dr. Arjun Ansari,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+D0530,node_7288631356,Dr. Rahul Khan,General Medicine,MBBS,Mon-Fri,17:00-21:00,300,"Hindi,English",true
+D0531,node_7288631356,Dr. Rohan Khan,General Medicine,"MBBS, DNB",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0532,node_7288631356,Dr. Priya Gupta,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0533,node_7288631357,Dr. Aisha Patel,General Medicine,MBBS,Tue-Sun,10:00-14:00,200,"Hindi,English",true
+D0534,node_7288631357,Dr. Rahul Sharma,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0535,node_7288631358,Dr. Priya Mishra,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0536,node_7288631358,Dr. Karan Ansari,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+D0537,node_7288631359,Dr. Sana Patel,General Medicine,"MBBS, DNB",Mon-Fri,10:00-14:00,250,"Hindi,English",true
+D0538,node_7288631359,Dr. Amit Khan,General Medicine,MBBS,Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0539,node_7288631359,Dr. Amit Sharma,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+D0540,node_7288631360,Dr. Rahul Sharma,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+D0541,node_7288631360,Dr. Vivaan Mishra,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0542,node_7288631361,Dr. Rahul Sharma,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+D0543,node_7288631361,Dr. Kavita Khan,General Medicine,MBBS,Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0544,node_7288631361,Dr. Sana Verma,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0545,node_7288631361,Dr. Rohan Singh,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0546,node_7288631362,Dr. Arjun Patel,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+D0547,node_7288631362,Dr. Rahul Verma,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0548,node_7288631362,Dr. Vivaan Verma,General Medicine,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+D0549,node_7288631363,Dr. Aarav Verma,General Medicine,MBBS,Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0550,node_7288631363,Dr. Ananya Gupta,General Medicine,MBBS,Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0551,node_7288631363,Dr. Rahul Khan,General Medicine,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0552,node_7288631364,Dr. Ananya Singh,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+D0553,node_7288631364,Dr. Karan Gupta,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0554,node_7288631365,Dr. Amit Sharma,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0555,node_7288631365,Dr. Rahul Ansari,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+D0556,node_7288631365,Dr. Arjun Khan,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+D0557,node_7288631365,Dr. Aarav Verma,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+D0558,node_7288631366,Dr. Aisha Mishra,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+D0559,node_7288631366,Dr. Rahul Gupta,General Medicine,MBBS,Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0560,node_7288631366,Dr. Meera Ansari,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+D0561,node_7288631367,Dr. Ananya Jain,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0562,node_7288631367,Dr. Vivaan Ansari,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+D0563,node_7288631368,Dr. Vivaan Ansari,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0564,node_7288631368,Dr. Aisha Mishra,General Medicine,MBBS,Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0565,node_7288631368,Dr. Rahul Ansari,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0566,node_7288631369,Dr. Aisha Yadav,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0567,node_7288631369,Dr. Sana Patel,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+D0568,node_7288631369,Dr. Aisha Singh,General Medicine,MBBS,Mon-Sat,17:00-21:00,250,"Hindi,English",true
+D0569,node_7288631370,Dr. Amit Gupta,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+D0570,node_7288631370,Dr. Arjun Gupta,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+D0571,node_7288631370,Dr. Sana Gupta,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+D0572,node_7288631370,Dr. Kavita Mishra,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0573,node_7288631371,Dr. Meera Yadav,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+D0574,node_7288631371,Dr. Priya Yadav,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+D0575,node_7288631371,Dr. Priya Singh,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+D0576,node_7288631372,Dr. Amit Mishra,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+D0577,node_7288631372,Dr. Kavita Jain,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+D0578,node_7288631372,Dr. Vivaan Singh,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+D0579,node_7288631372,Dr. Aisha Verma,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+D0580,node_7288631373,Dr. Rohan Jain,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+D0581,node_7288631373,Dr. Amit Jain,General Medicine,MBBS,Tue-Sun,17:00-21:00,200,"Hindi,English",true
+D0582,node_7288631374,Dr. Meera Mishra,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+D0583,node_7288631374,Dr. Rahul Sharma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+D0584,node_7288631374,Dr. Aarav Sharma,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0585,node_7288631374,Dr. Amit Singh,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+D0586,node_7288631375,Dr. Vivaan Khan,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0587,node_7288631375,Dr. Karan Mishra,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+D0588,node_7288631375,Dr. Ananya Ansari,General Medicine,MBBS,Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0589,node_7288631375,Dr. Aarav Yadav,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+D0590,node_7288631376,Dr. Aisha Patel,General Medicine,MBBS,Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0591,node_7288631376,Dr. Aisha Gupta,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0592,node_7288631376,Dr. Ananya Singh,General Medicine,"MBBS, MS",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0593,node_7288631377,Dr. Aarav Verma,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+D0594,node_7288631377,Dr. Rahul Singh,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+D0595,node_7288631377,Dr. Amit Jain,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0596,node_7288631377,Dr. Karan Patel,General Medicine,MBBS,Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0597,node_7288631378,Dr. Aarav Verma,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+D0598,node_7288631378,Dr. Aisha Gupta,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+D0599,node_7288631378,Dr. Ananya Sharma,General Medicine,MBBS,Mon-Fri,10:00-14:00,300,"Hindi,English",true
+D0600,node_7288631378,Dr. Aisha Verma,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+D0601,node_7288631379,Dr. Priya Gupta,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+D0602,node_7288631379,Dr. Aarav Yadav,General Medicine,MBBS,Mon-Fri,16:00-20:00,500,"Hindi,English",true
+D0603,node_7288631379,Dr. Vivaan Jain,General Medicine,MBBS,Tue-Sun,17:00-21:00,400,"Hindi,English",true
+D0604,node_7288631379,Dr. Priya Sharma,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0605,node_7288631380,Dr. Sana Mishra,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+D0606,node_7288631380,Dr. Aisha Mishra,General Medicine,MBBS,Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0607,node_7288631380,Dr. Kavita Gupta,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0608,node_7288631382,Dr. Arjun Mishra,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0609,node_7288631382,Dr. Meera Jain,General Medicine,MBBS,Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0610,node_7288631382,Dr. Neha Mishra,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0611,node_7288631383,Dr. Amit Yadav,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0612,node_7288631383,Dr. Rahul Patel,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+D0613,node_7288631384,Dr. Neha Singh,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+D0614,node_7288631384,Dr. Aditya Sharma,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+D0615,node_7288631384,Dr. Meera Singh,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+D0616,node_7288631385,Dr. Sana Jain,General Medicine,MBBS,Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0617,node_7288631385,Dr. Meera Khan,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+D0618,node_7288631385,Dr. Meera Mishra,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0619,node_7288631386,Dr. Aisha Mishra,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+D0620,node_7288631386,Dr. Arjun Yadav,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0621,node_7288631386,Dr. Ananya Mishra,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+D0622,node_7288631387,Dr. Aditya Yadav,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+D0623,node_7288631387,Dr. Sana Ansari,General Medicine,MBBS,Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0624,node_7288631388,Dr. Rahul Patel,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0625,node_7288631388,Dr. Aarav Singh,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0626,node_7288631389,Dr. Priya Singh,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0627,node_7288631389,Dr. Priya Singh,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+D0628,node_7288631389,Dr. Arjun Khan,General Medicine,"MBBS, MD",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0629,node_7288631389,Dr. Rahul Jain,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0630,node_7288631390,Dr. Amit Verma,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+D0631,node_7288631390,Dr. Rahul Ansari,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0632,node_7288631390,Dr. Rohan Sharma,General Medicine,"MBBS, MD",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0633,node_7288631390,Dr. Aditya Sharma,General Medicine,"MBBS, MS",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0634,node_7288631391,Dr. Rahul Sharma,General Medicine,MBBS,Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0635,node_7288631391,Dr. Neha Ansari,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0636,node_7288631391,Dr. Meera Khan,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0637,node_7288631391,Dr. Kavita Verma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+D0638,node_7288631392,Dr. Rohan Mishra,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0639,node_7288631392,Dr. Arjun Yadav,General Medicine,MBBS,Mon-Fri,17:00-21:00,600,"Hindi,English",true
+D0640,node_7288631393,Dr. Arjun Yadav,General Medicine,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+D0641,node_7288631393,Dr. Amit Mishra,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+D0642,node_7288631394,Dr. Sana Yadav,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+D0643,node_7288631394,Dr. Sana Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+D0644,node_7288631394,Dr. Aarav Sharma,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0645,node_7288631394,Dr. Sana Singh,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0646,node_7288631395,Dr. Kavita Jain,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0647,node_7288631395,Dr. Priya Patel,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0648,node_7288631395,Dr. Aisha Ansari,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0649,node_7288631395,Dr. Aditya Verma,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0650,node_7288631396,Dr. Priya Singh,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0651,node_7288631396,Dr. Meera Khan,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0652,node_7288631396,Dr. Rohan Singh,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0653,node_7288631396,Dr. Rahul Mishra,General Medicine,MBBS,Mon-Sat,17:00-21:00,400,"Hindi,English",true
+D0654,node_7288631397,Dr. Rohan Mishra,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0655,node_7288631397,Dr. Aditya Sharma,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0656,node_7288631398,Dr. Sana Gupta,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0657,node_7288631398,Dr. Aarav Verma,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+D0658,node_7288631398,Dr. Rohan Yadav,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0659,node_7288631399,Dr. Priya Mishra,General Medicine,MBBS,Tue-Sun,16:00-20:00,200,"Hindi,English",true
+D0660,node_7288631399,Dr. Sana Mishra,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0661,node_7288631400,Dr. Sana Patel,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0662,node_7288631400,Dr. Vivaan Jain,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0663,node_7288631400,Dr. Priya Singh,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+D0664,node_7288631401,Dr. Rahul Singh,General Medicine,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+D0665,node_7288631401,Dr. Rohan Yadav,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0666,node_7288631401,Dr. Rohan Patel,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+D0667,node_7288631402,Dr. Meera Yadav,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+D0668,node_7288631402,Dr. Rahul Ansari,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+D0669,node_7288631403,Dr. Neha Yadav,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+D0670,node_7288631403,Dr. Rohan Yadav,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+D0671,node_7288631403,Dr. Aarav Mishra,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+D0672,node_7288631404,Dr. Aisha Ansari,General Medicine,MBBS,Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0673,node_7288631404,Dr. Kavita Verma,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,500,"Hindi,English",true
+D0674,node_7288631404,Dr. Karan Patel,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0675,node_7288631404,Dr. Neha Gupta,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+D0676,node_7288631405,Dr. Neha Khan,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+D0677,node_7288631405,Dr. Aisha Gupta,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+D0678,node_7288631405,Dr. Sana Sharma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0679,node_7288631406,Dr. Aisha Singh,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+D0680,node_7288631406,Dr. Vivaan Khan,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0681,node_7288631406,Dr. Vivaan Ansari,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+D0682,node_7288631406,Dr. Aisha Jain,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0683,node_7288631407,Dr. Kavita Patel,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0684,node_7288631407,Dr. Aisha Ansari,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+D0685,node_7288631407,Dr. Rahul Khan,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0686,node_7288631407,Dr. Vivaan Khan,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0687,node_7288631408,Dr. Amit Jain,General Medicine,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0688,node_7288631408,Dr. Kavita Mishra,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+D0689,node_7288631408,Dr. Aditya Patel,General Medicine,MBBS,Mon-Sat,10:00-14:00,400,"Hindi,English",true
+D0690,node_7288631409,Dr. Vivaan Verma,General Medicine,MBBS,Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0691,node_7288631409,Dr. Sana Verma,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+D0692,node_7288631410,Dr. Karan Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+D0693,node_7288631410,Dr. Aisha Khan,General Medicine,MBBS,Tue-Sun,16:00-20:00,400,"Hindi,English",true
+D0694,node_7288631410,Dr. Neha Mishra,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0695,node_7288631411,Dr. Neha Yadav,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0696,node_7288631411,Dr. Rohan Verma,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+D0697,node_7288631411,Dr. Aditya Jain,General Medicine,MBBS,Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0698,node_7288631411,Dr. Neha Mishra,General Medicine,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+D0699,node_7288631412,Dr. Sana Jain,General Medicine,MBBS,Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0700,node_7288631412,Dr. Arjun Mishra,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0701,node_7288631412,Dr. Amit Gupta,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+D0702,node_7288631413,Dr. Rohan Mishra,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+D0703,node_7288631413,Dr. Meera Verma,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+D0704,node_7288631413,Dr. Neha Yadav,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+D0705,node_7288631413,Dr. Aarav Khan,General Medicine,MBBS,Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0706,node_7288631414,Dr. Aditya Ansari,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0707,node_7288631414,Dr. Neha Patel,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+D0708,node_7288631414,Dr. Neha Sharma,General Medicine,MBBS,Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0709,node_7288631415,Dr. Vivaan Mishra,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+D0710,node_7288631415,Dr. Meera Sharma,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0711,node_7288631415,Dr. Amit Sharma,General Medicine,"MBBS, DNB",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0712,node_7288631416,Dr. Rahul Jain,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0713,node_7288631416,Dr. Neha Jain,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0714,node_7288631416,Dr. Rohan Gupta,General Medicine,MBBS,Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0715,node_7288631417,Dr. Priya Patel,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+D0716,node_7288631417,Dr. Sana Verma,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0717,node_7288631418,Dr. Ananya Sharma,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0718,node_7288631418,Dr. Neha Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+D0719,node_7288631418,Dr. Amit Gupta,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+D0720,node_7288631418,Dr. Amit Ansari,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0721,node_7288631419,Dr. Ananya Ansari,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0722,node_7288631419,Dr. Karan Jain,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+D0723,node_7288631419,Dr. Aditya Sharma,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+D0724,node_7288631420,Dr. Meera Gupta,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0725,node_7288631420,Dr. Priya Singh,General Medicine,MBBS,Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0726,node_7288631420,Dr. Aditya Sharma,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+D0727,node_7288631420,Dr. Aarav Yadav,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+D0728,node_7288631421,Dr. Kavita Verma,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0729,node_7288631421,Dr. Sana Sharma,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+D0730,node_7288631422,Dr. Aisha Sharma,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0731,node_7288631422,Dr. Vivaan Verma,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0732,node_7288631422,Dr. Rahul Patel,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+D0733,node_7288631423,Dr. Amit Gupta,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0734,node_7288631423,Dr. Ananya Khan,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+D0735,node_7288631423,Dr. Priya Gupta,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0736,node_7288631424,Dr. Karan Singh,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0737,node_7288631424,Dr. Aarav Jain,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+D0738,node_7288631424,Dr. Rohan Patel,General Medicine,MBBS,Tue-Sun,10:00-14:00,200,"Hindi,English",true
+D0739,node_7288631424,Dr. Aarav Ansari,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0740,node_7288631425,Dr. Rohan Patel,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0741,node_7288631425,Dr. Arjun Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0742,node_7288631425,Dr. Meera Yadav,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+D0743,node_7288631425,Dr. Sana Sharma,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0744,node_7288631426,Dr. Amit Yadav,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+D0745,node_7288631426,Dr. Aarav Singh,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+D0746,node_7288631427,Dr. Amit Gupta,General Medicine,MBBS,Mon-Sat,17:00-21:00,300,"Hindi,English",true
+D0747,node_7288631427,Dr. Sana Gupta,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+D0748,node_7288631427,Dr. Kavita Sharma,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0749,node_7288631427,Dr. Priya Khan,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+D0750,node_7288631428,Dr. Kavita Patel,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0751,node_7288631428,Dr. Ananya Yadav,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+D0752,node_7288631428,Dr. Ananya Patel,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+D0753,node_7288631428,Dr. Ananya Yadav,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+D0754,node_7288631429,Dr. Rahul Singh,General Medicine,MBBS,Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0755,node_7288631429,Dr. Kavita Khan,General Medicine,MBBS,Tue-Sun,09:00-13:00,300,"Hindi,English",true
+D0756,node_7288793800,Dr. Neha Sharma,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0757,node_7288793800,Dr. Aisha Jain,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0758,node_7288793800,Dr. Arjun Mishra,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0759,node_7288793801,Dr. Sana Yadav,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0760,node_7288793801,Dr. Priya Jain,General Medicine,MBBS,Mon-Fri,16:00-20:00,600,"Hindi,English",true
+D0761,node_7288793804,Dr. Rohan Gupta,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+D0762,node_7288793804,Dr. Rohan Mishra,General Medicine,MBBS,Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0763,node_7288793804,Dr. Karan Singh,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0764,node_7288793808,Dr. Ananya Singh,General Medicine,"MBBS, MD",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+D0765,node_7288793808,Dr. Karan Gupta,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0766,node_7288793808,Dr. Arjun Gupta,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0767,node_7288793808,Dr. Rohan Yadav,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+D0768,node_7288793809,Dr. Aditya Patel,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+D0769,node_7288793809,Dr. Amit Mishra,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0770,node_7288793809,Dr. Vivaan Mishra,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0771,node_7288793809,Dr. Aarav Singh,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0772,node_7288793810,Dr. Arjun Jain,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,250,"Hindi,English",true
+D0773,node_7288793810,Dr. Aarav Yadav,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+D0774,node_7288793810,Dr. Aarav Singh,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0775,node_7288793810,Dr. Rahul Singh,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0776,node_7288793813,Dr. Rohan Patel,General Medicine,"MBBS, DNB",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0777,node_7288793813,Dr. Rohan Patel,General Medicine,MBBS,Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0778,node_7288793816,Dr. Amit Singh,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0779,node_7288793816,Dr. Kavita Gupta,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+D0780,node_7288793816,Dr. Neha Sharma,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0781,node_7288793822,Dr. Aarav Patel,General Medicine,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+D0782,node_7288793822,Dr. Neha Khan,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0783,node_7288793822,Dr. Meera Ansari,General Medicine,MBBS,Mon-Sat,10:00-14:00,400,"Hindi,English",true
+D0784,node_7288793822,Dr. Priya Singh,General Medicine,MBBS,Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0785,node_7288793828,Dr. Arjun Patel,General Medicine,MBBS,Tue-Sun,16:00-20:00,600,"Hindi,English",true
+D0786,node_7288793828,Dr. Rahul Khan,General Medicine,MBBS,Mon-Fri,17:00-21:00,600,"Hindi,English",true
+D0787,node_7288793828,Dr. Ananya Verma,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0788,node_7288793828,Dr. Sana Khan,General Medicine,"MBBS, MD",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+D0789,node_7288793831,Dr. Aarav Gupta,General Medicine,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+D0790,node_7288793831,Dr. Aditya Verma,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0791,node_7288793831,Dr. Neha Ansari,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+D0792,node_7288793831,Dr. Kavita Ansari,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+D0793,node_7288793834,Dr. Aarav Patel,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,250,"Hindi,English",true
+D0794,node_7288793834,Dr. Aarav Singh,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+D0795,node_7288793834,Dr. Arjun Verma,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+D0796,node_7288793834,Dr. Rahul Jain,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+D0797,node_7288793840,Dr. Ananya Singh,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0798,node_7288793840,Dr. Neha Khan,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0799,node_7288793840,Dr. Rohan Patel,General Medicine,MBBS,Mon-Fri,17:00-21:00,600,"Hindi,English",true
+D0800,node_7288793842,Dr. Kavita Jain,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0801,node_7288793842,Dr. Kavita Yadav,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0802,node_7288793842,Dr. Rohan Jain,General Medicine,MBBS,Mon-Fri,09:00-13:00,400,"Hindi,English",true
+D0803,node_7288793842,Dr. Rahul Verma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0804,node_7288793843,Dr. Aisha Patel,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+D0805,node_7288793843,Dr. Karan Jain,General Medicine,MBBS,Mon-Fri,16:00-20:00,300,"Hindi,English",true
+D0806,node_7288793843,Dr. Priya Yadav,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0807,node_7288793845,Dr. Neha Ansari,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0808,node_7288793845,Dr. Neha Mishra,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+D0809,node_7288793845,Dr. Karan Yadav,General Medicine,MBBS,Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0810,node_7288793845,Dr. Vivaan Khan,General Medicine,MBBS,Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0811,node_7288793846,Dr. Meera Khan,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+D0812,node_7288793846,Dr. Meera Singh,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0813,node_7288793846,Dr. Arjun Patel,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,500,"Hindi,English",true
+D0814,node_7288793846,Dr. Karan Khan,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+D0815,node_7288793847,Dr. Aisha Sharma,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+D0816,node_7288793847,Dr. Amit Mishra,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+D0817,node_7288793847,Dr. Rahul Khan,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+D0818,node_7288793850,Dr. Vivaan Sharma,General Medicine,MBBS,Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0819,node_7288793850,Dr. Arjun Sharma,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+D0820,node_7288793850,Dr. Arjun Patel,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0821,node_7288793850,Dr. Aisha Singh,General Medicine,MBBS,Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0822,node_7288793851,Dr. Vivaan Sharma,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+D0823,node_7288793851,Dr. Aditya Jain,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+D0824,node_7288793851,Dr. Arjun Singh,General Medicine,MBBS,Mon-Sat,09:00-13:00,400,"Hindi,English",true
+D0825,node_7288793858,Dr. Aarav Verma,General Medicine,MBBS,Mon-Fri,17:00-21:00,400,"Hindi,English",true
+D0826,node_7288793858,Dr. Aditya Yadav,General Medicine,"MBBS, MS",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0827,node_7288793858,Dr. Amit Mishra,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+D0828,node_7288793858,Dr. Neha Verma,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0829,node_7288793860,Dr. Aditya Yadav,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0830,node_7288793860,Dr. Arjun Singh,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0831,node_7288793863,Dr. Vivaan Singh,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0832,node_7288793863,Dr. Kavita Yadav,General Medicine,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0833,node_7288793863,Dr. Aisha Verma,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0834,node_7288793866,Dr. Rohan Mishra,General Medicine,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+D0835,node_7288793866,Dr. Rohan Yadav,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0836,node_7288793866,Dr. Rahul Verma,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+D0837,node_7288793866,Dr. Vivaan Ansari,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+D0838,node_7288793870,Dr. Rahul Yadav,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+D0839,node_7288793870,Dr. Rohan Khan,General Medicine,"MBBS, MD",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0840,node_7288793871,Dr. Priya Yadav,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0841,node_7288793871,Dr. Kavita Jain,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0842,node_7288793871,Dr. Aisha Gupta,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+D0843,node_7288793872,Dr. Aarav Mishra,General Medicine,MBBS,Tue-Sun,09:00-13:00,250,"Hindi,English",true
+D0844,node_7288793872,Dr. Priya Yadav,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+D0845,node_7288793874,Dr. Aisha Patel,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0846,node_7288793874,Dr. Priya Singh,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0847,node_7288793874,Dr. Aarav Verma,General Medicine,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0848,node_7288793875,Dr. Aditya Gupta,General Medicine,"MBBS, DNB",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+D0849,node_7288793875,Dr. Priya Mishra,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+D0850,node_7288793881,Dr. Kavita Sharma,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0851,node_7288793881,Dr. Kavita Singh,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+D0852,node_7288793881,Dr. Kavita Ansari,General Medicine,"MBBS, MD",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0853,node_7288793884,Dr. Aisha Yadav,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0854,node_7288793884,Dr. Rahul Mishra,General Medicine,MBBS,Tue-Sun,09:00-13:00,400,"Hindi,English",true
+D0855,node_7288793888,Dr. Aisha Ansari,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+D0856,node_7288793888,Dr. Aditya Sharma,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0857,node_7288793888,Dr. Aditya Yadav,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0858,node_7288793891,Dr. Aditya Mishra,General Medicine,"MBBS, MS",Tue-Sun,10:00-14:00,500,"Hindi,English",true
+D0859,node_7288793891,Dr. Karan Jain,General Medicine,MBBS,Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0860,node_7288793893,Dr. Aditya Ansari,General Medicine,"MBBS, MD",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0861,node_7288793893,Dr. Aditya Mishra,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0862,node_7288793893,Dr. Arjun Khan,General Medicine,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+D0863,node_7288793893,Dr. Neha Khan,General Medicine,"MBBS, MS",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+D0864,node_7288793894,Dr. Aditya Ansari,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+D0865,node_7288793894,Dr. Sana Mishra,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+D0866,node_7518423119,Dr. Aisha Gupta,General Medicine,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+D0867,node_7518423119,Dr. Ananya Mishra,General Medicine,MBBS,Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0868,node_7518423120,Dr. Meera Jain,General Medicine,"MBBS, MS",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+D0869,node_7518423120,Dr. Rahul Yadav,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0870,node_7518423120,Dr. Ananya Khan,General Medicine,MBBS,Mon-Fri,09:00-13:00,200,"Hindi,English",true
+D0871,node_7518423120,Dr. Priya Verma,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0872,node_7518423122,Dr. Karan Patel,General Medicine,MBBS,Mon-Fri,09:00-13:00,500,"Hindi,English",true
+D0873,node_7518423122,Dr. Rahul Patel,General Medicine,MBBS,Mon-Fri,10:00-14:00,400,"Hindi,English",true
+D0874,node_7518423122,Dr. Rahul Yadav,General Medicine,MBBS,Mon-Sat,16:00-20:00,300,"Hindi,English",true
+D0875,node_7518423125,Dr. Rahul Verma,General Medicine,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+D0876,node_7518423125,Dr. Aditya Verma,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+D0877,node_7518423125,Dr. Aarav Jain,General Medicine,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+D0878,node_7518423126,Dr. Kavita Gupta,General Medicine,"MBBS, DNB",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+D0879,node_7518423126,Dr. Sana Gupta,General Medicine,MBBS,"Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+D0880,node_7518423134,Dr. Vivaan Verma,General Medicine,"MBBS, DNB",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+D0881,node_7518423134,Dr. Rahul Sharma,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+D0882,node_7518423145,Dr. Arjun Gupta,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+D0883,node_7518423145,Dr. Meera Verma,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+D0884,node_7518423145,Dr. Kavita Mishra,General Medicine,"MBBS, MS",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+D0885,node_7518423146,Dr. Rahul Verma,General Medicine,"MBBS, MS",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+D0886,node_7518423146,Dr. Rahul Patel,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+D0887,node_7518423146,Dr. Amit Gupta,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0888,node_7518423146,Dr. Neha Patel,General Medicine,MBBS,Mon-Sat,09:00-13:00,600,"Hindi,English",true
+D0889,node_7518423157,Dr. Rohan Ansari,General Medicine,MBBS,Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0890,node_7518423157,Dr. Meera Ansari,General Medicine,MBBS,Tue-Sun,09:00-13:00,300,"Hindi,English",true
+D0891,node_7518423157,Dr. Sana Sharma,General Medicine,MBBS,Mon-Sat,17:00-21:00,600,"Hindi,English",true
+D0892,node_7518423157,Dr. Meera Mishra,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+D0893,node_7518423163,Dr. Neha Sharma,General Medicine,MBBS,Mon-Sat,10:00-14:00,200,"Hindi,English",true
+D0894,node_7518423163,Dr. Aditya Sharma,General Medicine,MBBS,"Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0895,node_7518423167,Dr. Meera Verma,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0896,node_7518423167,Dr. Priya Singh,General Medicine,"MBBS, MS",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+D0897,node_7518423168,Dr. Sana Sharma,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0898,node_7518423168,Dr. Aditya Gupta,General Medicine,"MBBS, MS",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+D0899,node_7518423169,Dr. Aarav Khan,General Medicine,"MBBS, DNB",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+D0900,node_7518423169,Dr. Vivaan Sharma,General Medicine,"MBBS, MD",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+D0901,node_7518423169,Dr. Amit Ansari,General Medicine,"MBBS, MD",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0902,node_7518423169,Dr. Neha Gupta,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+D0903,node_7518423181,Dr. Kavita Verma,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+D0904,node_7518423181,Dr. Rohan Patel,General Medicine,MBBS,Tue-Sun,10:00-14:00,400,"Hindi,English",true
+D0905,node_7518423181,Dr. Sana Patel,General Medicine,MBBS,Mon-Sat,09:00-13:00,250,"Hindi,English",true
+D0906,node_7518423190,Dr. Meera Ansari,General Medicine,"MBBS, MD",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+D0907,node_7518423190,Dr. Rahul Singh,General Medicine,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+D0908,node_7518423190,Dr. Kavita Ansari,General Medicine,MBBS,Mon-Fri,10:00-14:00,250,"Hindi,English",true
+D0909,node_7518423190,Dr. Sana Sharma,General Medicine,MBBS,Mon-Fri,10:00-14:00,600,"Hindi,English",true
+D0910,node_7518423191,Dr. Kavita Yadav,General Medicine,"MBBS, DNB",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0911,node_7518423191,Dr. Sana Verma,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+D0912,node_7518423191,Dr. Priya Patel,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0913,node_7518423201,Dr. Aarav Gupta,General Medicine,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+D0914,node_7518423201,Dr. Ananya Khan,General Medicine,"MBBS, MD",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+D0915,node_7518423201,Dr. Ananya Khan,General Medicine,MBBS,Tue-Sun,10:00-14:00,200,"Hindi,English",true
+D0916,node_7518423202,Dr. Neha Gupta,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+D0917,node_7518423202,Dr. Aditya Yadav,General Medicine,"MBBS, MD",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+D0918,node_7518423202,Dr. Neha Patel,General Medicine,"MBBS, DNB",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+D0919,node_7518423205,Dr. Amit Patel,General Medicine,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+D0920,node_7518423205,Dr. Aditya Yadav,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+D0921,node_7518423205,Dr. Amit Mishra,General Medicine,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+D0922,node_7518423212,Dr. Neha Ansari,General Medicine,MBBS,Mon-Fri,17:00-21:00,250,"Hindi,English",true
+D0923,node_7518423212,Dr. Aditya Singh,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+D0924,node_7518423219,Dr. Karan Khan,General Medicine,MBBS,"Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+D0925,node_7518423219,Dr. Meera Gupta,General Medicine,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+D0926,node_7518423219,Dr. Vivaan Gupta,General Medicine,MBBS,Tue-Sun,17:00-21:00,300,"Hindi,English",true
+D0927,node_7518423219,Dr. Amit Yadav,General Medicine,MBBS,Tue-Sun,09:00-13:00,500,"Hindi,English",true
+D0928,node_7518423220,Dr. Ananya Sharma,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0929,node_7518423220,Dr. Aarav Singh,General Medicine,"MBBS, MD",Mon-Fri,10:00-14:00,250,"Hindi,English",true
+D0930,node_7518423220,Dr. Ananya Patel,General Medicine,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+D0931,node_7518423220,Dr. Ananya Jain,General Medicine,"MBBS, MS",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0932,node_7518423224,Dr. Neha Ansari,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+D0933,node_7518423224,Dr. Ananya Verma,General Medicine,"MBBS, DNB",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+D0934,node_7518423224,Dr. Arjun Khan,General Medicine,MBBS,Mon-Fri,10:00-14:00,300,"Hindi,English",true
+D0935,node_7518423225,Dr. Amit Khan,General Medicine,"MBBS, MD",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+D0936,node_7518423225,Dr. Priya Mishra,General Medicine,"MBBS, DNB",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+D0937,node_7518423232,Dr. Rahul Sharma,General Medicine,"MBBS, MD",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+D0938,node_7518423232,Dr. Meera Mishra,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+D0939,node_7518423232,Dr. Kavita Mishra,General Medicine,"MBBS, DNB",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+D0940,node_7518423232,Dr. Aditya Jain,General Medicine,"MBBS, DNB",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+D0941,node_9103869480,Dr. Ananya Jain,general,"MBBS, MD",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+D0942,node_9103869480,Dr. Aditya Khan,general,"MBBS, MD",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+D0943,node_11002939999,Dr. Aditya Ansari,General Medicine,"MBBS, MS",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+D0944,node_11002939999,Dr. Amit Sharma,General Medicine,"MBBS, MS",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+D0945,node_11002939999,Dr. Aisha Khan,General Medicine,MBBS,Mon-Fri,17:00-21:00,400,"Hindi,English",true
+D0946,node_11002939999,Dr. Sana Khan,General Medicine,"MBBS, MS",Mon-Sat,09:00-13:00,600,"Hindi,English",true
