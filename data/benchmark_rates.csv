@@ -1,4 +1,4 @@
-procedure_code,scheme,rate_inr,source_name,source_url,source_year
+﻿procedure_code,scheme,rate_inr,source_name,source_url,source_year
 CONSULT_GENMED,CGHS,350,"CGHS Revised Rate List 2025 - Tier II, NABH, Semi-Private",https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025
 CONSULT_GENMED,PM-JAY,not found,NHA HBP 2.2 Manual,https://nha.gov.in/img/resources/HBP-2.2-manual.pdf,2021
 CONSULT_ORTHO,CGHS,not found,CGHS Revised Rate List 2025,https://dtl.gov.in/WriteReadData/userfiles/file/CGHS%20rate%20list%202025_merged.pdf,2025

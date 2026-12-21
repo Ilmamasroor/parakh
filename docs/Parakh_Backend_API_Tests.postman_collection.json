@@ -1,0 +1,1766 @@
+{
+  "info": {
+    "_postman_id": "a7f3e210-6c4d-4b8e-9a15-2d8f4c1e0001",
+    "name": "Parakh Backend API Tests",
+    "description": "Postman API test collection for the Healthcare Navigator (Parakh) backend (`feat/mubashshira-backend`, base path `/api/v1`).\n\n**Before running:**\n- Set `baseUrl` (default `http://localhost:8080`).\n- For endpoints marked **[Requires DB records]**, set `facilityId` (and `facilityId2`/`facilityId3` for Compare) to real `facilities.id` values from your local database.\n- For endpoints marked **[Requires ADMIN JWT]**, set `adminToken` to a valid HS256 JWT signed with your `JWT_SECRET` whose `sub` matches an `ADMIN` user with a non-null `facility_id`.\n- **Safety:** Do NOT run `[MUTATING]` requests (`POST`, `PUT`, `DELETE`) against shared or production databases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string",
+      "description": "Base URL of the Parakh backend server (without /api/v1)"
+    },
+    {
+      "key": "facilityId",
+      "value": "",
+      "type": "string",
+      "description": "Existing facilities.id from your local database (do not leave empty for Facility Details / Compare)"
+    },
+    {
+      "key": "facilityId2",
+      "value": "",
+      "type": "string",
+      "description": "Optional helper: second distinct existing facilities.id for POST /api/v1/compare"
+    },
+    {
+      "key": "facilityId3",
+      "value": "",
+      "type": "string",
+      "description": "Optional helper: third distinct existing facilities.id for POST /api/v1/compare"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string",
+      "description": "Valid Bearer JWT for a user with role=ADMIN and non-null facility_id (leave empty; never commit real tokens)"
+    },
+    {
+      "key": "serviceId",
+      "value": "",
+      "type": "string",
+      "description": "Existing service_prices.id owned by the admin's facility (auto-set by Create Service request)"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "description": "Public health check endpoint (values are currently hardcoded in HealthController).",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "health"]
+            },
+            "description": "Public endpoint. No JWT or database records required. Currently returns hardcoded UP/STATISTICAL values (TODO(Ilma))."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Contains expected health keys', () => {",
+                  "  pm.expect(body).to.include.all.keys('status', 'db', 'model', 'llm');",
+                  "  pm.expect(body.status).to.eql('UP');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Facility Discovery",
+      "description": "Public endpoints for /discover (GET /api/v1/facilities).",
+      "item": [
+        {
+          "name": "List Facilities (Default)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            },
+            "description": "Public. Returns PageResponse<FacilitySummary>. Works against an empty or populated DB."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Matches PageResponse structure', () => {",
+                  "  pm.expect(body).to.have.all.keys('items', 'page', 'size', 'total');",
+                  "  pm.expect(body.items).to.be.an('array');",
+                  "  pm.expect(body.page).to.eql(0);",
+                  "  pm.expect(body.size).to.eql(20);",
+                  "  pm.expect(body.total).to.be.a('number');",
+                  "});",
+                  "if (body.items.length > 0) {",
+                  "  pm.test('FacilitySummary item shape', () => {",
+                  "    pm.expect(body.items[0]).to.include.all.keys(",
+                  "      'id', 'name', 'type', 'category', 'city', 'lat', 'lng',",
+                  "      'specialties', 'pmjayEmpanelled', 'pmjaySynthetic', 'hasEmergency', 'source'",
+                  "    );",
+                  "    pm.expect(body.items[0].pmjaySynthetic).to.eql(true);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search Facilities (Filters, Geo & Price Sort)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?lat=23.52&lng=77.81&radiusKm=50&specialty=ORTHO&category=GOVT&type=HOSPITAL&pmjay=true&emergency=true&procedureCode=KNEE_REPLACEMENT&maxCost=180000&sort=price&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [
+                { "key": "lat", "value": "23.52" },
+                { "key": "lng", "value": "77.81" },
+                { "key": "radiusKm", "value": "50" },
+                { "key": "specialty", "value": "ORTHO" },
+                { "key": "category", "value": "GOVT" },
+                { "key": "type", "value": "HOSPITAL" },
+                { "key": "pmjay", "value": "true" },
+                { "key": "emergency", "value": "true" },
+                { "key": "procedureCode", "value": "KNEE_REPLACEMENT" },
+                { "key": "maxCost", "value": "180000" },
+                { "key": "sort", "value": "price" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            },
+            "description": "Public. **[Requires DB records]** Expects procedure `KNEE_REPLACEMENT` to exist in `procedures` (otherwise returns 404). Filters by radiusKm in memory and maxCost against `priceLow`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Matches PageResponse structure', () => {",
+                  "  pm.expect(body).to.have.all.keys('items', 'page', 'size', 'total');",
+                  "  pm.expect(body.items).to.be.an('array');",
+                  "});",
+                  "body.items.forEach((item) => {",
+                  "  pm.test(`Item ${item.id} respects filters`, () => {",
+                  "    pm.expect(item.distanceKm).to.be.at.most(50);",
+                  "    pm.expect(item.pmjayEmpanelled).to.eql(true);",
+                  "    pm.expect(item.hasEmergency).to.eql(true);",
+                  "    pm.expect(item.category).to.eql('GOVT');",
+                  "    pm.expect(item.type).to.eql('HOSPITAL');",
+                  "    pm.expect(item.specialties).to.include('ORTHO');",
+                  "    pm.expect(item.priceLow).to.be.at.most(180000);",
+                  "    pm.expect(item).to.include.all.keys('priceLow', 'priceHigh', 'distanceKm');",
+                  "  });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search Facilities (Keyword & Rating Sort)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?q=hospital&sort=rating&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [
+                { "key": "q", "value": "hospital" },
+                { "key": "sort", "value": "rating" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            },
+            "description": "Public. Case-insensitive substring search against name, city, and address, sorted by rating descending (nulls last)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Matches PageResponse structure', () => {",
+                  "  pm.expect(body).to.have.all.keys('items', 'page', 'size', 'total');",
+                  "});",
+                  "const rated = body.items.filter(i => i.rating !== undefined && i.rating !== null);",
+                  "for (let i = 1; i < rated.length; i++) {",
+                  "  pm.test(`Rating descending at index ${i}`, () => {",
+                  "    pm.expect(rated[i - 1].rating).to.be.at.least(rated[i].rating);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid — Partial Coordinates (lat without lng)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?lat=23.52",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [{ "key": "lat", "value": "23.52" }]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for lng', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('lng');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid — radiusKm Without Coordinates",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?radiusKm=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [{ "key": "radiusKm", "value": "10" }]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for radiusKm', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('radiusKm');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid — Unknown Category",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?category=INVALID",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [{ "key": "category", "value": "INVALID" }]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for category', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('category');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid — maxCost Without procedureCode",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?maxCost=50000",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [{ "key": "maxCost", "value": "50000" }]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for procedureCode', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('procedureCode');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid — Sort by Distance Without Coordinates",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?sort=distance",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [{ "key": "sort", "value": "distance" }]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for sort', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('sort');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid — Sort by Price Without procedureCode",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?sort=price",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [{ "key": "sort", "value": "price" }]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for sort', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('sort');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid — Page Size Exceeds Max (100)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?page=0&size=500",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "500" }
+              ]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for size', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('size');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid — Unknown Procedure Code",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities?procedureCode=DOES_NOT_EXIST_PROC",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [{ "key": "procedureCode", "value": "DOES_NOT_EXIST_PROC" }]
+            },
+            "description": "Public negative test. Expects 404 NOT_FOUND for unknown procedure code."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns NOT_FOUND for procedureCode', () => {",
+                  "  pm.expect(body.error.code).to.eql('NOT_FOUND');",
+                  "  pm.expect(body.error.field).to.eql('procedureCode');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Facility Details",
+      "description": "Public endpoints for /facility/:id (GET /api/v1/facilities/{id} and /services).",
+      "item": [
+        {
+          "name": "Get Facility By ID",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities/{{facilityId}}?lat=23.52&lng=77.81",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities", "{{facilityId}}"],
+              "query": [
+                { "key": "lat", "value": "23.52" },
+                { "key": "lng", "value": "77.81" }
+              ]
+            },
+            "description": "Public. **[Requires DB record]** Set collection variable `facilityId` to an existing `facilities.id`. Note: `phone` is always `null` (column missing in V1__schema.sql)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Matches FacilityDetail structure', () => {",
+                  "  pm.expect(body).to.include.all.keys(",
+                  "    'id', 'name', 'type', 'category', 'city', 'lat', 'lng', 'distanceKm',",
+                  "    'specialties', 'pmjayEmpanelled', 'pmjaySynthetic', 'hasEmergency',",
+                  "    'rating', 'source', 'address', 'phone', 'doctors'",
+                  "  );",
+                  "  pm.expect(body.phone).to.eql(null);",
+                  "  pm.expect(body.pmjaySynthetic).to.eql(true);",
+                  "  pm.expect(body.distanceKm).to.be.a('number');",
+                  "  pm.expect(body.specialties).to.be.an('array');",
+                  "  pm.expect(body.doctors).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Facility Services (English)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept-Language", "value": "en" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities/{{facilityId}}/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities", "{{facilityId}}", "services"]
+            },
+            "description": "Public. **[Requires DB record]** Set `facilityId` to an existing `facilities.id`. Returns both available and unavailable rows, ordered by `name_en ASC, room_category ASC`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns an array', () => pm.expect(body).to.be.an('array'));",
+                  "if (body.length > 0) {",
+                  "  pm.test('Matches FacilityServiceDto structure', () => {",
+                  "    pm.expect(body[0]).to.have.all.keys(",
+                  "      'procedureCode', 'name', 'roomCategory', 'priceLow', 'priceHigh', 'available', 'synthetic'",
+                  "    );",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Facility Services (Hindi)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept-Language", "value": "hi" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities/{{facilityId}}/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities", "{{facilityId}}", "services"]
+            },
+            "description": "Public. **[Requires DB record]** Set `facilityId` to an existing `facilities.id`. Returns localized Hindi procedure names when `name_hi` is non-blank."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns an array', () => pm.expect(body).to.be.an('array'));",
+                  "if (body.length > 0) {",
+                  "  pm.test('Matches FacilityServiceDto structure', () => {",
+                  "    pm.expect(body[0]).to.have.all.keys(",
+                  "      'procedureCode', 'name', 'roomCategory', 'priceLow', 'priceHigh', 'available', 'synthetic'",
+                  "    );",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Facility ID — Zero",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities/0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities", "0"]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for id', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('id');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Facility ID — Non-Numeric",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities/not-a-number",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities", "not-a-number"]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for id', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('id');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Facility Services ID — Non-Numeric",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities/not-a-number/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities", "not-a-number", "services"]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for id', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('id');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Non-Existent Facility ID",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/facilities/999999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "facilities", "999999999"]
+            },
+            "description": "Public negative test. Assumes ID 999999999 does not exist in `facilities`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns NOT_FOUND for id', () => {",
+                  "  pm.expect(body.error.code).to.eql('NOT_FOUND');",
+                  "  pm.expect(body.error.field).to.eql('id');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Facility Comparison",
+      "description": "Public read-only POST endpoint for /compare (POST /api/v1/compare). Does not mutate database records.",
+      "item": [
+        {
+          "name": "Compare 3 Facilities (Custom Weights, EN)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "en" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityIds\": [{{facilityId}}, {{facilityId2}}, {{facilityId3}}],\n  \"procedureCode\": \"KNEE_REPLACEMENT\",\n  \"lat\": 23.52,\n  \"lng\": 77.81,\n  \"weights\": {\n    \"cost\": 0.4,\n    \"distance\": 0.2,\n    \"specialty\": 0.15,\n    \"pmjay\": 0.15,\n    \"rating\": 0.1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/compare",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "compare"]
+            },
+            "description": "Public (read-only POST). **[Requires DB records]** Set `facilityId`, `facilityId2`, and `facilityId3` to 3 distinct existing `facilities.id` values and ensure `KNEE_REPLACEMENT` exists in `procedures`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns 3 ranked results', () => {",
+                  "  pm.expect(body.results).to.be.an('array').with.lengthOf(3);",
+                  "  pm.expect(body.results.map(r => r.rank)).to.eql([1, 2, 3]);",
+                  "});",
+                  "body.results.forEach((r) => {",
+                  "  pm.test(`Result rank ${r.rank} matches DTO`, () => {",
+                  "    pm.expect(r).to.include.all.keys(",
+                  "      'rank', 'facilityId', 'name', 'score', 'cost', 'distanceKm', 'pmjayEmpanelled', 'rating', 'reason'",
+                  "    );",
+                  "    if (r.cost !== null) {",
+                  "      pm.expect(r.cost).to.have.all.keys('low', 'mid', 'high', 'confidence', 'method', 'label', 'sources');",
+                  "      pm.expect(r.cost.method).to.eql('STATISTICAL');",
+                  "      pm.expect(r.cost.label).to.eql('Indicative estimate');",
+                  "    }",
+                  "  });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Compare 2 Facilities (Default Weights, HI)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "hi" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityIds\": [{{facilityId}}, {{facilityId2}}],\n  \"procedureCode\": \"KNEE_REPLACEMENT\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/compare",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "compare"]
+            },
+            "description": "Public (read-only POST). **[Requires DB records]** Set `facilityId` and `facilityId2` to 2 distinct existing `facilities.id` values and ensure `KNEE_REPLACEMENT` exists in `procedures`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns 2 ranked results without distanceKm', () => {",
+                  "  pm.expect(body.results).to.be.an('array').with.lengthOf(2);",
+                  "  pm.expect(body.results[0]).to.not.have.property('distanceKm');",
+                  "});",
+                  "if (body.results[0].cost !== null) {",
+                  "  pm.test('Uses Hindi cost label', () => {",
+                  "    pm.expect(body.results[0].cost.label).to.eql('सांकेतिक अनुमान');",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Compare — Missing Required Fields",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/compare",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "compare"]
+            },
+            "description": "Public negative test. No DB records required."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.be.oneOf(['facilityIds', 'procedureCode']);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Compare — Too Few Facilities (1)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityIds\": [1],\n  \"procedureCode\": \"KNEE_REPLACEMENT\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/compare",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "compare"]
+            },
+            "description": "Public negative test. Fails validation before DB lookup."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for facilityIds', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('facilityIds');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Compare — Too Many Facilities (4)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityIds\": [1, 2, 3, 4],\n  \"procedureCode\": \"KNEE_REPLACEMENT\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/compare",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "compare"]
+            },
+            "description": "Public negative test. Fails validation before DB lookup."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for facilityIds', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('facilityIds');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Compare — Duplicate Facility IDs",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityIds\": [1, 1],\n  \"procedureCode\": \"KNEE_REPLACEMENT\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/compare",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "compare"]
+            },
+            "description": "Public negative test. Fails validation before DB lookup."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for facilityIds', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('facilityIds');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Compare — Weights Sum != 1",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityIds\": [1, 2],\n  \"procedureCode\": \"KNEE_REPLACEMENT\",\n  \"weights\": {\n    \"cost\": 0.5,\n    \"distance\": 0.5,\n    \"specialty\": 0.5,\n    \"pmjay\": 0.0,\n    \"rating\": 0.0\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/compare",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "compare"]
+            },
+            "description": "Public negative test. Fails validation before DB lookup."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for weights', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('weights');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Compare — Partial Coordinates",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityIds\": [1, 2],\n  \"procedureCode\": \"KNEE_REPLACEMENT\",\n  \"lat\": 23.52\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/compare",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "compare"]
+            },
+            "description": "Public negative test. Fails validation before DB lookup."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for lng', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('lng');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Compare — Unknown Procedure Code",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityIds\": [1, 2],\n  \"procedureCode\": \"DOES_NOT_EXIST_PROC\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/compare",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "compare"]
+            },
+            "description": "Public negative test. Procedure lookup runs before facility ID lookup, so returns 404 even if IDs 1 and 2 do not exist."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns NOT_FOUND for procedureCode', () => {",
+                  "  pm.expect(body.error.code).to.eql('NOT_FOUND');",
+                  "  pm.expect(body.error.field).to.eql('procedureCode');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin Services",
+      "description": "Admin-scoped CRUD for /api/v1/admin/services. All requests (except unauthorized tests) require a valid ADMIN JWT in `adminToken` with an assigned `facility_id`.",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Unauthorized — List Services (No Token)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services"]
+            },
+            "description": "Security test. No JWT required; expects 401 UNAUTHORIZED."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns UNAUTHORIZED envelope', () => {",
+                  "  pm.expect(body.error.code).to.eql('UNAUTHORIZED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unauthorized — List Services (Invalid Token)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer invalid.token.value" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services"]
+            },
+            "description": "Security test with malformed Bearer token; expects 401 UNAUTHORIZED."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns UNAUTHORIZED envelope', () => {",
+                  "  pm.expect(body.error.code).to.eql('UNAUTHORIZED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Admin Services (EN)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept-Language", "value": "en" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services"]
+            },
+            "description": "**[Requires ADMIN JWT]** Lists `service_prices` scoped to the authenticated admin's `facility_id`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns an array', () => pm.expect(body).to.be.an('array'));",
+                  "if (body.length > 0) {",
+                  "  pm.test('Matches AdminServiceResponse structure', () => {",
+                  "    pm.expect(body[0]).to.have.all.keys(",
+                  "      'id', 'procedureCode', 'procedureName', 'roomCategory',",
+                  "      'priceLow', 'priceHigh', 'available', 'synthetic', 'updatedAt'",
+                  "    );",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[MUTATING] Create Service",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "en" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"procedureCode\": \"MRI_KNEE\",\n  \"roomCategory\": \"NA\",\n  \"priceLow\": 6000,\n  \"priceHigh\": 7500,\n  \"available\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services"]
+            },
+            "description": "**[MUTATING — local test DB only]** **[Requires ADMIN JWT + existing procedure `MRI_KNEE`]** Creates a `service_prices` row with `synthetic=false`, records an `audit_log` CREATE entry, and clears the `estimates` cache. Note: implementation returns `200 OK` (not `201`). Auto-stores `serviceId`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 (implementation returns 200, not 201)', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Matches AdminServiceResponse structure', () => {",
+                  "  pm.expect(body).to.have.all.keys(",
+                  "    'id', 'procedureCode', 'procedureName', 'roomCategory',",
+                  "    'priceLow', 'priceHigh', 'available', 'synthetic', 'updatedAt'",
+                  "  );",
+                  "  pm.expect(body.synthetic).to.eql(false);",
+                  "});",
+                  "if (body.id) { pm.collectionVariables.set('serviceId', String(body.id)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Create Service — Missing Required Fields",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services"]
+            },
+            "description": "**[Requires ADMIN JWT]** Negative validation test; rejected by `@Valid` before any DB write."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.be.oneOf(['procedureCode', 'priceLow', 'priceHigh']);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Create Service — priceHigh < priceLow",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"procedureCode\": \"MRI_KNEE\",\n  \"roomCategory\": \"NA\",\n  \"priceLow\": 9000,\n  \"priceHigh\": 7000,\n  \"available\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services"]
+            },
+            "description": "**[Requires ADMIN JWT]** Negative validation test; rejected before any DB write."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for priceHigh', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('priceHigh');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Create Service — Invalid roomCategory",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"procedureCode\": \"MRI_KNEE\",\n  \"roomCategory\": \"DELUXE\",\n  \"priceLow\": 6000,\n  \"priceHigh\": 7500,\n  \"available\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services"]
+            },
+            "description": "**[Requires ADMIN JWT]** Negative validation test; rejected before any DB write."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for roomCategory', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('roomCategory');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[MUTATING] Update Service",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "en" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"procedureCode\": \"MRI_KNEE\",\n  \"roomCategory\": \"NA\",\n  \"priceLow\": 6500,\n  \"priceHigh\": 8000,\n  \"available\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services/{{serviceId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services", "{{serviceId}}"]
+            },
+            "description": "**[MUTATING — local test DB only]** **[Requires ADMIN JWT + `serviceId` owned by admin's facility]** Updates price row, writes `audit_log` UPDATE entry, and clears `estimates` cache. Existing `synthetic` flag is preserved."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Updated values reflected', () => {",
+                  "  pm.expect(body).to.have.all.keys(",
+                  "    'id', 'procedureCode', 'procedureName', 'roomCategory',",
+                  "    'priceLow', 'priceHigh', 'available', 'synthetic', 'updatedAt'",
+                  "  );",
+                  "  pm.expect(body.priceLow).to.eql(6500);",
+                  "  pm.expect(body.priceHigh).to.eql(8000);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Update Service — Non-Numeric ID",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"procedureCode\": \"MRI_KNEE\",\n  \"roomCategory\": \"NA\",\n  \"priceLow\": 6500,\n  \"priceHigh\": 8000,\n  \"available\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services/not-a-number",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services", "not-a-number"]
+            },
+            "description": "**[Requires ADMIN JWT]** Negative test; rejected by parameter binding before any DB write."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for id', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('id');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[MUTATING] Delete Service",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services/{{serviceId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services", "{{serviceId}}"]
+            },
+            "description": "**[MUTATING — local test DB only]** **[Requires ADMIN JWT + `serviceId` owned by admin's facility]** Deletes price row, writes `audit_log` DELETE entry, and clears `estimates` cache."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 204', () => pm.response.to.have.status(204));",
+                  "pm.test('Empty response body', () => pm.expect(pm.response.text()).to.eql(''));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Delete Service — Zero ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/services/0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "services", "0"]
+            },
+            "description": "**[Requires ADMIN JWT]** Negative test; rejected before any DB write."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for id', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('id');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin Facility",
+      "description": "Admin-scoped facility profile & dashboard summary endpoints (/api/v1/admin/facility). There is no dedicated /api/v1/admin dashboard endpoint.",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Unauthorized — Get Admin Facility (No Token)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/facility",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "facility"]
+            },
+            "description": "Security test. No JWT required; expects 401 UNAUTHORIZED."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns UNAUTHORIZED envelope', () => {",
+                  "  pm.expect(body.error.code).to.eql('UNAUTHORIZED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Admin Facility (Dashboard Summary)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/facility",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "facility"]
+            },
+            "description": "**[Requires ADMIN JWT with assigned `facility_id`]** Returns facility profile plus `serviceCount` and `lastPriceUpdate`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Matches AdminFacilityResponse structure', () => {",
+                  "  pm.expect(body).to.have.all.keys(",
+                  "    'id', 'name', 'type', 'category', 'city', 'address', 'lat', 'lng',",
+                  "    'pmjayEmpanelled', 'pmjaySynthetic', 'hasEmergency', 'rating', 'source',",
+                  "    'specialties', 'serviceCount', 'lastPriceUpdate'",
+                  "  );",
+                  "  pm.expect(body.pmjaySynthetic).to.eql(true);",
+                  "  pm.expect(body.specialties).to.be.an('array');",
+                  "  pm.expect(body.serviceCount).to.be.a('number');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[MUTATING] Update Admin Facility",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Example Hospital Name\",\n  \"type\": \"HOSPITAL\",\n  \"category\": \"GOVT\",\n  \"city\": \"Vidisha\",\n  \"address\": \"Station Road\",\n  \"lat\": 23.525,\n  \"lng\": 77.808,\n  \"pmjayEmpanelled\": true,\n  \"hasEmergency\": true,\n  \"specialties\": [\"GENMED\", \"ORTHO\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/facility",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "facility"]
+            },
+            "description": "**[MUTATING — local test DB only]** **[Requires ADMIN JWT with assigned `facility_id`]** Replace placeholder values with your test facility's details before running. Passing `specialties: null` (or omitting it) preserves existing specialties; passing an array replaces them. Writes `audit_log` UPDATE entry and clears `estimates` cache."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Matches AdminFacilityResponse structure', () => {",
+                  "  pm.expect(body).to.have.all.keys(",
+                  "    'id', 'name', 'type', 'category', 'city', 'address', 'lat', 'lng',",
+                  "    'pmjayEmpanelled', 'pmjaySynthetic', 'hasEmergency', 'rating', 'source',",
+                  "    'specialties', 'serviceCount', 'lastPriceUpdate'",
+                  "  );",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Update Facility — Missing Required Fields",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/facility",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "facility"]
+            },
+            "description": "**[Requires ADMIN JWT]** Rejected by `@Valid` before any DB write."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Update Facility — Invalid Type",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Example Hospital Name\",\n  \"type\": \"INVALID\",\n  \"category\": \"GOVT\",\n  \"city\": \"Vidisha\",\n  \"address\": \"Station Road\",\n  \"lat\": 23.525,\n  \"lng\": 77.808,\n  \"pmjayEmpanelled\": true,\n  \"hasEmergency\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/facility",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "facility"]
+            },
+            "description": "**[Requires ADMIN JWT with assigned `facility_id`]** Negative test; rejected before updating DB."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for type', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('type');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Update Facility — Unknown Specialty Code",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Example Hospital Name\",\n  \"type\": \"HOSPITAL\",\n  \"category\": \"GOVT\",\n  \"city\": \"Vidisha\",\n  \"address\": \"Station Road\",\n  \"lat\": 23.525,\n  \"lng\": 77.808,\n  \"pmjayEmpanelled\": true,\n  \"hasEmergency\": true,\n  \"specialties\": [\"UNKNOWN_SPEC\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/facility",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "facility"]
+            },
+            "description": "**[Requires ADMIN JWT with assigned `facility_id`]** Negative test; rejected before updating DB."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for specialties', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('specialties');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Audit Logging",
+      "description": "Admin tamper-evident SHA-256 hash-chained audit trail (GET /api/v1/admin/audit).",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Unauthorized — Get Audit Log (No Token)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/audit?verify=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "audit"],
+              "query": [{ "key": "verify", "value": "true" }]
+            },
+            "description": "Security test. No JWT required; expects 401 UNAUTHORIZED."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns UNAUTHORIZED envelope', () => {",
+                  "  pm.expect(body.error.code).to.eql('UNAUTHORIZED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Audit Log (verify=true)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/audit?verify=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "audit"],
+              "query": [{ "key": "verify", "value": "true" }]
+            },
+            "description": "**[Requires ADMIN JWT with assigned `facility_id`]** Verifies the entire global `audit_log` hash chain and returns up to 200 most recent rows scoped to the admin's `facility_id` or `user_id`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Matches AuditResponse structure', () => {",
+                  "  pm.expect(body).to.have.all.keys('chainValid', 'items');",
+                  "  pm.expect(body.chainValid).to.be.a('boolean');",
+                  "  pm.expect(body.items).to.be.an('array');",
+                  "  pm.expect(body.items.length).to.be.at.most(200);",
+                  "});",
+                  "if (body.items.length > 0) {",
+                  "  pm.test('AuditItemDto shape and SHA-256 hex length', () => {",
+                  "    const item = body.items[0];",
+                  "    pm.expect(item).to.have.all.keys(",
+                  "      'id', 'action', 'entity', 'entityId', 'by', 'at', 'payload', 'hash', 'prevHash'",
+                  "    );",
+                  "    pm.expect(item.hash).to.match(/^[0-9a-f]{64}$/);",
+                  "    pm.expect(item.prevHash).to.match(/^[0-9a-f]{64}$/);",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Audit Log (verify=false)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/audit?verify=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "audit"],
+              "query": [{ "key": "verify", "value": "false" }]
+            },
+            "description": "**[Requires ADMIN JWT with assigned `facility_id`]** Skips global hash-chain verification; `chainValid` is omitted from response (`@JsonInclude(NON_NULL)`)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('chainValid is omitted when verify=false', () => {",
+                  "  pm.expect(body).to.not.have.property('chainValid');",
+                  "  pm.expect(body.items).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Audit Request — Non-Boolean verify",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/audit?verify=maybe",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "audit"],
+              "query": [{ "key": "verify", "value": "maybe" }]
+            },
+            "description": "**[Requires ADMIN JWT]** Negative test; rejected by parameter type conversion."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns VALIDATION_ERROR for verify', () => {",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.field).to.eql('verify');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

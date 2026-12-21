@@ -1,8 +1,6 @@
 ﻿import csv
-import random
 from pathlib import Path
 
-random.seed(42)
 DATA = Path("data")
 
 def read_csv(name):
@@ -34,10 +32,10 @@ ophth = find_code("OPHTH", "EYE")
 ent = find_code("ENT")
 derm = find_code("DERM")
 neuro = find_code("NEURO")
-radiology = find_code("RADIO")
-pathology = find_code("PATH")
+diagnostics = find_code("DIAG")
 
 id_map = {}
+
 for number, facility in enumerate(facilities, start=1):
     old_id = facility["id"]
     id_map[old_id] = str(number)
@@ -46,7 +44,6 @@ for number, facility in enumerate(facilities, start=1):
     name = facility["name"].lower()
     ftype = facility["type"].upper()
 
-    # Category assignment based on facility name
     if any(x in name for x in [
         "esi", "hamidia", "gandhi medical", "sultania",
         "aiims", "government", "govt", "district hospital"
@@ -63,7 +60,6 @@ for number, facility in enumerate(facilities, start=1):
     else:
         facility["category"] = "PRIVATE_STANDARD"
 
-    # Assign relevant specialty codes to each facility
     assigned = []
 
     if any(x in name for x in ["orth", "bone", "joint"]):
@@ -84,20 +80,18 @@ for number, facility in enumerate(facilities, start=1):
         assigned.append(neuro)
 
     if ftype == "DIAGNOSTIC":
-        assigned += [x for x in [radiology, pathology] if x]
+        if diagnostics:
+            assigned.append(diagnostics)
     elif ftype == "CLINIC":
         assigned.append(genmed)
     else:
-        # General hospitals offer a broader demo specialty set
         assigned += [x for x in [genmed, ortho, cardio, obgyn, peds] if x]
 
     assigned = list(dict.fromkeys(x for x in assigned if x))
     facility["specialties"] = ";".join(assigned)
 
-    # Explicitly synthetic demo flag; not verified empanelment
-    facility["pmjayEmpanelled"] = (
-        "true" if number % 7 == 0 else "false"
-    )
+    # Empanelment is not officially verified.
+    facility["pmjayEmpanelled"] = "false"
 
 fields = list(facilities[0].keys())
 write_csv("facilities.csv", fields, facilities)
@@ -109,6 +103,6 @@ print("Categories:", {
     c: sum(x["category"] == c for x in facilities)
     for c in ["GOVT", "TRUST", "PRIVATE_STANDARD", "PRIVATE_PREMIUM"]
 })
-print("Synthetic PM-JAY demo flags:", sum(
-    x["pmjayEmpanelled"] == "true" for x in facilities
+print("Unverified PM-JAY flags (false):", sum(
+    x["pmjayEmpanelled"] == "false" for x in facilities
 ))
