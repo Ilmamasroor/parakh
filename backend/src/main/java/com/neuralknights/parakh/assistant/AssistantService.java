@@ -14,6 +14,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -27,6 +29,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class AssistantService {
 
+    private static final Logger log = LoggerFactory.getLogger(AssistantService.class);
     static final int RATE_LIMIT_PER_MINUTE = 30;
     private static final double BHOPAL_LAT = 23.2599, BHOPAL_LNG = 77.4126;
     private static final Pattern DIAGNOSIS = Pattern.compile(
@@ -43,7 +46,7 @@ public class AssistantService {
               heavy bleeding, unconsciousness, seizure, poisoning, serious injury, self-harm), set emergency=true.
             - Reply in %s, in simple words, at most 80 words.
             - End the reply with: "%s"
-            Return JSON with fields: emergency (boolean), reply (string), specialtyCodes (array of codes).""";
+            Return JSON exactly like: {"emergency": false, "reply": "...", "specialtyCodes": ["ORTHO"]}""";
 
     private final JdbcTemplate db;
     private final LlmService llm;
@@ -73,6 +76,7 @@ public class AssistantService {
         if (answer != null && answer.emergency()) return emergency(sessionId, RedFlagDetector.Kind.EMERGENCY, req, hindi, false);
 
         boolean fallback = answer == null || answer.reply() == null || answer.reply().isBlank();
+        if (answer != null && fallback) log.warn("LLM answer had no reply text; using keyword fallback");
         List<String> codes = new ArrayList<>();
         if (!fallback && answer.specialtyCodes() != null) {
             for (String c : answer.specialtyCodes()) {

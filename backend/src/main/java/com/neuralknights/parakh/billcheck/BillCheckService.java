@@ -150,7 +150,8 @@ public class BillCheckService {
                 You map hospital bill lines to a fixed catalog of medical services.
                 For each bill line, return the catalog code it clearly refers to, or null if none fits
                 (room charges, pharmacy, consumables, nursing, registration and similar lines are null).
-                Use only codes from the catalog. Do not guess. Return every line index once.""";
+                Use only codes from the catalog. Do not guess. Return every line index once.
+                Return JSON exactly like: {"lines": [{"index": 0, "code": "MRI_KNEE"}, {"index": 1, "code": null}]}""";
         String user = "Catalog:\n" + cat + "\nBill lines:\n" + bill;
         LlmMapping mapping = llm.ask(system, user, LlmMapping.class);
         if (mapping == null || mapping.lines() == null) return null;
