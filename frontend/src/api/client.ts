@@ -39,6 +39,13 @@ const MOCK_ROUTES: [string, RegExp, string][] = [
 let adminFacilityState: any | null = null
 let adminServicesState: any[] | null = null
 let nextAdminServiceId = 2
+// Endpoints in the contract that the backend does not serve yet: always answered from mocks.
+// Delete a line as soon as its endpoint is live.
+const NOT_LIVE: [string, RegExp][] = [
+  ['GET', /^\/estimates\/track-record$/],
+  ['POST', /^\/estimates\/\d+\/review$/],
+]
+
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string, public field?: string) {
     super(message)
@@ -51,6 +58,11 @@ async function fromMock<T>(method: string, path: string, body?: unknown): Promis
     const msg = String((body as { message: string }).message).toLowerCase()
     if (msg.includes('chest pain') || msg.includes('\u0938\u0940\u0928\u0947')) {
       const m = (await mockFiles['../mocks/assistant-emergency.json']()) as { default: T }
+      return m.default
+    }
+    // The sample reply follows the chosen language, like the real backend.
+    if ((body as { language?: string }).language === 'en') {
+      const m = (await mockFiles['../mocks/assistant-normal-en.json']()) as { default: T }
       return m.default
     }
   }
@@ -204,14 +216,16 @@ async function fromMock<T>(method: string, path: string, body?: unknown): Promis
 
 export async function api<T>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> {
   const method = opts.method ?? 'GET'
-  if (USE_MOCKS) return fromMock<T>(method, path, opts.body)
+  if (USE_MOCKS || NOT_LIVE.some(([m, re]) => m === method && re.test(path.split('?')[0]))) {
+    return fromMock<T>(method, path, opts.body)
+  }
 
   const token = localStorage.getItem('parakh.token')
   const res = await fetch(BASE + path, {
     method,
     headers: {
       'Content-Type': 'application/json',
-      'Accept-Language': localStorage.getItem('parakh.lang') ?? 'en',
+      'Accept-Language': localStorage.getItem('parakh.lang') ?? 'hi',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: opts.body === undefined ? undefined : JSON.stringify(opts.body),

@@ -1,4 +1,5 @@
-﻿import type { ButtonHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes } from 'react'
+import { useTranslation } from 'react-i18next'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'outline' | 'danger'
@@ -13,6 +14,7 @@ export default function Button({
   className = '',
   ...props
 }: ButtonProps) {
+  const { t } = useTranslation()
   const base =
     'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50'
 
@@ -29,7 +31,7 @@ export default function Button({
       disabled={disabled || loading}
       {...props}
     >
-      {loading ? 'Please wait...' : children}
+      {loading ? t('patient.wait') : children}
     </button>
   )
 }
