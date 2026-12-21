@@ -34,6 +34,7 @@ public class AuditService {
     public static final String GENESIS_HASH = "0".repeat(64);
     private static final long CHAIN_ADVISORY_LOCK_ID = 72409131L;
     private static final int MAX_ITEMS = 200;
+    private static final int DEFAULT_VERIFY_BATCH_SIZE = 500;
 
     private static final ObjectMapper CANONICAL_MAPPER = JsonMapper.builder()
             .configure(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS, true)
@@ -67,7 +68,7 @@ public class AuditService {
         );
     }
 
-    public AuditResponse listForAdmin(Long facilityId, Long adminUserId, boolean verify) {
+    public AuditResponse listForAdmin(Long facilityId, boolean verify) {
         Boolean chainValid = verify ? verifyChain() : null;
 
         List<AuditRow> rows = db.query("""
@@ -77,14 +78,12 @@ public class AuditService {
                 LEFT JOIN users u ON u.id = al.user_id
                 WHERE (al.entity = 'facility' AND al.entity_id = ?)
                    OR (al.entity = 'service_price' AND al.payload->>'facilityId' = ?)
-                   OR al.user_id = ?
                 ORDER BY al.id DESC
                 LIMIT ?
                 """,
                 AuditService::mapRow,
                 facilityId,
                 String.valueOf(facilityId),
-                adminUserId,
                 MAX_ITEMS
         );
 
@@ -105,38 +104,71 @@ public class AuditService {
         return new AuditResponse(chainValid, items);
     }
 
+    /**
+     * Verifies the full SHA-256 audit hash chain in bounded keyset-paginated batches
+     * so memory usage stays constant regardless of audit_log table size.
+     */
     public boolean verifyChain() {
-        List<AuditRow> all = db.query("""
-                SELECT al.id, al.user_id, NULL AS user_email, al.action, al.entity, al.entity_id,
-                       al.payload::text AS payload_json, al.prev_hash, al.hash, al.created_at
-                FROM audit_log al
-                ORDER BY al.id ASC
-                """, AuditService::mapRow);
-        return isChainValid(all);
+        return verifyChain(DEFAULT_VERIFY_BATCH_SIZE);
+    }
+
+    boolean verifyChain(int batchSize) {
+        if (batchSize <= 0) {
+            throw new IllegalArgumentException("batchSize must be positive");
+        }
+        String expectedPrev = GENESIS_HASH;
+        long lastId = 0L;
+        while (true) {
+            List<AuditRow> batch = db.query("""
+                    SELECT al.id, al.user_id, NULL AS user_email, al.action, al.entity, al.entity_id,
+                           al.payload::text AS payload_json, al.prev_hash, al.hash, al.created_at
+                    FROM audit_log al
+                    WHERE al.id > ?
+                    ORDER BY al.id ASC
+                    LIMIT ?
+                    """, AuditService::mapRow, lastId, batchSize);
+            if (batch.isEmpty()) {
+                return true;
+            }
+            for (AuditRow row : batch) {
+                expectedPrev = verifyRow(expectedPrev, row);
+                if (expectedPrev == null) {
+                    return false;
+                }
+                lastId = row.id();
+            }
+            if (batch.size() < batchSize) {
+                return true;
+            }
+        }
     }
 
     /** Pure verification function over ordered rows (used by both runtime and unit tests). */
     public static boolean isChainValid(List<AuditRow> orderedRows) {
         String expectedPrev = GENESIS_HASH;
         for (AuditRow row : orderedRows) {
-            String storedPrev = row.prevHash() == null ? "" : row.prevHash().trim();
-            String storedHash = row.hash() == null ? "" : row.hash().trim();
-            if (!expectedPrev.equals(storedPrev)) {
+            expectedPrev = verifyRow(expectedPrev, row);
+            if (expectedPrev == null) {
                 return false;
             }
-            String canonicalPayload;
-            try {
-                canonicalPayload = canonicalizeJson(row.payloadJson());
-            } catch (IllegalArgumentException e) {
-                return false;
-            }
-            String computed = computeHash(storedPrev, row.action(), row.entity(), row.entityId(), canonicalPayload);
-            if (!computed.equals(storedHash)) {
-                return false;
-            }
-            expectedPrev = storedHash;
         }
         return true;
+    }
+
+    private static String verifyRow(String expectedPrev, AuditRow row) {
+        String storedPrev = row.prevHash() == null ? "" : row.prevHash().trim();
+        String storedHash = row.hash() == null ? "" : row.hash().trim();
+        if (!expectedPrev.equals(storedPrev)) {
+            return null;
+        }
+        String canonicalPayload;
+        try {
+            canonicalPayload = canonicalizeJson(row.payloadJson());
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+        String computed = computeHash(storedPrev, row.action(), row.entity(), row.entityId(), canonicalPayload);
+        return computed.equals(storedHash) ? storedHash : null;
     }
 
     public static String computeHash(String prevHash, String action, String entity, long entityId, String canonicalPayload) {

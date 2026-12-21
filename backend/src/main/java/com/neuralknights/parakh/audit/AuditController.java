@@ -33,6 +33,6 @@ public class AuditController {
             throw new ApiException(HttpStatus.FORBIDDEN, "FORBIDDEN",
                     "No facility is assigned to this admin account");
         }
-        return auditService.listForAdmin(admin.facilityId(), admin.id(), verify);
+        return auditService.listForAdmin(admin.facilityId(), verify);
     }
 }

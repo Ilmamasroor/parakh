@@ -1,3 +1,4 @@
+
 package com.neuralknights.parakh.common;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -17,9 +18,12 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 /**
- * Stateless security with CORS for the frontend origin and JWT auth via JwtAuthFilter.
- * Uses a deny-by-default policy: only explicitly allowlisted public endpoints are open,
- * /api/v1/admin/** requires role ADMIN, and all other routes require authentication.
+ * Stateless security with CORS for the frontend origin and JWT auth via
+ * JwtAuthFilter.
+ * Uses a deny-by-default policy: only explicitly allowlisted public endpoints
+ * are open,
+ * /api/v1/admin/** requires role ADMIN, and all other routes require
+ * authentication.
  */
 @Configuration
 public class SecurityConfig {
@@ -36,42 +40,44 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.csrf(c -> c.disable())
-            .cors(c -> c.configurationSource(corsSource()))
-            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .exceptionHandling(e -> e
-                .authenticationEntryPoint((req, res, ex) -> {
-                    res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                    res.setContentType("application/json");
-                    res.getWriter().write("{\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Authentication required\"}}");
-                })
-                .accessDeniedHandler((req, res, ex) -> {
-                    res.setStatus(HttpServletResponse.SC_FORBIDDEN);
-                    res.setContentType("application/json");
-                    res.getWriter().write("{\"error\":{\"code\":\"FORBIDDEN\",\"message\":\"Admin access required\"}}");
-                })
-            )
-            .authorizeHttpRequests(a -> a
-                .requestMatchers(HttpMethod.GET,
-                    "/api/v1/health",
-                    "/api/v1/facilities",
-                    "/api/v1/facilities/*",
-                    "/api/v1/facilities/*/services"
-                ).permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/v1/compare").permitAll()
-                // Ilma: auth, model metrics, and the public* features (saved to history when a token is sent)
+                .cors(c -> c.configurationSource(corsSource()))
+                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint((req, res, ex) -> {
+                            res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                            res.setContentType("application/json");
+                            res.getWriter().write(
+                                    "{\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Authentication required\"}}");
+                        })
+                        .accessDeniedHandler((req, res, ex) -> {
+                            res.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                            res.setContentType("application/json");
+                            res.getWriter().write(
+                                    "{\"error\":{\"code\":\"FORBIDDEN\",\"message\":\"Admin access required\"}}");
+                        }))
+                .authorizeHttpRequests(a -> a
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/v1/health",
+                                "/api/v1/facilities",
+                                "/api/v1/facilities/*",
+                                "/api/v1/facilities/*/services",
+                                "/api/v1/specialties",
+                                "/api/v1/procedures",
+                                "/api/v1/doctors")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/compare").permitAll()
                 .requestMatchers(HttpMethod.POST,
-                    "/api/v1/auth/register",
-                    "/api/v1/auth/login",
-                    "/api/v1/assistant/messages",
-                    "/api/v1/estimates",
-                    "/api/v1/estimates/*/true-cost",
-                    "/api/v1/bill-checks"
-                ).permitAll()
+                        "/api/v1/auth/register",
+                        "/api/v1/auth/login",
+                        "/api/v1/assistant/messages",
+                        "/api/v1/estimates",
+                        "/api/v1/estimates/*/true-cost",
+                        "/api/v1/bill-checks")
+                .permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/model/metrics").permitAll()
-                .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-                .anyRequest().authenticated()
-            )
-            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                        .anyRequest().authenticated())
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
 

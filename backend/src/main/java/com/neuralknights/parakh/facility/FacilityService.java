@@ -14,6 +14,7 @@ import com.neuralknights.parakh.facility.FacilityDtos.ProcedureRow;
 import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import org.springframework.http.HttpStatus;
@@ -26,6 +27,8 @@ public class FacilityService {
     private static final Set<String> VALID_TYPES = Set.of("HOSPITAL", "CLINIC", "DIAGNOSTIC");
     private static final Set<String> VALID_SORTS = Set.of("distance", "rating", "name", "price");
     private static final int MAX_PAGE_SIZE = 100;
+    private static final int MAX_QUERY_LENGTH = 100;
+    private static final int MAX_CODE_LENGTH = 40;
 
     private final FacilityRepository repo;
 
@@ -71,11 +74,11 @@ public class FacilityService {
                     "size must be between 1 and " + MAX_PAGE_SIZE, "size");
         }
 
-        String normSpecialty = normalizeUpper(specialty);
+        String normSpecialty = validateMaxLength(normalizeUpper(specialty), MAX_CODE_LENGTH, "specialty");
         String normCategory = validateEnum(category, VALID_CATEGORIES, "category");
         String normType = validateEnum(type, VALID_TYPES, "type");
-        String normProc = normalizeUpper(procedureCode);
-        String normQuery = (q == null || q.isBlank()) ? null : q.trim();
+        String normProc = validateMaxLength(normalizeUpper(procedureCode), MAX_CODE_LENGTH, "procedureCode");
+        String normQuery = validateMaxLength((q == null || q.isBlank()) ? null : q.trim(), MAX_QUERY_LENGTH, "q");
 
         if (maxCost != null) {
             if (maxCost < 0) {
@@ -140,8 +143,12 @@ public class FacilityService {
                 .toList();
 
         long total = summaries.size();
-        int from = Math.min(page * size, summaries.size());
-        int to = Math.min(from + size, summaries.size());
+        long fromLong = (long) page * size;
+        if (fromLong >= total) {
+            return new PageResponse<>(List.of(), page, size, total);
+        }
+        int from = (int) fromLong;
+        int to = (int) Math.min((long) from + size, total);
         return new PageResponse<>(summaries.subList(from, to), page, size, total);
     }
 
@@ -198,7 +205,15 @@ public class FacilityService {
         if (value == null || value.isBlank()) {
             return null;
         }
-        return value.trim().toUpperCase();
+        return value.trim().toUpperCase(Locale.ROOT);
+    }
+
+    private String validateMaxLength(String value, int maxLength, String field) {
+        if (value != null && value.length() > maxLength) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR",
+                    field + " must be at most " + maxLength + " characters", field);
+        }
+        return value;
     }
 
     private String validateEnum(String value, Set<String> allowed, String field) {
@@ -217,7 +232,7 @@ public class FacilityService {
         if (sort == null || sort.isBlank()) {
             return hasLocation ? "distance" : "name";
         }
-        String norm = sort.trim().toLowerCase();
+        String norm = sort.trim().toLowerCase(Locale.ROOT);
         if (!VALID_SORTS.contains(norm)) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR",
                     "sort must be one of " + VALID_SORTS, "sort");

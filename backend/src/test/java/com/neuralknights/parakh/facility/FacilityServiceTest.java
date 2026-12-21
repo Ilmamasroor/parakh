@@ -5,7 +5,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.neuralknights.parakh.common.ApiException;
@@ -23,7 +25,10 @@ import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 
 class FacilityServiceTest {
 
@@ -125,6 +130,64 @@ class FacilityServiceTest {
         assertThatThrownBy(() -> service.search(null, null, null, null, null, null, null, null, null, null, null, null, 0, 500))
                 .isInstanceOf(ApiException.class)
                 .extracting("status", "field").containsExactly(HttpStatus.BAD_REQUEST, "size");
+
+        assertThatThrownBy(() -> service.search(null, null, null, null, null, null, null, null, null, null, null, null, -1, 20))
+                .isInstanceOf(ApiException.class)
+                .extracting("status", "field").containsExactly(HttpStatus.BAD_REQUEST, "page");
+
+        assertThatThrownBy(() -> service.search(null, null, null, null, null, null, null, null, null, null, null, null, 0, 0))
+                .isInstanceOf(ApiException.class)
+                .extracting("status", "field").containsExactly(HttpStatus.BAD_REQUEST, "size");
+
+        assertThatThrownBy(() -> service.search(null, null, null, null, null, null, null, null, null, null, "x".repeat(101), null, 0, 20))
+                .isInstanceOf(ApiException.class)
+                .extracting("status", "field").containsExactly(HttpStatus.BAD_REQUEST, "q");
+
+        assertThatThrownBy(() -> service.search(null, null, null, "S".repeat(41), null, null, null, null, null, null, null, null, 0, 20))
+                .isInstanceOf(ApiException.class)
+                .extracting("status", "field").containsExactly(HttpStatus.BAD_REQUEST, "specialty");
+    }
+
+    @Test
+    void searchHandlesEmptyResultsAndLargePageNumbersWithoutIntegerOverflow() {
+        when(repo.findFiltered(any(), any(), any(), any(), any(), any(), any()))
+                .thenReturn(List.of());
+        PageResponse<FacilitySummary> empty = service.search(
+                null, null, null, null, null, null, null, null, null, null, null, "name", 0, 20);
+        assertThat(empty.items()).isEmpty();
+        assertThat(empty.total()).isZero();
+
+        when(repo.findFiltered(any(), any(), any(), any(), any(), any(), any()))
+                .thenReturn(List.of(vidisha, bhopalStd, bhopalPrem));
+        when(repo.findSpecialtiesByFacilityIds(any())).thenReturn(Map.of());
+
+        PageResponse<FacilitySummary> overflowCase = service.search(
+                null, null, null, null, null, null, null, null, null, null, null, "name", 21474837, 100);
+        assertThat(overflowCase.items()).isEmpty();
+        assertThat(overflowCase.total()).isEqualTo(3);
+
+        PageResponse<FacilitySummary> maxPageCase = service.search(
+                null, null, null, null, null, null, null, null, null, null, null, "name", Integer.MAX_VALUE, 100);
+        assertThat(maxPageCase.items()).isEmpty();
+        assertThat(maxPageCase.total()).isEqualTo(3);
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void repositoryEscapesLikeWildcardsInFacilitySearch() {
+        JdbcTemplate db = mock(JdbcTemplate.class);
+        when(db.query(anyString(), any(RowMapper.class), any(Object[].class))).thenReturn(List.of());
+
+        FacilityRepository realRepo = new FacilityRepository(db);
+        realRepo.findFiltered(null, null, null, null, null, null, "100%_care\\test");
+
+        ArgumentCaptor<String> sqlCaptor = ArgumentCaptor.forClass(String.class);
+        ArgumentCaptor<Object[]> argsCaptor = ArgumentCaptor.forClass(Object[].class);
+        verify(db).query(sqlCaptor.capture(), any(RowMapper.class), argsCaptor.capture());
+
+        assertThat(sqlCaptor.getValue()).contains("ESCAPE '\\'");
+        assertThat(argsCaptor.getValue())
+                .containsExactly("%100\\%\\_care\\\\test%", "%100\\%\\_care\\\\test%", "%100\\%\\_care\\\\test%");
     }
 
     @Test

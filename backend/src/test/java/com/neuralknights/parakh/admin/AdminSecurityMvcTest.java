@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -24,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.test.context.TestPropertySource;
@@ -96,6 +98,37 @@ class AdminSecurityMvcTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.code").value("VALIDATION_ERROR"))
                 .andExpect(jsonPath("$.error.field").value("id"));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void oversizedFacilityAddressReturns400ValidationEnvelope() throws Exception {
+        AuthenticatedUser admin = new AuthenticatedUser(7L, "admin@demo.local", "ADMIN", 41L);
+        when(jdbcTemplate.query(anyString(), any(RowMapper.class), eq(7L)))
+                .thenReturn(List.of(admin));
+
+        String longAddress = "A".repeat(501);
+        String body = """
+                {
+                  "name": "District Hospital Vidisha",
+                  "type": "HOSPITAL",
+                  "category": "GOVT",
+                  "city": "Vidisha",
+                  "address": "%s",
+                  "lat": 23.525,
+                  "lng": 77.808,
+                  "pmjayEmpanelled": true,
+                  "hasEmergency": true
+                }
+                """.formatted(longAddress);
+
+        mvc.perform(put("/api/v1/admin/facility")
+                        .header("Authorization", "Bearer " + tokenFor("7"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error.code").value("VALIDATION_ERROR"))
+                .andExpect(jsonPath("$.error.field").value("address"));
     }
 
     private String tokenFor(String subject) {
