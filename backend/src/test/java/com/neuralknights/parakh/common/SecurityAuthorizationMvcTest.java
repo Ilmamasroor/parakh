@@ -24,10 +24,12 @@ import com.neuralknights.parakh.compare.CompareService;
 import com.neuralknights.parakh.facility.FacilityController;
 import com.neuralknights.parakh.facility.FacilityService;
 import com.neuralknights.parakh.health.HealthController;
+import com.neuralknights.parakh.plan.PlanController;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -51,6 +53,7 @@ import org.springframework.web.bind.annotation.RestController;
         CompareController.class,
         AdminController.class,
         AuditController.class,
+        PlanController.class,
         SecurityAuthorizationMvcTest.ProtectedProbeController.class
 })
 @Import({
@@ -121,6 +124,7 @@ class SecurityAuthorizationMvcTest {
             "/api/v1/me",
             "/api/v1/me/profile",
             "/api/v1/plans",
+            "/api/v1/plans/99",
             "/api/v1/bill-checks/1",
             "/api/v1/auth/login",
             "/api/v1/facilities/41/internal",
@@ -191,6 +195,44 @@ class SecurityAuthorizationMvcTest {
                 .andExpect(jsonPath("$.chainValid").value(true));
     }
 
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void patientCanReadOwnPlan() throws Exception {
+        when(jdbcTemplate.query(anyString(), any(RowMapper.class), eq(12L)))
+                .thenReturn(List.of(new AuthenticatedUser(
+                        12L, "ramesh@demo.local", "PATIENT", null)));
+        when(jdbcTemplate.queryForObject(
+                anyString(), eq(Integer.class), eq(99L), eq(12L)))
+                .thenReturn(1);
+        when(jdbcTemplate.queryForMap(anyString(), eq(99L), eq(12L)))
+                .thenReturn(new HashMap<>(Map.of(
+                        "id", 99L, "title", "My plan",
+                        "budget", 1000L, "spent", 0L)));
+        when(jdbcTemplate.queryForList(anyString(), eq(99L)))
+                .thenReturn(List.of());
+
+        mvc.perform(get("/api/v1/plans/99")
+                        .header("Authorization", "Bearer " + tokenFor("12")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(99))
+                .andExpect(jsonPath("$.title").value("My plan"));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void patientCannotReadAnotherUsersPlan() throws Exception {
+        when(jdbcTemplate.query(anyString(), any(RowMapper.class), eq(12L)))
+                .thenReturn(List.of(new AuthenticatedUser(
+                        12L, "ramesh@demo.local", "PATIENT", null)));
+        when(jdbcTemplate.queryForObject(
+                anyString(), eq(Integer.class), eq(100L), eq(12L)))
+                .thenReturn(0);
+
+        mvc.perform(get("/api/v1/plans/100")
+                        .header("Authorization", "Bearer " + tokenFor("12")))
+                .andExpect(status().isNotFound());
+    }
     @Test
     void corsPreflightForPublicEndpointSucceedsWithoutAuth() throws Exception {
         mvc.perform(options("/api/v1/compare")
