@@ -170,5 +170,50 @@
     "password": "Password",
     "passwordPlaceholder": "Enter your password",
     "login": "Login"
+  },
+  "facility": {
+    "title": "Facility details",
+    "backToDiscover": "Back to Discover",
+    "invalidId": "Invalid facility ID.",
+    "notFound": "Facility not found.",
+    "loadingFacility": "Loading facility details...",
+    "errorFacility": "Unable to load facility details. Please try again.",
+    "pmjay": "PM-JAY",
+    "emergency": "Emergency",
+    "synthetic": "Synthetic",
+    "address": "Address",
+    "phone": "Phone",
+    "servicesTitle": "Services",
+    "loadingServices": "Loading services...",
+    "errorServices": "Unable to load services. Please try again.",
+    "noServices": "No services listed for this facility yet.",
+    "serviceColumn": "Service",
+    "roomColumn": "Room",
+    "priceRangeColumn": "Price range",
+    "actionColumn": "Estimate",
+    "unavailable": "Unavailable",
+    "estimateCostHere": "Estimate cost here",
+    "estimateUnavailable": "Estimate unavailable",
+    "doctorsTitle": "Doctors",
+    "loadingDoctors": "Loading doctors...",
+    "errorDoctors": "Unable to load doctors. Please try again.",
+    "noDoctors": "No doctors listed for this facility yet.",
+    "consultFee": "Consult fee",
+    "opdSchedule": "OPD",
+    "languages": "Languages",
+    "retry": "Retry",
+    "categories": {
+      "GOVT": "Government",
+      "TRUST": "Trust / Charity",
+      "PRIVATE_STANDARD": "Private (Standard)",
+      "PRIVATE_PREMIUM": "Private (Premium)"
+    },
+    "rooms": {
+      "NA": "Not applicable",
+      "GENERAL": "General ward",
+      "SEMI_PRIVATE": "Semi-private",
+      "PRIVATE": "Private",
+      "DELUXE": "Deluxe"
+    }
   }
 }

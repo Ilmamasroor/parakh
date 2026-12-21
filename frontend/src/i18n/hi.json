@@ -170,5 +170,50 @@
     "password": "पासवर्ड",
     "passwordPlaceholder": "अपना पासवर्ड दर्ज करें",
     "login": "लॉगिन"
+  },
+  "facility": {
+    "title": "अस्पताल / केंद्र विवरण",
+    "backToDiscover": "इलाज खोजें पर वापस जाएँ",
+    "invalidId": "अमान्य केंद्र आईडी।",
+    "notFound": "यह केंद्र नहीं मिला।",
+    "loadingFacility": "केंद्र का विवरण लोड हो रहा है...",
+    "errorFacility": "केंद्र का विवरण लोड नहीं हो सका। कृपया फिर कोशिश करें।",
+    "pmjay": "PM-JAY",
+    "emergency": "आपातकालीन",
+    "synthetic": "नमूना (Synthetic)",
+    "address": "पता",
+    "phone": "फ़ोन",
+    "servicesTitle": "सेवाएँ",
+    "loadingServices": "सेवाएँ लोड हो रही हैं...",
+    "errorServices": "सेवाएँ लोड नहीं हो सकीं। कृपया फिर कोशिश करें।",
+    "noServices": "इस केंद्र के लिए अभी कोई सेवा दर्ज नहीं है।",
+    "serviceColumn": "सेवा",
+    "roomColumn": "कमरा",
+    "priceRangeColumn": "कीमत की सीमा",
+    "actionColumn": "अनुमान",
+    "unavailable": "उपलब्ध नहीं",
+    "estimateCostHere": "यहाँ खर्च का अनुमान लगाएँ",
+    "estimateUnavailable": "अनुमान उपलब्ध नहीं",
+    "doctorsTitle": "डॉक्टर",
+    "loadingDoctors": "डॉक्टर लोड हो रहे हैं...",
+    "errorDoctors": "डॉक्टर लोड नहीं हो सके। कृपया फिर कोशिश करें।",
+    "noDoctors": "इस केंद्र के लिए अभी कोई डॉक्टर दर्ज नहीं है।",
+    "consultFee": "परामर्श शुल्क",
+    "opdSchedule": "ओपीडी",
+    "languages": "भाषाएँ",
+    "retry": "फिर कोशिश करें",
+    "categories": {
+      "GOVT": "सरकारी",
+      "TRUST": "ट्रस्ट / धर्मार्थ",
+      "PRIVATE_STANDARD": "निजी (सामान्य)",
+      "PRIVATE_PREMIUM": "निजी (प्रीमियम)"
+    },
+    "rooms": {
+      "NA": "लागू नहीं",
+      "GENERAL": "सामान्य वार्ड",
+      "SEMI_PRIVATE": "अर्ध-निजी",
+      "PRIVATE": "निजी",
+      "DELUXE": "डेलक्स"
+    }
   }
 }
