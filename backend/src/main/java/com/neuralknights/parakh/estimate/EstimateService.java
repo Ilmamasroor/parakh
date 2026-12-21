@@ -97,7 +97,7 @@ public class EstimateService {
             notes.add(hindi ? "इस अस्पताल की कीमत उपलब्ध नहीं; इसी श्रेणी के अस्पतालों से अनुमान।"
                     : "This hospital has no price for this service; estimated from similar hospitals.");
         }
-        var predicted = model.predict(proc.code(), category, tier, room);
+        var predicted = model.predict(proc.code(), category, tier, room).filter(EstimateService::plausible);
         if (predicted.isPresent()) {
             var q = predicted.get();
             String confidence = modelConfidence(q.low(), q.mid(), q.high(), tier, category);
@@ -124,6 +124,14 @@ public class EstimateService {
             return new Priced(Math.round(mid * 0.75), mid, Math.round(mid * 1.25), "LOW", "STATISTICAL", true);
         }
         throw new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND", "No price data for " + proc.code(), "procedureCode");
+    }
+
+    /**
+     * The model's 10% quantile collapses for some inpatient procedures (e.g. knee replacement low ₹17k
+     * against a mid of ₹1.15 lakh). Such rows are not shown; the estimate uses price statistics instead.
+     */
+    static boolean plausible(CostModelService.Quantiles q) {
+        return q.low() >= Math.round(q.mid() * 0.4);
     }
 
     /** Narrow ranges get HIGH. Few trust/premium hospitals caps it at MEDIUM; tier 1 (no data) is always LOW. */
