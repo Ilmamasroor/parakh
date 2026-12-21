@@ -234,6 +234,24 @@ class SecurityAuthorizationMvcTest {
                 .andExpect(status().isNotFound());
     }
     @Test
+    @SuppressWarnings("unchecked")
+    void patientCannotCreatePlanWithAnotherUsersEstimate() throws Exception {
+        when(jdbcTemplate.query(anyString(), any(RowMapper.class), eq(12L)))
+                .thenReturn(List.of(new AuthenticatedUser(
+                        12L, "ramesh@demo.local", "PATIENT", null)));
+
+        when(jdbcTemplate.queryForObject(
+                anyString(), eq(Integer.class), eq(55L), eq(12L)))
+                .thenReturn(0);
+
+        mvc.perform(post("/api/v1/plans")
+                        .header("Authorization", "Bearer " + tokenFor("12"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"My plan\",\"estimateId\":55}"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error.code").value("NOT_FOUND"));
+    }
+    @Test
     void corsPreflightForPublicEndpointSucceedsWithoutAuth() throws Exception {
         mvc.perform(options("/api/v1/compare")
                         .header("Origin", "http://localhost:5173")

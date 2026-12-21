@@ -1,16 +1,17 @@
 
 package com.neuralknights.parakh.plan;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import com.neuralknights.parakh.common.AuthenticatedUser;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
+
+import com.neuralknights.parakh.common.ApiException;
+import com.neuralknights.parakh.common.AuthenticatedUser;
 
 @RestController
 @RequestMapping("/api/v1/plans")
@@ -31,18 +32,31 @@ public class PlanController {
         if (body.containsKey("title")) {
             Object suppliedTitle = body.get("title");
             if (!(suppliedTitle instanceof String) || ((String) suppliedTitle).isBlank()) {
-                return ResponseEntity.badRequest()
-                        .body(Map.of("error", "Title cannot be blank"));
+                throw new ApiException(HttpStatus.BAD_REQUEST,
+                        "VALIDATION_ERROR", "title cannot be blank", "title");
             }
             title = ((String) suppliedTitle).trim();
         }
+
         if (title == null || title.isBlank()) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Title is required"));
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "VALIDATION_ERROR", "title is required", "title");
         }
 
         Long estimateId = body.get("estimateId") == null
                 ? null : ((Number) body.get("estimateId")).longValue();
+
+        if (estimateId != null) {
+            Integer count = jdbc.queryForObject("""
+                    SELECT COUNT(*) FROM estimates
+                    WHERE id = ? AND (user_id IS NULL OR user_id = ?)
+                    """, Integer.class, estimateId, user.id());
+
+            if (count == null || count == 0) {
+                throw new ApiException(HttpStatus.NOT_FOUND,
+                        "NOT_FOUND", "Estimate not found", "estimateId");
+            }
+        }
 
         Long budget = body.get("budget") == null
                 ? null : ((Number) body.get("budget")).longValue();
@@ -99,11 +113,12 @@ public class PlanController {
         if (body.containsKey("title")) {
             Object suppliedTitle = body.get("title");
             if (!(suppliedTitle instanceof String) || ((String) suppliedTitle).isBlank()) {
-                return ResponseEntity.badRequest()
-                        .body(Map.of("error", "Title cannot be blank"));
+                throw new ApiException(HttpStatus.BAD_REQUEST,
+                        "VALIDATION_ERROR", "title cannot be blank", "title");
             }
             title = ((String) suppliedTitle).trim();
         }
+
         Long budget = body.get("budget") == null
                 ? null : ((Number) body.get("budget")).longValue();
 
@@ -177,5 +192,3 @@ public class PlanController {
         return plan;
     }
 }
-
-

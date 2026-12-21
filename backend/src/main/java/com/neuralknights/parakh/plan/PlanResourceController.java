@@ -1,4 +1,3 @@
-
 package com.neuralknights.parakh.plan;
 
 import java.time.LocalDate;
@@ -9,6 +8,7 @@ import java.util.Set;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import com.neuralknights.parakh.common.ApiException;
 import com.neuralknights.parakh.common.AuthenticatedUser;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -52,8 +52,8 @@ public class PlanResourceController {
 
         String title = (String) body.get("title");
         if (title == null || title.isBlank()) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Title is required"));
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "VALIDATION_ERROR", "title is required", "title");
         }
 
         LocalDate dueDate = body.get("dueDate") == null
@@ -127,19 +127,24 @@ public class PlanResourceController {
 
         String category = String.valueOf(body.get("category"));
         if (!CATEGORIES.contains(category)) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Invalid expense category"));
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "VALIDATION_ERROR", "Invalid expense category", "category");
         }
 
-        if (body.get("amount") == null || body.get("spentOn") == null) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Amount and spentOn are required"));
+        if (body.get("amount") == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "VALIDATION_ERROR", "amount is required", "amount");
+        }
+
+        if (body.get("spentOn") == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "VALIDATION_ERROR", "spentOn is required", "spentOn");
         }
 
         long amount = Long.parseLong(body.get("amount").toString());
         if (amount <= 0) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Amount must be positive"));
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "VALIDATION_ERROR", "amount must be positive", "amount");
         }
 
         LocalDate spentOn = LocalDate.parse(body.get("spentOn").toString());
@@ -184,9 +189,14 @@ public class PlanResourceController {
         if (!ownsPlan(id, user.id())) return notFound();
 
         String title = (String) body.get("title");
-        if (title == null || title.isBlank() || body.get("remindAt") == null) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Title and remindAt are required"));
+        if (title == null || title.isBlank()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "VALIDATION_ERROR", "title is required", "title");
+        }
+
+        if (body.get("remindAt") == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "VALIDATION_ERROR", "remindAt is required", "remindAt");
         }
 
         OffsetDateTime remindAt =
@@ -261,4 +271,3 @@ public class PlanResourceController {
                 """, user.id());
     }
 }
-
