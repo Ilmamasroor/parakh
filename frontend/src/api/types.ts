@@ -78,3 +78,4 @@ export interface Plan {
   reminders?: { id: number; title: string; remindAt: string; done: boolean }[]
 }
 export interface ApiErrorBody { error: { code: string; message: string; field?: string } }
+export interface Specialty { code: string; nameEn: string; nameHi: string }
