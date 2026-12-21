@@ -15,8 +15,11 @@ import org.springframework.stereotype.Component;
 
 /**
  * Fills the catalog tables from /data CSVs at startup.
- * - A table that already has rows is skipped (safe to restart).
- * - A missing or header-only CSV is skipped (works before Zuha's files are in).
+ * - Idempotent: inserts use ON CONFLICT DO NOTHING, so a restart after a partial load fills in only
+ *   the missing rows. A table is skipped outright only when it already has at least as many rows as
+ *   its CSV (keeps startup fast on Render).
+ * - A missing or header-only CSV is skipped.
+ * - Rows deliberately marked unavailable (e.g. rate "not found") are counted as skipped, not failed.
  * - A bad row is logged and skipped; it never stops the app.
  * - Unknown codes (specialty, procedure, facility) fail that row with a clear message instead of
  *   inserting NULL or silently dropping a link.
@@ -28,10 +31,14 @@ import org.springframework.stereotype.Component;
 public class DataSeeder implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DataSeeder.class);
-    private static final int MAX_ERRORS_SHOWN = 5;
 
     private final JdbcTemplate db;
     private final Path dataDir;
+
+    // Lookups cached in memory after each parent table loads: one query per table, not per row.
+    private Map<String, Long> specialtyIds = Map.of();
+    private Map<String, Long> procedureIds = Map.of();
+    private java.util.Set<Long> facilityIds = java.util.Set.of();
 
     public DataSeeder(JdbcTemplate db, @Value("${app.data-dir}") String dataDir) {
         this.db = db;
@@ -42,9 +49,12 @@ public class DataSeeder implements ApplicationRunner {
     public void run(ApplicationArguments args) throws Exception {
         log.info("Seeding from {}", dataDir);
         seed("specialties", "specialties.csv", this::insertSpecialty);
+        specialtyIds = codeMap("specialties");
         seed("procedures", "procedures.csv", this::insertProcedure);
+        procedureIds = codeMap("procedures");
         seed("facilities", "facilities.csv", this::insertFacility);
         resetSequence("facilities");
+        facilityIds = new java.util.HashSet<>(db.queryForList("SELECT id FROM facilities", Long.class));
         seed("benchmark_rates", "benchmark_rates.csv", this::insertBenchmark);
         seed("service_prices", "service_prices.csv", this::insertServicePrice);
         seed("doctors", "doctors.csv", this::insertDoctor);
@@ -52,63 +62,47 @@ public class DataSeeder implements ApplicationRunner {
         // seed_reviews.csv needs estimates first; it is loaded by the reviews module (Zuha), not here.
     }
 
-    @FunctionalInterface
-    interface RowInserter { void insert(Map<String, String> row); }
-
-    private void seed(String table, String file, RowInserter inserter) throws Exception {
-        Integer existing = db.queryForObject("SELECT COUNT(*) FROM " + table, Integer.class);
-        if (existing != null && existing > 0) {
-            log.info("  {}: {} rows already, skipped", table, existing);
-            return;
-        }
+    private void seed(String table, String file, SeedLoader.RowInserter inserter) throws Exception {
         List<Map<String, String>> rows = Csv.read(dataDir.resolve(file));
-        if (rows.isEmpty()) {
+        Integer existing = db.queryForObject("SELECT COUNT(*) FROM " + table, Integer.class);
+        SeedLoader.Result r = SeedLoader.load(rows, existing == null ? 0 : existing, inserter);
+        if (r.csvRows() == 0) {
             log.info("  {}: {} empty or missing, skipped", table, file);
-            return;
-        }
-        int ok = 0;
-        int failed = 0;
-        List<String> shown = new ArrayList<>();
-        for (int i = 0; i < rows.size(); i++) {
-            try {
-                inserter.insert(rows.get(i));
-                ok++;
-            } catch (Exception e) {
-                failed++;
-                if (shown.size() < MAX_ERRORS_SHOWN) shown.add("line " + (i + 2) + ": " + rootMessage(e));
-            }
-        }
-        if (failed == 0) {
-            log.info("  {}: loaded {} of {} rows from {}", table, ok, rows.size(), file);
+        } else if (r.skippedTable()) {
+            log.info("  {}: already has {} rows (CSV has {}), skipped", table, r.alreadyPresent(), r.csvRows());
+        } else if (r.failed() == 0) {
+            log.info("  {}: {} inserted, {} already present, {} skipped as unavailable (CSV {} rows)",
+                    table, r.inserted(), r.alreadyPresent(), r.skipped(), r.csvRows());
         } else {
-            log.warn("  {}: loaded {} of {} rows from {} ({} failed)", table, ok, rows.size(), file, failed);
-            shown.forEach(err -> log.warn("    {} {}", file, err));
-            if (failed > shown.size()) log.warn("    {} more errors not shown", failed - shown.size());
+            log.warn("  {}: {} inserted, {} already present, {} skipped as unavailable, {} FAILED (CSV {} rows)",
+                    table, r.inserted(), r.alreadyPresent(), r.skipped(), r.failed(), r.csvRows());
+            r.errorsShown().forEach(err -> log.warn("    {} {}", file, err));
+            if (r.moreErrors() > 0) log.warn("    {} more errors not shown", r.moreErrors());
         }
     }
 
     // ---- one method per table; column names = CSV headers in /data ----
 
-    private void insertSpecialty(Map<String, String> r) {
-        db.update("INSERT INTO specialties (code, name_en, name_hi) VALUES (?, ?, ?)",
+    private int insertSpecialty(Map<String, String> r) {
+        return db.update("INSERT INTO specialties (code, name_en, name_hi) VALUES (?, ?, ?) ON CONFLICT (code) DO NOTHING",
                 req(r, "code"), req(r, "name_en"), req(r, "name_hi"));
     }
 
-    private void insertProcedure(Map<String, String> r) {
+    private int insertProcedure(Map<String, String> r) {
         long specialtyId = specialtyId(req(r, "specialty"));
-        db.update("""
+        return db.update("""
                 INSERT INTO procedures (code, name_en, name_hi, specialty_id, type, typical_stay_days)
-                VALUES (?, ?, ?, ?, ?, ?)""",
+                VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (code) DO NOTHING""",
                 req(r, "code"), req(r, "name_en"), req(r, "name_hi"), specialtyId,
                 upper(req(r, "type")), intOr(r.get("typical_stay_days"), 0));
     }
 
-    private void insertFacility(Map<String, String> r) {
+    private int insertFacility(Map<String, String> r) {
         long id = Long.parseLong(req(r, "id"));
-        db.update("""
+        int inserted = db.update("""
                 INSERT INTO facilities (id, name, type, category, city, address, lat, lng,
                                         pmjay_empanelled, has_emergency, rating, source)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING""",
                 id, req(r, "name"), upper(req(r, "type")), upper(req(r, "category")), req(r, "city"),
                 blankToNull(r.get("address")), Double.parseDouble(req(r, "lat")), Double.parseDouble(req(r, "lng")),
                 bool(r.get("pmjayEmpanelled")), bool(r.get("hasEmergency")),
@@ -120,45 +114,50 @@ public class DataSeeder implements ApplicationRunner {
         for (String raw : specs.split("[;|]")) {
             String code = raw.trim().toUpperCase();
             if (code.isEmpty()) continue;
-            Long specialtyId = findId("specialties", "code", code);
+            Long specialtyId = specialtyIds.get(code);
             if (specialtyId == null) {
                 unknown.add(code);
                 continue;
             }
-            int inserted = db.update("""
+            int linked = db.update("""
                     INSERT INTO facility_specialties (facility_id, specialty_id) VALUES (?, ?)
                     ON CONFLICT (facility_id, specialty_id) DO NOTHING""", id, specialtyId);
-            if (inserted == 0) log.debug("    facility {}: specialty {} listed twice", id, code);
+            if (linked == 0) log.debug("    facility {}: specialty {} listed twice", id, code);
         }
         if (!unknown.isEmpty()) {
             log.warn("    facility {}: unknown specialty code(s) {} not linked; use codes from specialties.csv", id, unknown);
         }
+        return inserted;
     }
 
-    private void insertBenchmark(Map<String, String> r) {
-        db.update("""
+    private int insertBenchmark(Map<String, String> r) {
+        if (SeedLoader.isNotAvailable(r.get("rate_inr"))) {
+            throw new SeedLoader.SkipRow("rate not available for " + r.get("procedure_code"));
+        }
+        return db.update("""
                 INSERT INTO benchmark_rates (procedure_id, scheme, rate_inr, source_name, source_url, source_year)
-                VALUES (?, ?, ?, ?, ?, ?)""",
-                procedureId(req(r, "procedure_code")), upper(req(r, "scheme")), Long.parseLong(req(r, "rate_inr")),
+                VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (procedure_id, scheme) DO NOTHING""",
+                procedureId(req(r, "procedure_code")), upper(req(r, "scheme")).replace("-", ""), Long.parseLong(req(r, "rate_inr")),
                 req(r, "source_name"), blankToNull(r.get("source_url")), intOrNull(r.get("source_year")));
     }
 
-    private void insertServicePrice(Map<String, String> r) {
-        db.update("""
+    private int insertServicePrice(Map<String, String> r) {
+        return db.update("""
                 INSERT INTO service_prices (facility_id, procedure_id, room_category, price_low_inr, price_high_inr,
                                             available, synthetic)
-                VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (facility_id, procedure_id, room_category) DO NOTHING""",
                 facilityId(req(r, "facility_id")), procedureId(req(r, "procedure_code")),
                 upper(orDefault(r.get("room_category"), "NA")),
                 Long.parseLong(req(r, "price_low_inr")), Long.parseLong(req(r, "price_high_inr")),
                 boolOr(r.get("available"), true), boolOr(r.get("synthetic"), true));
     }
 
-    private void insertDoctor(Map<String, String> r) {
-        db.update("""
+    private int insertDoctor(Map<String, String> r) {
+        return db.update("""
                 INSERT INTO doctors (id, facility_id, name, specialty_id, qualification, opd_days, opd_time,
                                      consult_fee_inr, languages, synthetic)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING""",
                 Long.parseLong(req(r, "id")), facilityId(req(r, "facility_id")), req(r, "name"),
                 specialtyId(req(r, "specialty")), blankToNull(r.get("qualification")), blankToNull(r.get("opd_days")),
                 blankToNull(r.get("opd_time")), longOrNull(r.get("consult_fee_inr")),
@@ -168,13 +167,13 @@ public class DataSeeder implements ApplicationRunner {
     // ---- lookups: an unknown code fails the row with a clear message ----
 
     private long specialtyId(String code) {
-        Long id = findId("specialties", "code", code.trim().toUpperCase());
+        Long id = specialtyIds.get(code.trim().toUpperCase());
         if (id == null) throw new IllegalArgumentException("unknown specialty code '" + code + "' (see specialties.csv)");
         return id;
     }
 
     private long procedureId(String code) {
-        Long id = findId("procedures", "code", code.trim().toUpperCase());
+        Long id = procedureIds.get(code.trim().toUpperCase());
         if (id == null) throw new IllegalArgumentException("unknown procedure code '" + code + "' (see procedures.csv)");
         return id;
     }
@@ -186,14 +185,16 @@ public class DataSeeder implements ApplicationRunner {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("facility_id '" + raw + "' is not a number");
         }
-        if (findId("facilities", "id", id) == null) throw new IllegalArgumentException("unknown facility_id " + id);
+        if (!facilityIds.contains(id)) throw new IllegalArgumentException("unknown facility_id " + id);
         return id;
     }
 
-    /** Table and column names are constants from this class, never from CSV input. */
-    private Long findId(String table, String column, Object value) {
-        List<Long> ids = db.queryForList("SELECT id FROM " + table + " WHERE " + column + " = ?", Long.class, value);
-        return ids.isEmpty() ? null : ids.get(0);
+    /** code -> id for specialties or procedures (table name is a constant, never CSV input). */
+    private Map<String, Long> codeMap(String table) {
+        Map<String, Long> m = new java.util.HashMap<>();
+        db.queryForList("SELECT code, id FROM " + table).forEach(row ->
+                m.put(String.valueOf(row.get("code")), ((Number) row.get("id")).longValue()));
+        return m;
     }
 
     // ---- helpers ----
@@ -224,10 +225,5 @@ public class DataSeeder implements ApplicationRunner {
         if (v == null || v.isBlank()) return d;
         String s = v.trim().toLowerCase();
         return s.equals("true") || s.equals("1") || s.equals("yes") || s.equals("y");
-    }
-    private static String rootMessage(Throwable e) {
-        while (e.getCause() != null) e = e.getCause();
-        String m = e.getMessage();
-        return m == null ? e.getClass().getSimpleName() : m.lines().findFirst().orElse(m);
     }
 }

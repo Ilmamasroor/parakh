@@ -22,14 +22,15 @@ All files are UTF-8 CSV with a header row. Codes must match "Shared codes" in `d
 
 ## How the data gets into the database
 `backend/.../seed/DataSeeder.java` loads these files when the backend starts:
-- A table that already has rows is skipped, so restarting is safe.
+- **Safe to re-run.** Every insert uses `ON CONFLICT DO NOTHING` on the table's unique key, so a restart after a partial load adds only the missing rows. A table is skipped outright only when it already has at least as many rows as its CSV, which keeps startup fast.
 - A missing or header-only file is skipped.
-- Bad rows are skipped and the first 5 errors are logged with their line numbers, plus a count of the rest.
+- Values marked unavailable (`not found`, `n/a`, `-`, blank), e.g. a benchmark rate not yet verified, are counted as **skipped**, not as errors.
 - An unknown code (specialty, procedure, facility_id) fails that row with a clear message; nothing is stored as NULL.
-- An unknown specialty code inside a facility's `specialties` list is logged as a warning; the facility still loads without that link.
+- An unknown specialty code in a facility's `specialties` list is logged as a warning; the facility still loads without that link.
+- The log line for each table reads: inserted / already present / skipped as unavailable / failed, then the first 5 errors with line numbers and a count of the rest.
 
 ## Reloading a table
-The seeder only fills **empty** tables. To reload one after changing its CSV, empty it with plain `DELETE` in the Neon SQL editor and restart the backend. Never use `TRUNCATE ... CASCADE`: it silently empties every table that points to this one, including users, estimates, plans and bill checks.
+The seeder never overwrites existing rows. To load **changed** values for rows that already exist, empty the table first with plain `DELETE` in the Neon SQL editor and restart the backend. Never use `TRUNCATE ... CASCADE`: it silently empties every table that points to this one, including users, estimates, plans and bill checks.
 
 Delete child tables before their parents, and only the ones you need:
 
