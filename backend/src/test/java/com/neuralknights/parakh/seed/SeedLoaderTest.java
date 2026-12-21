@@ -97,4 +97,54 @@ class SeedLoaderTest {
                 into(new HashSet<>()));
         assertEquals(0, five.moreErrors());
     }
+
+    // ---- regression: codes already in the database in another case ----
+
+    @Test
+    void existingLowercaseCodesInTheDatabaseCountAsPresent() {
+        Set<String> table = new HashSet<>(Set.of("ORTHO"));
+        var r = SeedLoader.load(rows("ORTHO", "CARDIO"), new HashSet<>(Set.of("ortho")), KEY, into(table));
+        assertEquals(1, r.inserted());          // only CARDIO
+        assertEquals(1, r.alreadyPresent());    // "ortho" in the DB matches "ORTHO" in the CSV
+        assertEquals(0, r.failed());
+    }
+
+    @Test
+    void compositeKeysAreNormalisedPartByPart() {
+        assertEquals("12|MRI_KNEE|NA", SeedLoader.normaliseKey(" 12 | mri knee|na"));
+        assertEquals("KNEE_REPLACEMENT|PMJAY", SeedLoader.normaliseKey("knee_replacement|pmjay"));
+        assertEquals(null, SeedLoader.normaliseKey(" | "));
+    }
+
+    @Test
+    void splitCodesNormalisesAndDropsRepeats() {
+        assertEquals(List.of("ORTHO", "GEN_MED"), SeedLoader.splitCodes("ortho; gen med|ORTHO;;"));
+        assertEquals(List.of(), SeedLoader.splitCodes(null));
+    }
+
+    // ---- regression: facility-specialty links for facilities already in the database ----
+
+    private static Map<String, String> facility(String id, String specialties) {
+        return Map.of("id", id, "specialties", specialties);
+    }
+
+    @Test
+    void missingLinksAreFilledForAnExistingFacility() {
+        var specialties = Map.of("ORTHO", 1L, "CARDIO", 2L);
+        // facility 7 is already in the DB with only ORTHO linked; the CSV lists ORTHO and CARDIO
+        var plan = SeedLoader.planFacilityLinks(
+                List.of(facility("7", "ortho;CARDIO")), Set.of(7L), specialties,
+                Set.of(new SeedLoader.Link(7, 1)));
+        assertEquals(List.of(new SeedLoader.Link(7, 2)), plan.toAdd());
+        assertEquals(Map.of(), plan.unknownCodes());
+    }
+
+    @Test
+    void linksAlreadyPresentAreNotAddedAgainAndUnknownCodesAreReported() {
+        var plan = SeedLoader.planFacilityLinks(
+                List.of(facility("7", "ORTHO;XYZ"), facility("8", "XYZ"), facility("99", "ORTHO"), facility("bad", "ORTHO")),
+                Set.of(7L, 8L), Map.of("ORTHO", 1L), Set.of(new SeedLoader.Link(7, 1)));
+        assertEquals(List.of(), plan.toAdd());              // 7-ORTHO exists; 99 and "bad" are not in the DB
+        assertEquals(Map.of("XYZ", 2), plan.unknownCodes());
+    }
 }
