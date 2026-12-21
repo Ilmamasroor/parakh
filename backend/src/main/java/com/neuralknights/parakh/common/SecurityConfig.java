@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -17,8 +18,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 /**
  * Stateless security with CORS for the frontend origin and JWT auth via JwtAuthFilter.
- * /api/v1/admin/** requires role ADMIN; other endpoints stay open until Ilma finishes auth
- * protection for /me/**, /plans/**, and /bill-checks/{id} (see docs/design-pack.md).
+ * Uses a deny-by-default policy: only explicitly allowlisted public endpoints are open,
+ * /api/v1/admin/** requires role ADMIN, and all other routes require authentication.
  */
 @Configuration
 public class SecurityConfig {
@@ -50,8 +51,15 @@ public class SecurityConfig {
                 })
             )
             .authorizeHttpRequests(a -> a
+                .requestMatchers(HttpMethod.GET,
+                    "/api/v1/health",
+                    "/api/v1/facilities",
+                    "/api/v1/facilities/*",
+                    "/api/v1/facilities/*/services"
+                ).permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/compare").permitAll()
                 .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-                .anyRequest().permitAll()
+                .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

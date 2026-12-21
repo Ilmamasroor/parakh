@@ -11,6 +11,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -27,12 +29,64 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
 
+    private static final int MIN_SECRET_BYTES = 32;
+    private static final int MIN_DISTINCT_CHARS = 8;
+    private static final Set<String> KNOWN_PLACEHOLDERS = Set.of(
+            "change-me-in-env-at-least-32-characters",
+            "your-secret-key-change-me-at-least-32-chars",
+            "replace-with-a-secure-random-secret-key",
+            "your-jwt-secret-must-be-at-least-32-bytes",
+            "super-secret-jwt-key-change-in-production",
+            "default-jwt-secret-change-me-in-production"
+    );
+    private static final List<String> PLACEHOLDER_PREFIXES = List.of(
+            "change-me",
+            "changeme",
+            "replace-me",
+            "replace-with-",
+            "placeholder",
+            "your-secret",
+            "your_secret",
+            "your-jwt-secret",
+            "set-in-env"
+    );
+
     private final SecretKey key;
     private final JdbcTemplate db;
 
     public JwtAuthFilter(@Value("${app.jwt-secret}") String secret, JdbcTemplate db) {
-        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        this.key = validateAndBuildKey(secret);
         this.db = db;
+    }
+
+    /**
+     * Validates that the configured JWT signing secret is present, strong enough for HS256,
+     * and not a known placeholder. Never includes the secret value in error messages.
+     */
+    public static SecretKey validateAndBuildKey(String secret) {
+        if (secret == null || secret.isBlank()) {
+            throw new IllegalStateException(
+                    "app.jwt-secret (JWT_SECRET) must be configured and non-blank");
+        }
+        String trimmed = secret.trim();
+        byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
+        if (trimmed.getBytes(StandardCharsets.UTF_8).length < MIN_SECRET_BYTES
+                || keyBytes.length < MIN_SECRET_BYTES) {
+            throw new IllegalStateException(
+                    "app.jwt-secret (JWT_SECRET) must be at least 32 bytes for HS256");
+        }
+        String normalized = trimmed.toLowerCase(Locale.ROOT);
+        boolean isPlaceholder = KNOWN_PLACEHOLDERS.contains(normalized)
+                || PLACEHOLDER_PREFIXES.stream().anyMatch(normalized::startsWith);
+        if (isPlaceholder) {
+            throw new IllegalStateException(
+                    "app.jwt-secret (JWT_SECRET) must not use a known placeholder value");
+        }
+        if (trimmed.codePoints().distinct().count() < MIN_DISTINCT_CHARS) {
+            throw new IllegalStateException(
+                    "app.jwt-secret (JWT_SECRET) is too weak (insufficient character variety)");
+        }
+        return Keys.hmacShaKeyFor(keyBytes);
     }
 
     @Override
