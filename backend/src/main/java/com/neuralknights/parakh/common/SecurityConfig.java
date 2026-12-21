@@ -66,6 +66,15 @@ public class SecurityConfig {
                                 "/api/v1/doctors")
                         .permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/compare").permitAll()
+                .requestMatchers(HttpMethod.POST,
+                        "/api/v1/auth/register",
+                        "/api/v1/auth/login",
+                        "/api/v1/assistant/messages",
+                        "/api/v1/estimates",
+                        "/api/v1/estimates/*/true-cost",
+                        "/api/v1/bill-checks")
+                .permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/model/metrics").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

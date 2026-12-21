@@ -101,6 +101,9 @@ class SecurityAuthorizationMvcTest {
         @MockitoBean
         private AuditService auditService;
 
+    @MockitoBean
+    private com.neuralknights.parakh.ml.CostModelService costModelService;
+
         @MockitoBean
         private JdbcTemplate jdbcTemplate;
 
