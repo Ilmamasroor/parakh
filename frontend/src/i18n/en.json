@@ -161,5 +161,14 @@
     "required": "Facility name and city are required.",
     "success": "Facility details saved successfully.",
     "saveError": "Unable to save facility details."
+  },
+  "auth": {
+    "title": "Welcome Back",
+    "subtitle": "Login to your Parakh account.",
+    "email": "Email Address",
+    "emailPlaceholder": "Enter your email",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "login": "Login"
   }
 }

@@ -1,9 +1,9 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { api } from '../../api/client'
+import { useTranslation } from 'react-i18next'
+import { api, ApiError } from '../../api/client'
 import Input from '../../components/Input'
 import Button from '../../components/Button'
-import { ApiError } from '../../api/client'
 
 type LoginResponse = {
   token: string
@@ -19,6 +19,7 @@ type LoginResponse = {
 
 export default function Login() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -45,7 +46,7 @@ export default function Login() {
           ? err.message
           : err instanceof Error
             ? err.message
-            : 'Login failed. Please try again.',
+            : t('common.error'),
       )
     } finally {
       setLoading(false)
@@ -55,17 +56,15 @@ export default function Login() {
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-4 py-10">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h1 className="text-2xl font-bold text-slate-900">Welcome Back</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Login to your Parakh account.
-        </p>
+        <h1 className="text-2xl font-bold text-slate-900">{t('auth.title')}</h1>
+        <p className="mt-2 text-sm text-slate-600">{t('auth.subtitle')}</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-5">
           <Input
-            label="Email Address"
+            label={t('auth.email')}
             type="email"
             name="email"
-            placeholder="Enter your email"
+            placeholder={t('auth.emailPlaceholder')}
             autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -73,10 +72,10 @@ export default function Login() {
           />
 
           <Input
-            label="Password"
+            label={t('auth.password')}
             type="password"
             name="password"
-            placeholder="Enter your password"
+            placeholder={t('auth.passwordPlaceholder')}
             autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
@@ -84,13 +83,11 @@ export default function Login() {
           />
 
           {error && (
-            <p role="alert" className="text-sm text-danger">
-              {error}
-            </p>
+            <p role="alert" className="text-sm text-danger">{error}</p>
           )}
 
           <Button type="submit" loading={loading} className="w-full">
-            Login
+            {t('auth.login')}
           </Button>
         </form>
 
