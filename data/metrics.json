@@ -1,0 +1,7 @@
+{
+  "modelVersion": "sklearn-gbr-2026-12-21",
+  "method": "ML",
+  "trainingRows": 3568,
+  "maeMedian": 1302,
+  "intervalCoverage": 0.8475
+}
