@@ -141,7 +141,62 @@ async function fromMock<T>(method: string, path: string, body?: unknown): Promis
   const loader = mockFiles[`../mocks/${route[2]}.json`]
   const mod = (await loader()) as { default: T }
   await new Promise((r) => setTimeout(r, 300)) // feel the loading states
-  if (path === "/bill-checks" && method === "POST") { const sample = mod.default as any; const input = (body as any)?.items ?? []; const items = input.map((line: any) => { const matched = sample.items.find((item: any) => item.text.toLowerCase() === line.text.trim().toLowerCase()); return matched ? { ...matched, text: line.text, amount: line.amount } : { text: line.text, amount: line.amount, matchedCode: null, matchedName: null, benchmarkLow: null, benchmarkHigh: null, status: "UNKNOWN", question: "Ask for an itemised bill." } }); return { ...sample, totalBilled: items.reduce((sum: number, item: any) => sum + item.amount, 0), items, summary: { fair: items.filter((item: any) => item.status === "FAIR").length, high: items.filter((item: any) => item.status === "HIGH").length, veryHigh: items.filter((item: any) => item.status === "VERY_HIGH").length, unknown: items.filter((item: any) => item.status === "UNKNOWN").length, possibleExtra: sample.summary.possibleExtra } } as T }
+  if (path === "/bill-checks" && method === "POST") {
+    const sample = mod.default as any
+    const input = ((body as any)?.items ?? []).slice(0, 60)
+
+    const items = input.map((line: any) => {
+      const matched = sample.items.find(
+        (item: any) => item.text.toLowerCase() === line.text.trim().toLowerCase(),
+      )
+
+      if (!matched || matched.benchmarkHigh == null) {
+        return {
+          text: line.text,
+          amount: line.amount,
+          matchedCode: matched?.matchedCode ?? null,
+          matchedName: matched?.matchedName ?? null,
+          benchmarkLow: matched?.benchmarkLow ?? null,
+          benchmarkHigh: matched?.benchmarkHigh ?? null,
+          status: "UNKNOWN",
+          question: "Ask for an itemised bill.",
+        }
+      }
+
+      const amount = Number(line.amount)
+      const high = matched.benchmarkHigh
+      const status = amount > high * 1.5 ? "VERY_HIGH" : amount > high ? "HIGH" : "FAIR"
+
+      return {
+        ...matched,
+        text: line.text,
+        amount,
+        status,
+        question: status === "VERY_HIGH"
+          ? "Please review this charge; it is significantly above the usual range."
+          : status === "HIGH"
+            ? "Please explain why this charge is above the usual range."
+            : null,
+      }
+    })
+
+    return {
+      ...sample,
+      totalBilled: items.reduce((sum: number, item: any) => sum + item.amount, 0),
+      items,
+      summary: {
+        fair: items.filter((item: any) => item.status === "FAIR").length,
+        high: items.filter((item: any) => item.status === "HIGH").length,
+        veryHigh: items.filter((item: any) => item.status === "VERY_HIGH").length,
+        unknown: items.filter((item: any) => item.status === "UNKNOWN").length,
+        possibleExtra: items.reduce(
+          (sum: number, item: any) =>
+            sum + (item.benchmarkHigh != null ? Math.max(0, item.amount - item.benchmarkHigh) : 0),
+          0,
+        ),
+      },
+    } as T
+  }
   return mod.default
 }
 

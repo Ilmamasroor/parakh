@@ -186,7 +186,7 @@ export default function AdminServices() {
       </div>
 
       {error && (
-        <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">
+        <div role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -221,7 +221,6 @@ export default function AdminServices() {
                   <option value="GENERAL">{t('adminServices.general')}</option>
                   <option value="SEMI_PRIVATE">{t('adminServices.semiPrivate')}</option>
                   <option value="PRIVATE">{t('adminServices.private')}</option>
-                  <option value="DELUXE">{t('adminServices.deluxe')}</option>
                 </select>
               </label>
 
@@ -263,7 +262,7 @@ export default function AdminServices() {
             </label>
 
             {formError && (
-              <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+              <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
                 {formError}
               </p>
             )}
@@ -358,6 +357,7 @@ export default function AdminServices() {
     </div>
   )
 }
+
 
 
 

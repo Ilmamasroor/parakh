@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { createWorker } from 'tesseract.js'
@@ -65,7 +65,7 @@ export default function BillCheck() {
         .map((line) => line.trim())
         .filter(Boolean)
         .map((line) => {
-          const match = line.match(/(?:₹|Rs\.?|INR)?\s*([\d,]+(?:\.\d{1,2})?)\s*$/i)
+          const match = line.match(/(?:â‚¹|Rs\.?|INR)?\s*([\d,]+(?:\.\d{1,2})?)\s*$/i)
           if (!match) return null
 
           return {
@@ -74,6 +74,7 @@ export default function BillCheck() {
           }
         })
         .filter((item): item is BillLine => Boolean(item && item.text && item.amount > 0))
+        .slice(0, 60)
 
       setLines(extracted)
       setMessage(
@@ -89,6 +90,7 @@ export default function BillCheck() {
   }
 
   function updateLine(index: number, field: keyof BillLine, value: string) {
+    setResult(null)
     setLines((previous) =>
       previous.map((line, i) =>
         i === index
@@ -102,10 +104,14 @@ export default function BillCheck() {
   }
 
   function addLine() {
-    setLines((previous) => [...previous, { text: '', amount: 0 }])
+    setResult(null)
+    setLines((previous) =>
+      previous.length >= 60 ? previous : [...previous, { text: '', amount: 0 }],
+    )
   }
 
   function removeLine(index: number) {
+    setResult(null)
     setLines((previous) => previous.filter((_, i) => i !== index))
   }
 
@@ -121,7 +127,7 @@ export default function BillCheck() {
       </div>
 
       <div className="rounded-xl border bg-white p-5">
-        <label className="mb-2 block font-semibold">{t('billCheck.upload')}</label>
+        <label htmlFor="bill-upload" className="mb-2 block font-semibold">{t('billCheck.upload')}</label>
         <input
           type="file"
           accept="image/*,.pdf"
@@ -155,6 +161,7 @@ export default function BillCheck() {
               <input
                 value={line.text}
                 onChange={(event) => updateLine(index, 'text', event.target.value)}
+                aria-label={`${t("billCheck.descriptionPlaceholder")} ${index + 1}`}
                 placeholder={t("billCheck.descriptionPlaceholder")}
                 className="min-w-0 flex-1 rounded-lg border p-3 text-sm"
               />
@@ -163,13 +170,13 @@ export default function BillCheck() {
                 min="0"
                 value={line.amount || ''}
                 onChange={(event) => updateLine(index, 'amount', event.target.value)}
-                placeholder="Amount ₹"
+                placeholder="Amount â‚¹"
                 className="w-28 rounded-lg border p-3 text-sm"
               />
               <button
                 onClick={() => removeLine(index)}
                 className="rounded-lg px-3 text-sm text-red-600"
-                aria-label={t("billCheck.remove")}
+                aria-label={`${t("billCheck.remove")} ${line.text || index + 1}`}
               >
                 Remove
               </button>
@@ -179,7 +186,7 @@ export default function BillCheck() {
 
         <div className="mt-5 flex justify-between border-t pt-4 font-semibold">
           <span>{t('billCheck.total')}</span>
-          <span>₹{total.toLocaleString('en-IN')}</span>
+          <span>â‚¹{total.toLocaleString('en-IN')}</span>
         </div>
 
         <button
@@ -200,7 +207,7 @@ export default function BillCheck() {
           <div className="rounded-xl border bg-white p-5">
             <h2 className="font-bold">{t('billCheck.summary')}</h2>
             <p className="mt-2 text-xl font-bold">
-              ₹{result.totalBilled.toLocaleString('en-IN')}
+              â‚¹{result.totalBilled.toLocaleString('en-IN')}
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {(['fair', 'high', 'veryHigh', 'unknown'] as const).map((key) => (
@@ -222,12 +229,12 @@ export default function BillCheck() {
               </div>
 
               <p className="mt-2 text-sm">
-                Billed: ₹{item.amount.toLocaleString('en-IN')}
+                Billed: â‚¹{item.amount.toLocaleString('en-IN')}
               </p>
 
               {item.benchmarkLow !== null && item.benchmarkHigh !== null && (
                 <p className="mt-1 text-sm text-slate-600">
-                  Usual range: ₹{item.benchmarkLow.toLocaleString('en-IN')} – ₹
+                  Usual range: â‚¹{item.benchmarkLow.toLocaleString('en-IN')} â€“ â‚¹
                   {item.benchmarkHigh.toLocaleString('en-IN')}
                 </p>
               )}
@@ -248,3 +255,4 @@ export default function BillCheck() {
     </section>
   )
 }
+
