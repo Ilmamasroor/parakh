@@ -63,6 +63,7 @@ public class DataSeeder implements ApplicationRunner {
                 r -> trimOrNull(r.get("id")), this::insertFacility);
         resetSequence("facilities");
         facilityIds = new java.util.HashSet<>(db.queryForList("SELECT id FROM facilities", Long.class));
+        linkFacilitySpecialties();
         seed("benchmark_rates", "benchmark_rates.csv",
                 "SELECT p.code || '|' || b.scheme AS k FROM benchmark_rates b JOIN procedures p ON p.id = b.procedure_id",
                 r -> SeedLoader.code(r.get("procedure_code")) + "|" + scheme(r.get("scheme")), this::insertBenchmark);
@@ -125,26 +126,6 @@ public class DataSeeder implements ApplicationRunner {
                 blankToNull(r.get("address")), Double.parseDouble(req(r, "lat")), Double.parseDouble(req(r, "lng")),
                 bool(r.get("pmjayEmpanelled")), bool(r.get("hasEmergency")),
                 decimalOrNull(r.get("rating")), orDefault(r.get("source"), "OSM"));
-        // specialties column: codes separated by ; or |   e.g. "ORTHO;GENMED"
-        // Unknown codes are reported (never dropped silently); the facility itself is still loaded.
-        String specs = r.getOrDefault("specialties", "");
-        List<String> unknown = new ArrayList<>();
-        for (String raw : specs.split("[;|]")) {
-            String code = SeedLoader.code(raw);
-            if (code == null) continue;
-            Long specialtyId = specialtyIds.get(code);
-            if (specialtyId == null) {
-                unknown.add(code);
-                continue;
-            }
-            int linked = db.update("""
-                    INSERT INTO facility_specialties (facility_id, specialty_id) VALUES (?, ?)
-                    ON CONFLICT (facility_id, specialty_id) DO NOTHING""", id, specialtyId);
-            if (linked == 0) log.debug("    facility {}: specialty {} listed twice", id, code);
-        }
-        if (!unknown.isEmpty()) {
-            log.warn("    facility {}: unknown specialty code(s) {} not linked; use codes from specialties.csv", id, unknown);
-        }
         return inserted;
     }
 
@@ -207,12 +188,36 @@ public class DataSeeder implements ApplicationRunner {
         return id;
     }
 
-    /** code -> id for specialties or procedures (table name is a constant, never CSV input). */
+    /** Normalised code -> id for specialties or procedures (table name is a constant, never CSV input). */
     private Map<String, Long> codeMap(String table) {
         Map<String, Long> m = new java.util.HashMap<>();
         db.queryForList("SELECT code, id FROM " + table).forEach(row ->
-                m.put(String.valueOf(row.get("code")), ((Number) row.get("id")).longValue()));
+                m.put(SeedLoader.code(String.valueOf(row.get("code"))), ((Number) row.get("id")).longValue()));
         return m;
+    }
+
+    /**
+     * Fills facility-specialty links for every facility in the CSV, including facilities that were
+     * already in the database, so a missing link is always filled in. Inserts only the missing links.
+     */
+    private void linkFacilitySpecialties() throws Exception {
+        List<Map<String, String>> rows = Csv.read(dataDir.resolve("facilities.csv"));
+        if (rows.isEmpty()) return;
+        java.util.Set<SeedLoader.Link> existing = new java.util.HashSet<>();
+        db.queryForList("SELECT facility_id, specialty_id FROM facility_specialties").forEach(row ->
+                existing.add(new SeedLoader.Link(((Number) row.get("facility_id")).longValue(),
+                        ((Number) row.get("specialty_id")).longValue())));
+        SeedLoader.LinkPlan plan = SeedLoader.planFacilityLinks(rows, facilityIds, specialtyIds, existing);
+        int added = 0;
+        for (SeedLoader.Link l : plan.toAdd()) {
+            added += db.update("""
+                    INSERT INTO facility_specialties (facility_id, specialty_id) VALUES (?, ?)
+                    ON CONFLICT (facility_id, specialty_id) DO NOTHING""", l.facilityId(), l.specialtyId());
+        }
+        log.info("  facility_specialties: {} added, {} already present", added, existing.size());
+        if (!plan.unknownCodes().isEmpty()) {
+            log.warn("    unknown specialty codes in facilities.csv, not linked (code=rows): {}", plan.unknownCodes());
+        }
     }
 
     // ---- helpers ----
