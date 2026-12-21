@@ -88,6 +88,9 @@ class SecurityAuthorizationMvcTest {
     @MockitoBean
     private JdbcTemplate jdbcTemplate;
 
+    @MockitoBean
+    private com.neuralknights.parakh.ml.CostModelService costModelService;
+
     @Test
     void publicEndpointsRemainAccessibleWithoutAuth() throws Exception {
         when(facilityService.search(
