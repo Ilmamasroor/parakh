@@ -22,7 +22,8 @@ All files are UTF-8 CSV with a header row. Codes must match "Shared codes" in `d
 
 ## How the data gets into the database
 `backend/.../seed/DataSeeder.java` loads these files when the backend starts:
-- **Safe to re-run.** Every insert uses `ON CONFLICT DO NOTHING` on the table's unique key, so a restart after a partial load adds only the missing rows. A table is skipped outright only when it already has at least as many rows as its CSV, which keeps startup fast.
+- **Safe to re-run, and exact.** Before each table it reads the keys already stored (one query), inserts only the CSV rows whose key is missing, and counts the rest as already present, so a single missing record is always filled in. Inserts also use `ON CONFLICT DO NOTHING` as a safety net.
+- Codes are normalised the same way when stored and when looked up (trimmed, upper-case, spaces become `_`; `PM-JAY` becomes `PMJAY`).
 - A missing or header-only file is skipped.
 - Values marked unavailable (`not found`, `n/a`, `-`, blank), e.g. a benchmark rate not yet verified, are counted as **skipped**, not as errors.
 - An unknown code (specialty, procedure, facility_id) fails that row with a clear message; nothing is stored as NULL.

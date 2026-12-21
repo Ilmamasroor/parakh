@@ -15,9 +15,11 @@ import org.springframework.stereotype.Component;
 
 /**
  * Fills the catalog tables from /data CSVs at startup.
- * - Idempotent: inserts use ON CONFLICT DO NOTHING, so a restart after a partial load fills in only
- *   the missing rows. A table is skipped outright only when it already has at least as many rows as
- *   its CSV (keeps startup fast on Render).
+ * - Idempotent and exact: before loading a table it reads that table's existing keys (one query),
+ *   inserts only CSV rows whose key is missing, and counts the rest as already present. A single
+ *   missing record is always filled in. Inserts also use ON CONFLICT DO NOTHING as a safety net.
+ * - Codes (specialty, procedure, scheme, room, type, category) are normalised with SeedLoader.code()
+ *   both when stored and when looked up.
  * - A missing or header-only CSV is skipped.
  * - Rows deliberately marked unavailable (e.g. rate "not found") are counted as skipped, not failed.
  * - A bad row is logged and skipped; it never stops the app.
@@ -48,29 +50,45 @@ public class DataSeeder implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws Exception {
         log.info("Seeding from {}", dataDir);
-        seed("specialties", "specialties.csv", this::insertSpecialty);
+        seed("specialties", "specialties.csv",
+                "SELECT code AS k FROM specialties",
+                r -> SeedLoader.code(r.get("code")), this::insertSpecialty);
         specialtyIds = codeMap("specialties");
-        seed("procedures", "procedures.csv", this::insertProcedure);
+        seed("procedures", "procedures.csv",
+                "SELECT code AS k FROM procedures",
+                r -> SeedLoader.code(r.get("code")), this::insertProcedure);
         procedureIds = codeMap("procedures");
-        seed("facilities", "facilities.csv", this::insertFacility);
+        seed("facilities", "facilities.csv",
+                "SELECT CAST(id AS TEXT) AS k FROM facilities",
+                r -> trimOrNull(r.get("id")), this::insertFacility);
         resetSequence("facilities");
         facilityIds = new java.util.HashSet<>(db.queryForList("SELECT id FROM facilities", Long.class));
-        seed("benchmark_rates", "benchmark_rates.csv", this::insertBenchmark);
-        seed("service_prices", "service_prices.csv", this::insertServicePrice);
-        seed("doctors", "doctors.csv", this::insertDoctor);
+        seed("benchmark_rates", "benchmark_rates.csv",
+                "SELECT p.code || '|' || b.scheme AS k FROM benchmark_rates b JOIN procedures p ON p.id = b.procedure_id",
+                r -> SeedLoader.code(r.get("procedure_code")) + "|" + scheme(r.get("scheme")), this::insertBenchmark);
+        seed("service_prices", "service_prices.csv",
+                "SELECT CAST(s.facility_id AS TEXT) || '|' || p.code || '|' || s.room_category AS k "
+                        + "FROM service_prices s JOIN procedures p ON p.id = s.procedure_id",
+                r -> trimOrNull(r.get("facility_id")) + "|" + SeedLoader.code(r.get("procedure_code")) + "|"
+                        + orDefault(SeedLoader.code(r.get("room_category")), "NA"),
+                this::insertServicePrice);
+        seed("doctors", "doctors.csv",
+                "SELECT CAST(id AS TEXT) AS k FROM doctors",
+                r -> trimOrNull(r.get("id")), this::insertDoctor);
         resetSequence("doctors");
         // seed_reviews.csv needs estimates first; it is loaded by the reviews module (Zuha), not here.
     }
 
-    private void seed(String table, String file, SeedLoader.RowInserter inserter) throws Exception {
+    private void seed(String table, String file, String existingKeysSql,
+                      SeedLoader.KeyOf keyOf, SeedLoader.RowInserter inserter) throws Exception {
         List<Map<String, String>> rows = Csv.read(dataDir.resolve(file));
-        Integer existing = db.queryForObject("SELECT COUNT(*) FROM " + table, Integer.class);
-        SeedLoader.Result r = SeedLoader.load(rows, existing == null ? 0 : existing, inserter);
-        if (r.csvRows() == 0) {
+        if (rows.isEmpty()) {
             log.info("  {}: {} empty or missing, skipped", table, file);
-        } else if (r.skippedTable()) {
-            log.info("  {}: already has {} rows (CSV has {}), skipped", table, r.alreadyPresent(), r.csvRows());
-        } else if (r.failed() == 0) {
+            return;
+        }
+        java.util.Set<String> existing = new java.util.HashSet<>(db.queryForList(existingKeysSql, String.class));
+        SeedLoader.Result r = SeedLoader.load(rows, existing, keyOf, inserter);
+        if (r.failed() == 0) {
             log.info("  {}: {} inserted, {} already present, {} skipped as unavailable (CSV {} rows)",
                     table, r.inserted(), r.alreadyPresent(), r.skipped(), r.csvRows());
         } else {
@@ -85,7 +103,7 @@ public class DataSeeder implements ApplicationRunner {
 
     private int insertSpecialty(Map<String, String> r) {
         return db.update("INSERT INTO specialties (code, name_en, name_hi) VALUES (?, ?, ?) ON CONFLICT (code) DO NOTHING",
-                req(r, "code"), req(r, "name_en"), req(r, "name_hi"));
+                SeedLoader.code(req(r, "code")), req(r, "name_en"), req(r, "name_hi"));
     }
 
     private int insertProcedure(Map<String, String> r) {
@@ -93,7 +111,7 @@ public class DataSeeder implements ApplicationRunner {
         return db.update("""
                 INSERT INTO procedures (code, name_en, name_hi, specialty_id, type, typical_stay_days)
                 VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (code) DO NOTHING""",
-                req(r, "code"), req(r, "name_en"), req(r, "name_hi"), specialtyId,
+                SeedLoader.code(req(r, "code")), req(r, "name_en"), req(r, "name_hi"), specialtyId,
                 upper(req(r, "type")), intOr(r.get("typical_stay_days"), 0));
     }
 
@@ -112,8 +130,8 @@ public class DataSeeder implements ApplicationRunner {
         String specs = r.getOrDefault("specialties", "");
         List<String> unknown = new ArrayList<>();
         for (String raw : specs.split("[;|]")) {
-            String code = raw.trim().toUpperCase();
-            if (code.isEmpty()) continue;
+            String code = SeedLoader.code(raw);
+            if (code == null) continue;
             Long specialtyId = specialtyIds.get(code);
             if (specialtyId == null) {
                 unknown.add(code);
@@ -137,7 +155,7 @@ public class DataSeeder implements ApplicationRunner {
         return db.update("""
                 INSERT INTO benchmark_rates (procedure_id, scheme, rate_inr, source_name, source_url, source_year)
                 VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (procedure_id, scheme) DO NOTHING""",
-                procedureId(req(r, "procedure_code")), upper(req(r, "scheme")).replace("-", ""), Long.parseLong(req(r, "rate_inr")),
+                procedureId(req(r, "procedure_code")), scheme(req(r, "scheme")), Long.parseLong(req(r, "rate_inr")),
                 req(r, "source_name"), blankToNull(r.get("source_url")), intOrNull(r.get("source_year")));
     }
 
@@ -167,13 +185,13 @@ public class DataSeeder implements ApplicationRunner {
     // ---- lookups: an unknown code fails the row with a clear message ----
 
     private long specialtyId(String code) {
-        Long id = specialtyIds.get(code.trim().toUpperCase());
+        Long id = specialtyIds.get(SeedLoader.code(code));
         if (id == null) throw new IllegalArgumentException("unknown specialty code '" + code + "' (see specialties.csv)");
         return id;
     }
 
     private long procedureId(String code) {
-        Long id = procedureIds.get(code.trim().toUpperCase());
+        Long id = procedureIds.get(SeedLoader.code(code));
         if (id == null) throw new IllegalArgumentException("unknown procedure code '" + code + "' (see procedures.csv)");
         return id;
     }
@@ -211,7 +229,10 @@ public class DataSeeder implements ApplicationRunner {
         return v;
     }
 
-    private static String upper(String v) { return v.trim().toUpperCase().replace(' ', '_'); }
+    private static String upper(String v) { return SeedLoader.code(v); }
+    /** PM-JAY, pmjay, PMJAY -> PMJAY (the DB check constraint), CGHS -> CGHS. */
+    private static String scheme(String v) { String c = SeedLoader.code(v); return c == null ? null : c.replace("-", ""); }
+    private static String trimOrNull(String v) { return v == null || v.isBlank() ? null : v.trim(); }
     private static String blankToNull(String v) { return v == null || v.isBlank() ? null : v; }
     private static String orDefault(String v, String d) { return v == null || v.isBlank() ? d : v; }
     private static int intOr(String v, int d) { return v == null || v.isBlank() ? d : Integer.parseInt(v.trim()); }

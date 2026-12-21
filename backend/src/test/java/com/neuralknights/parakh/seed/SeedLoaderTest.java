@@ -1,8 +1,6 @@
 package com.neuralknights.parakh.seed;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.List;
@@ -17,10 +15,12 @@ class SeedLoaderTest {
         return java.util.Arrays.stream(codes).map(c -> Map.of("code", c)).toList();
     }
 
-    /** Fake table: rejects code "BAD", inserts others once. */
+    private static final SeedLoader.KeyOf KEY = r -> SeedLoader.code(r.get("code"));
+
+    /** Fake table: rejects code "BAD", inserts others once (normalised, like the real seeder). */
     private static SeedLoader.RowInserter into(Set<String> table) {
         return r -> {
-            String c = r.get("code");
+            String c = SeedLoader.code(r.get("code"));
             if (c.equals("BAD")) throw new IllegalArgumentException("unknown code BAD");
             return table.add(c) ? 1 : 0;
         };
@@ -29,7 +29,7 @@ class SeedLoaderTest {
     @Test
     void partialFailureLoadsTheGoodRowsAndCountsTheBadOnes() {
         Set<String> table = new HashSet<>();
-        var r = SeedLoader.load(rows("A", "BAD", "C"), 0, into(table));
+        var r = SeedLoader.load(rows("A", "BAD", "C"), new HashSet<>(table), KEY, into(table));
         assertEquals(2, r.inserted());
         assertEquals(1, r.failed());
         assertEquals(Set.of("A", "C"), table);
@@ -38,19 +38,40 @@ class SeedLoaderTest {
 
     @Test
     void restartAfterPartialLoadFillsOnlyTheMissingRows() {
-        Set<String> table = new HashSet<>(Set.of("A"));           // first run stopped after A
-        var r = SeedLoader.load(rows("A", "B", "C"), table.size(), into(table));
-        assertFalse(r.skippedTable());
+        Set<String> table = new HashSet<>(Set.of("A"));
+        var r = SeedLoader.load(rows("A", "B", "C"), new HashSet<>(table), KEY, into(table));
         assertEquals(2, r.inserted());
         assertEquals(1, r.alreadyPresent());
         assertEquals(Set.of("A", "B", "C"), table);
     }
 
+    /** The reviewer's case: the table has as many rows as the CSV, but a different set, so one record is missing. */
     @Test
-    void restartWithEverythingLoadedSkipsTheTable() {
+    void missingRecordIsInsertedEvenWhenRowCountsMatch() {
+        Set<String> table = new HashSet<>(Set.of("A", "X"));          // 2 rows, but "B" is missing
+        var r = SeedLoader.load(rows("A", "B"), new HashSet<>(table), KEY, into(table));
+        assertEquals(1, r.inserted());
+        assertEquals(1, r.alreadyPresent());
+        assertEquals(Set.of("A", "B", "X"), table);
+    }
+
+    @Test
+    void fullyLoadedTableInsertsNothing() {
         Set<String> table = new HashSet<>(Set.of("A", "B"));
-        var r = SeedLoader.load(rows("A", "B"), table.size(), r2 -> { throw new AssertionError("must not insert"); });
-        assertTrue(r.skippedTable());
+        var r = SeedLoader.load(rows("A", "B"), new HashSet<>(table), KEY,
+                row -> { throw new AssertionError("must not insert"); });
+        assertEquals(0, r.inserted());
+        assertEquals(2, r.alreadyPresent());
+    }
+
+    @Test
+    void codesAreNormalisedForStorageAndLookup() {
+        assertEquals("ORTHO", SeedLoader.code("  ortho "));
+        assertEquals("SEMI_PRIVATE", SeedLoader.code("semi private"));
+        Set<String> table = new HashSet<>(Set.of("ORTHO"));
+        var r = SeedLoader.load(rows(" ortho", "Cardio"), new HashSet<>(table), KEY, into(table));
+        assertEquals(1, r.alreadyPresent());                          // " ortho" matched the stored "ORTHO"
+        assertEquals(Set.of("ORTHO", "CARDIO"), table);
     }
 
     @Test
@@ -59,7 +80,7 @@ class SeedLoaderTest {
             if (SeedLoader.isNotAvailable(r.get("code"))) throw new SeedLoader.SkipRow("not available");
             return 1;
         };
-        var r = SeedLoader.load(rows("A", "not found", "N/A", "B"), 0, inserter);
+        var r = SeedLoader.load(rows("A", "not found", "N/A", "B"), new HashSet<>(), row -> null, inserter);
         assertEquals(2, r.inserted());
         assertEquals(2, r.skipped());
         assertEquals(0, r.failed());
@@ -67,12 +88,13 @@ class SeedLoaderTest {
 
     @Test
     void moreErrorsCountIsExact() {
-        var many = rows("BAD", "BAD", "BAD", "BAD", "BAD", "BAD", "BAD");
-        var r = SeedLoader.load(many, 0, into(new HashSet<>()));
+        var r = SeedLoader.load(rows("BAD", "BAD", "BAD", "BAD", "BAD", "BAD", "BAD"), new HashSet<>(), row -> null,
+                into(new HashSet<>()));
         assertEquals(7, r.failed());
         assertEquals(5, r.errorsShown().size());
         assertEquals(2, r.moreErrors());
-        var five = SeedLoader.load(rows("BAD", "BAD", "BAD", "BAD", "BAD"), 0, into(new HashSet<>()));
+        var five = SeedLoader.load(rows("BAD", "BAD", "BAD", "BAD", "BAD"), new HashSet<>(), row -> null,
+                into(new HashSet<>()));
         assertEquals(0, five.moreErrors());
     }
 }
