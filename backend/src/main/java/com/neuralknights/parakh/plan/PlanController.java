@@ -7,6 +7,8 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import com.neuralknights.parakh.common.AuthenticatedUser;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,10 +24,18 @@ public class PlanController {
 
     @PostMapping
     public ResponseEntity<?> createPlan(
-            @RequestHeader("X-User-Id") Long userId,
+            @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        String title = (String) body.get("title");
+        String title = null;
+        if (body.containsKey("title")) {
+            Object suppliedTitle = body.get("title");
+            if (!(suppliedTitle instanceof String) || ((String) suppliedTitle).isBlank()) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", "Title cannot be blank"));
+            }
+            title = ((String) suppliedTitle).trim();
+        }
         if (title == null || title.isBlank()) {
             return ResponseEntity.badRequest()
                     .body(Map.of("error", "Title is required"));
@@ -41,15 +51,15 @@ public class PlanController {
                 INSERT INTO plans (user_id, title, estimate_id, budget_inr)
                 VALUES (?, ?, ?, ?)
                 RETURNING id
-                """, Long.class, userId, title, estimateId, budget);
+                """, Long.class, user.id(), title, estimateId, budget);
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(getPlan(id, userId));
+                .body(getPlan(id, user.id()));
     }
 
     @GetMapping
     public List<Map<String, Object>> getPlans(
-            @RequestHeader("X-User-Id") Long userId) {
+            @AuthenticationPrincipal AuthenticatedUser user) {
 
         return jdbc.queryForList("""
                 SELECT p.id, p.title, p.budget_inr AS budget,
@@ -60,32 +70,40 @@ public class PlanController {
                 WHERE p.user_id = ?
                 GROUP BY p.id
                 ORDER BY p.created_at DESC
-                """, userId);
+                """, user.id());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<?> getPlanById(
             @PathVariable Long id,
-            @RequestHeader("X-User-Id") Long userId) {
+            @AuthenticationPrincipal AuthenticatedUser user) {
 
-        if (!planExists(id, userId)) {
+        if (!planExists(id, user.id())) {
             return ResponseEntity.notFound().build();
         }
 
-        return ResponseEntity.ok(getPlan(id, userId));
+        return ResponseEntity.ok(getPlan(id, user.id()));
     }
 
     @PatchMapping("/{id}")
     public ResponseEntity<?> updatePlan(
             @PathVariable Long id,
-            @RequestHeader("X-User-Id") Long userId,
+            @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!planExists(id, userId)) {
+        if (!planExists(id, user.id())) {
             return ResponseEntity.notFound().build();
         }
 
-        String title = (String) body.get("title");
+        String title = null;
+        if (body.containsKey("title")) {
+            Object suppliedTitle = body.get("title");
+            if (!(suppliedTitle instanceof String) || ((String) suppliedTitle).isBlank()) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", "Title cannot be blank"));
+            }
+            title = ((String) suppliedTitle).trim();
+        }
         Long budget = body.get("budget") == null
                 ? null : ((Number) body.get("budget")).longValue();
 
@@ -94,19 +112,19 @@ public class PlanController {
                 SET title = COALESCE(?, title),
                     budget_inr = COALESCE(?, budget_inr)
                 WHERE id = ? AND user_id = ?
-                """, title, budget, id, userId);
+                """, title, budget, id, user.id());
 
-        return ResponseEntity.ok(getPlan(id, userId));
+        return ResponseEntity.ok(getPlan(id, user.id()));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deletePlan(
             @PathVariable Long id,
-            @RequestHeader("X-User-Id") Long userId) {
+            @AuthenticationPrincipal AuthenticatedUser user) {
 
         int deleted = jdbc.update(
                 "DELETE FROM plans WHERE id = ? AND user_id = ?",
-                id, userId);
+                id, user.id());
 
         if (deleted == 0) {
             return ResponseEntity.notFound().build();
@@ -159,3 +177,5 @@ public class PlanController {
         return plan;
     }
 }
+
+

@@ -9,6 +9,8 @@ import java.util.Set;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import com.neuralknights.parakh.common.AuthenticatedUser;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 
@@ -43,10 +45,10 @@ public class PlanResourceController {
     @PostMapping("/plans/{id}/items")
     public ResponseEntity<?> addItem(
             @PathVariable Long id,
-            @RequestHeader("X-User-Id") Long userId,
+            @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!ownsPlan(id, userId)) return notFound();
+        if (!ownsPlan(id, user.id())) return notFound();
 
         String title = (String) body.get("title");
         if (title == null || title.isBlank()) {
@@ -72,10 +74,10 @@ public class PlanResourceController {
     public ResponseEntity<?> updateItem(
             @PathVariable Long id,
             @PathVariable Long itemId,
-            @RequestHeader("X-User-Id") Long userId,
+            @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!ownsPlan(id, userId)) return notFound();
+        if (!ownsPlan(id, user.id())) return notFound();
 
         String title = (String) body.get("title");
         Boolean done = body.get("done") == null
@@ -101,9 +103,9 @@ public class PlanResourceController {
     public ResponseEntity<?> deleteItem(
             @PathVariable Long id,
             @PathVariable Long itemId,
-            @RequestHeader("X-User-Id") Long userId) {
+            @AuthenticationPrincipal AuthenticatedUser user) {
 
-        if (!ownsPlan(id, userId)) return notFound();
+        if (!ownsPlan(id, user.id())) return notFound();
 
         int deleted = jdbc.update(
                 "DELETE FROM plan_items WHERE id=? AND plan_id=?",
@@ -118,10 +120,10 @@ public class PlanResourceController {
     @PostMapping("/plans/{id}/expenses")
     public ResponseEntity<?> addExpense(
             @PathVariable Long id,
-            @RequestHeader("X-User-Id") Long userId,
+            @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!ownsPlan(id, userId)) return notFound();
+        if (!ownsPlan(id, user.id())) return notFound();
 
         String category = String.valueOf(body.get("category"));
         if (!CATEGORIES.contains(category)) {
@@ -159,9 +161,9 @@ public class PlanResourceController {
     public ResponseEntity<?> deleteExpense(
             @PathVariable Long id,
             @PathVariable Long expenseId,
-            @RequestHeader("X-User-Id") Long userId) {
+            @AuthenticationPrincipal AuthenticatedUser user) {
 
-        if (!ownsPlan(id, userId)) return notFound();
+        if (!ownsPlan(id, user.id())) return notFound();
 
         int deleted = jdbc.update(
                 "DELETE FROM expenses WHERE id=? AND plan_id=?",
@@ -176,10 +178,10 @@ public class PlanResourceController {
     @PostMapping("/plans/{id}/reminders")
     public ResponseEntity<?> addReminder(
             @PathVariable Long id,
-            @RequestHeader("X-User-Id") Long userId,
+            @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!ownsPlan(id, userId)) return notFound();
+        if (!ownsPlan(id, user.id())) return notFound();
 
         String title = (String) body.get("title");
         if (title == null || title.isBlank() || body.get("remindAt") == null) {
@@ -204,10 +206,10 @@ public class PlanResourceController {
     public ResponseEntity<?> updateReminder(
             @PathVariable Long id,
             @PathVariable Long reminderId,
-            @RequestHeader("X-User-Id") Long userId,
+            @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!ownsPlan(id, userId)) return notFound();
+        if (!ownsPlan(id, user.id())) return notFound();
 
         String title = (String) body.get("title");
         Boolean done = body.get("done") == null
@@ -232,9 +234,9 @@ public class PlanResourceController {
     public ResponseEntity<?> deleteReminder(
             @PathVariable Long id,
             @PathVariable Long reminderId,
-            @RequestHeader("X-User-Id") Long userId) {
+            @AuthenticationPrincipal AuthenticatedUser user) {
 
-        if (!ownsPlan(id, userId)) return notFound();
+        if (!ownsPlan(id, user.id())) return notFound();
 
         int deleted = jdbc.update(
                 "DELETE FROM reminders WHERE id=? AND plan_id=?",
@@ -246,7 +248,7 @@ public class PlanResourceController {
 
     @GetMapping("/reminders/upcoming")
     public List<Map<String, Object>> upcomingReminders(
-            @RequestHeader("X-User-Id") Long userId) {
+            @AuthenticationPrincipal AuthenticatedUser user) {
 
         return jdbc.queryForList("""
                 SELECT r.id, r.title, r.remind_at AS "remindAt",
@@ -256,6 +258,7 @@ public class PlanResourceController {
                 WHERE p.user_id = ? AND r.done = false
                 ORDER BY r.remind_at ASC
                 LIMIT 5
-                """, userId);
+                """, user.id());
     }
 }
+
