@@ -1,1 +1,1269 @@
-id,facility_id,name,specialty,qualification,opd_days,opd_time,consult_fee_inr,languages,synthetic
+﻿id,facility_id,name,specialty,qualification,opd_days,opd_time,consult_fee_inr,languages,synthetic
+1,1,Dr. Rahul Verma,GENMED,MBBS,Tue-Sun,10:00-14:00,250,"Hindi,English",true
+2,1,Dr. Aditya Verma,ORTHO,MBBS,"Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+3,1,Dr. Vivaan Patel,CARDIO,"MBBS, MD",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+4,1,Dr. Rahul Mishra,OBGYN,"MBBS, DNB",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+5,2,Dr. Karan Sharma,GENMED,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+6,2,Dr. Aditya Patel,ORTHO,"MBBS, MS",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+7,2,Dr. Vivaan Singh,CARDIO,"MBBS, MS",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+8,2,Dr. Neha Mishra,OBGYN,MBBS,"Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+9,3,Dr. Karan Yadav,GENMED,"MBBS, MS",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+10,3,Dr. Rahul Patel,ORTHO,"MBBS, MS",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+11,3,Dr. Priya Jain,CARDIO,"MBBS, DNB",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+12,3,Dr. Ananya Patel,OBGYN,"MBBS, MS",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+13,4,Dr. Amit Patel,OPHTH,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+14,4,Dr. Arjun Mishra,GENMED,"MBBS, MD",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+15,4,Dr. Meera Sharma,ORTHO,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+16,4,Dr. Rohan Yadav,CARDIO,"MBBS, MS",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+17,5,Dr. Arjun Ansari,CARDIO,"MBBS, MD",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+18,5,Dr. Amit Mishra,ENT,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+19,5,Dr. Rohan Khan,GENMED,"MBBS, DNB",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+20,5,Dr. Aditya Khan,ORTHO,"MBBS, DNB",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+21,6,Dr. Kavita Ansari,GENMED,"MBBS, MS",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+22,6,Dr. Arjun Mishra,ORTHO,"MBBS, MS",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+23,6,Dr. Priya Khan,CARDIO,"MBBS, DNB",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+24,6,Dr. Sana Khan,OBGYN,MBBS,Tue-Sun,10:00-14:00,250,"Hindi,English",true
+25,7,Dr. Ananya Khan,GENMED,MBBS,Tue-Sun,17:00-21:00,200,"Hindi,English",true
+26,7,Dr. Vivaan Singh,ORTHO,"MBBS, MS",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+27,7,Dr. Arjun Yadav,CARDIO,MBBS,Mon-Fri,17:00-21:00,200,"Hindi,English",true
+28,7,Dr. Sana Mishra,OBGYN,"MBBS, MD",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+29,8,Dr. Aditya Jain,GENMED,"MBBS, DNB",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+30,8,Dr. Karan Gupta,ORTHO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+31,8,Dr. Rohan Patel,CARDIO,MBBS,Tue-Sun,09:00-13:00,500,"Hindi,English",true
+32,8,Dr. Aisha Patel,OBGYN,"MBBS, MD",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+33,9,Dr. Rahul Sharma,GENMED,"MBBS, MD",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+34,9,Dr. Vivaan Mishra,ORTHO,"MBBS, MD",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+35,9,Dr. Aisha Khan,CARDIO,"MBBS, DNB",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+36,9,Dr. Rohan Verma,OBGYN,MBBS,"Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+37,10,Dr. Priya Ansari,GENMED,MBBS,Mon-Fri,09:00-13:00,400,"Hindi,English",true
+38,10,Dr. Amit Singh,ORTHO,MBBS,Mon-Sat,10:00-14:00,250,"Hindi,English",true
+39,10,Dr. Aisha Ansari,CARDIO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+40,10,Dr. Neha Patel,OBGYN,MBBS,"Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+41,11,Dr. Rahul Mishra,GENMED,MBBS,Mon-Fri,10:00-14:00,250,"Hindi,English",true
+42,11,Dr. Priya Ansari,ORTHO,"MBBS, DNB",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+43,11,Dr. Aditya Gupta,CARDIO,MBBS,"Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+44,11,Dr. Karan Gupta,OBGYN,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+45,12,Dr. Rohan Sharma,GENMED,MBBS,Tue-Sun,09:00-13:00,200,"Hindi,English",true
+46,12,Dr. Kavita Ansari,ORTHO,"MBBS, MD",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+47,12,Dr. Vivaan Yadav,CARDIO,MBBS,Mon-Sat,17:00-21:00,200,"Hindi,English",true
+48,12,Dr. Arjun Yadav,OBGYN,"MBBS, MD",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+49,13,Dr. Rahul Yadav,GENMED,"MBBS, MS",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+50,13,Dr. Amit Singh,ORTHO,"MBBS, MD",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+51,13,Dr. Rahul Jain,CARDIO,"MBBS, DNB",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+52,13,Dr. Neha Yadav,OBGYN,MBBS,Mon-Fri,10:00-14:00,500,"Hindi,English",true
+53,14,Dr. Karan Khan,GENMED,"MBBS, MS",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+54,14,Dr. Karan Khan,ORTHO,"MBBS, DNB",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+55,14,Dr. Meera Mishra,CARDIO,"MBBS, MS",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+56,14,Dr. Vivaan Verma,OBGYN,"MBBS, MD",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+57,15,Dr. Rohan Singh,OPHTH,"MBBS, MD",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+58,15,Dr. Arjun Sharma,ENT,MBBS,"Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+59,15,Dr. Aarav Singh,GENMED,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+60,15,Dr. Neha Mishra,ORTHO,"MBBS, DNB",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+61,16,Dr. Arjun Khan,GENMED,MBBS,Tue-Sun,10:00-14:00,400,"Hindi,English",true
+62,16,Dr. Aditya Sharma,ORTHO,"MBBS, MS",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+63,16,Dr. Rohan Patel,CARDIO,MBBS,Tue-Sun,17:00-21:00,500,"Hindi,English",true
+64,16,Dr. Amit Khan,OBGYN,"MBBS, MD",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+65,17,Dr. Aarav Khan,GENMED,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+66,17,Dr. Aditya Verma,ORTHO,"MBBS, DNB",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+67,17,Dr. Rohan Ansari,CARDIO,"MBBS, MS",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+68,17,Dr. Aarav Patel,OBGYN,"MBBS, DNB",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+69,18,Dr. Sana Jain,GENMED,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+70,18,Dr. Vivaan Jain,ORTHO,"MBBS, MD",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+71,18,Dr. Kavita Gupta,CARDIO,"MBBS, MS",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+72,18,Dr. Aisha Verma,OBGYN,"MBBS, DNB",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+73,19,Dr. Amit Gupta,GENMED,MBBS,Mon-Sat,16:00-20:00,400,"Hindi,English",true
+74,19,Dr. Vivaan Singh,ORTHO,"MBBS, MS",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+75,19,Dr. Karan Gupta,CARDIO,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+76,19,Dr. Aditya Patel,OBGYN,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+77,20,Dr. Kavita Jain,GENMED,"MBBS, DNB",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+78,20,Dr. Rohan Gupta,ORTHO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+79,20,Dr. Rahul Patel,CARDIO,"MBBS, DNB",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+80,20,Dr. Aisha Yadav,OBGYN,"MBBS, MS",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+81,21,Dr. Karan Patel,GENMED,"MBBS, MD",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+82,21,Dr. Rohan Ansari,ORTHO,MBBS,"Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+83,21,Dr. Kavita Patel,CARDIO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+84,21,Dr. Aditya Sharma,OBGYN,MBBS,"Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+85,22,Dr. Sana Mishra,OBGYN,"MBBS, DNB",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+86,22,Dr. Neha Khan,GENMED,"MBBS, DNB",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+87,23,Dr. Meera Mishra,GENMED,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+88,23,Dr. Meera Ansari,ORTHO,"MBBS, DNB",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+89,23,Dr. Karan Mishra,CARDIO,"MBBS, DNB",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+90,23,Dr. Vivaan Jain,OBGYN,"MBBS, MD",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+91,24,Dr. Arjun Mishra,OBGYN,MBBS,Mon-Sat,10:00-14:00,250,"Hindi,English",true
+92,24,Dr. Priya Khan,GENMED,"MBBS, MD",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+93,24,Dr. Ananya Mishra,ORTHO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+94,24,Dr. Meera Gupta,CARDIO,"MBBS, DNB",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+95,25,Dr. Aarav Singh,GENMED,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+96,25,Dr. Amit Mishra,ORTHO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+97,25,Dr. Priya Ansari,CARDIO,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+98,25,Dr. Rahul Gupta,OBGYN,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+99,26,Dr. Aisha Sharma,GENMED,"MBBS, DNB",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+100,26,Dr. Priya Khan,ORTHO,"MBBS, DNB",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+101,26,Dr. Priya Singh,CARDIO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+102,26,Dr. Sana Gupta,OBGYN,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+103,27,Dr. Neha Sharma,GENMED,MBBS,Tue-Sun,10:00-14:00,600,"Hindi,English",true
+104,27,Dr. Vivaan Sharma,ORTHO,MBBS,Mon-Sat,10:00-14:00,200,"Hindi,English",true
+105,27,Dr. Kavita Khan,CARDIO,"MBBS, MD",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+106,27,Dr. Vivaan Yadav,OBGYN,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+107,28,Dr. Aditya Yadav,ENT,MBBS,Mon-Sat,16:00-20:00,200,"Hindi,English",true
+108,28,Dr. Kavita Sharma,GENMED,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+109,28,Dr. Rohan Verma,ORTHO,"MBBS, MD",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+110,28,Dr. Kavita Verma,CARDIO,MBBS,Tue-Sun,17:00-21:00,600,"Hindi,English",true
+111,29,Dr. Ananya Verma,GENMED,"MBBS, MS",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+112,29,Dr. Vivaan Gupta,ORTHO,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+113,29,Dr. Aditya Mishra,CARDIO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+114,29,Dr. Meera Yadav,OBGYN,"MBBS, MS",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+115,30,Dr. Karan Ansari,GENMED,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+116,30,Dr. Aarav Ansari,ORTHO,"MBBS, MS",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+117,30,Dr. Ananya Jain,CARDIO,"MBBS, MS",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+118,30,Dr. Aarav Mishra,OBGYN,"MBBS, MD",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+119,31,Dr. Priya Ansari,OBGYN,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+120,31,Dr. Sana Sharma,GENMED,MBBS,Tue-Sun,10:00-14:00,400,"Hindi,English",true
+121,31,Dr. Amit Patel,ORTHO,"MBBS, MS",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+122,31,Dr. Aisha Singh,CARDIO,"MBBS, DNB",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+123,32,Dr. Neha Jain,GENMED,"MBBS, MS",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+124,32,Dr. Amit Patel,ORTHO,"MBBS, MS",Mon-Fri,10:00-14:00,250,"Hindi,English",true
+125,32,Dr. Rohan Ansari,CARDIO,"MBBS, MS",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+126,32,Dr. Karan Patel,OBGYN,"MBBS, MS",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+127,33,Dr. Amit Mishra,GENMED,"MBBS, MD",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+128,33,Dr. Aisha Jain,ORTHO,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+129,33,Dr. Kavita Jain,CARDIO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+130,33,Dr. Aditya Sharma,OBGYN,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+131,34,Dr. Priya Ansari,GENMED,MBBS,Mon-Fri,10:00-14:00,250,"Hindi,English",true
+132,34,Dr. Sana Yadav,ORTHO,"MBBS, MS",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+133,34,Dr. Aisha Gupta,CARDIO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+134,34,Dr. Karan Yadav,OBGYN,"MBBS, DNB",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+135,35,Dr. Amit Verma,GENMED,"MBBS, MD",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+136,35,Dr. Vivaan Khan,ORTHO,"MBBS, MD",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+137,35,Dr. Aarav Gupta,CARDIO,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+138,35,Dr. Rohan Jain,OBGYN,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+139,36,Dr. Rohan Jain,OBGYN,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+140,36,Dr. Rohan Khan,GENMED,"MBBS, MS",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+141,36,Dr. Aditya Jain,ORTHO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+142,36,Dr. Amit Jain,CARDIO,"MBBS, DNB",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+143,37,Dr. Vivaan Yadav,GENMED,MBBS,"Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+144,37,Dr. Karan Sharma,ORTHO,MBBS,Mon-Sat,09:00-13:00,600,"Hindi,English",true
+145,37,Dr. Meera Jain,CARDIO,MBBS,Mon-Sat,17:00-21:00,500,"Hindi,English",true
+146,37,Dr. Rahul Ansari,OBGYN,"MBBS, MS",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+147,38,Dr. Meera Ansari,OPHTH,MBBS,"Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+148,38,Dr. Ananya Singh,OBGYN,MBBS,Mon-Sat,16:00-20:00,400,"Hindi,English",true
+149,38,Dr. Amit Ansari,GENMED,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+150,38,Dr. Vivaan Singh,ORTHO,"MBBS, MS",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+151,39,Dr. Meera Mishra,GENMED,MBBS,"Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+152,39,Dr. Rohan Mishra,ORTHO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+153,39,Dr. Rohan Jain,CARDIO,"MBBS, MD",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+154,39,Dr. Neha Verma,OBGYN,MBBS,Mon-Sat,10:00-14:00,300,"Hindi,English",true
+155,40,Dr. Aisha Sharma,PEDS,"MBBS, DNB",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+156,40,Dr. Neha Verma,ENT,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+157,40,Dr. Amit Jain,GENMED,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+158,40,Dr. Neha Mishra,ORTHO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+159,41,Dr. Aisha Khan,OPHTH,MBBS,Tue-Sun,17:00-21:00,300,"Hindi,English",true
+160,41,Dr. Arjun Mishra,GENMED,"MBBS, MS",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+161,41,Dr. Karan Yadav,ORTHO,"MBBS, DNB",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+162,41,Dr. Neha Singh,CARDIO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+163,42,Dr. Meera Patel,GENMED,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+164,42,Dr. Aarav Singh,ORTHO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+165,42,Dr. Sana Khan,CARDIO,"MBBS, DNB",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+166,42,Dr. Kavita Singh,OBGYN,MBBS,"Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+167,43,Dr. Arjun Ansari,CARDIO,MBBS,Mon-Sat,17:00-21:00,600,"Hindi,English",true
+168,43,Dr. Aditya Verma,ENT,"MBBS, DNB",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+169,43,Dr. Amit Gupta,GENMED,MBBS,Tue-Sun,17:00-21:00,300,"Hindi,English",true
+170,43,Dr. Rahul Ansari,ORTHO,MBBS,Mon-Fri,10:00-14:00,600,"Hindi,English",true
+171,44,Dr. Rahul Jain,GENMED,"MBBS, MD",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+172,45,Dr. Sana Verma,GENMED,"MBBS, DNB",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+173,45,Dr. Aarav Singh,ORTHO,MBBS,Tue-Sun,16:00-20:00,300,"Hindi,English",true
+174,45,Dr. Priya Khan,CARDIO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+175,45,Dr. Aditya Verma,OBGYN,"MBBS, DNB",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+176,46,Dr. Aditya Patel,ENT,"MBBS, DNB",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+177,46,Dr. Rahul Sharma,GENMED,"MBBS, DNB",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+178,46,Dr. Neha Singh,ORTHO,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+179,46,Dr. Meera Jain,CARDIO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+180,47,Dr. Rohan Gupta,OBGYN,"MBBS, MS",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+181,47,Dr. Meera Gupta,GENMED,"MBBS, MS",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+182,47,Dr. Amit Ansari,ORTHO,"MBBS, MS",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+183,47,Dr. Rahul Patel,CARDIO,"MBBS, MS",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+184,48,Dr. Rahul Sharma,GENMED,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+185,48,Dr. Ananya Khan,ORTHO,MBBS,Tue-Sun,16:00-20:00,600,"Hindi,English",true
+186,48,Dr. Priya Khan,CARDIO,"MBBS, MD",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+187,48,Dr. Aisha Jain,OBGYN,"MBBS, MD",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+188,49,Dr. Amit Singh,GENMED,MBBS,"Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+189,49,Dr. Sana Patel,ORTHO,"MBBS, DNB",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+190,49,Dr. Aarav Jain,CARDIO,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+191,49,Dr. Amit Jain,OBGYN,"MBBS, DNB",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+192,50,Dr. Rohan Ansari,GENMED,MBBS,Tue-Sun,10:00-14:00,600,"Hindi,English",true
+193,50,Dr. Vivaan Ansari,ORTHO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+194,50,Dr. Aarav Sharma,CARDIO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+195,50,Dr. Rohan Mishra,OBGYN,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+196,51,Dr. Rahul Mishra,GENMED,"MBBS, DNB",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+197,51,Dr. Vivaan Ansari,ORTHO,"MBBS, DNB",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+198,51,Dr. Ananya Patel,CARDIO,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+199,51,Dr. Vivaan Singh,OBGYN,"MBBS, MS",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+200,52,Dr. Rohan Verma,GENMED,"MBBS, DNB",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+201,52,Dr. Rahul Yadav,ORTHO,MBBS,Mon-Fri,16:00-20:00,250,"Hindi,English",true
+202,52,Dr. Aditya Yadav,CARDIO,"MBBS, MD",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+203,52,Dr. Rohan Patel,OBGYN,"MBBS, MS",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+204,53,Dr. Meera Khan,GENMED,"MBBS, MD",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+205,53,Dr. Rahul Sharma,ORTHO,"MBBS, MD",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+206,53,Dr. Kavita Singh,CARDIO,MBBS,Mon-Sat,16:00-20:00,200,"Hindi,English",true
+207,53,Dr. Aditya Gupta,OBGYN,MBBS,Mon-Fri,17:00-21:00,400,"Hindi,English",true
+208,54,Dr. Sana Singh,GENMED,MBBS,"Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+209,54,Dr. Aarav Mishra,ORTHO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+210,54,Dr. Neha Gupta,CARDIO,"MBBS, DNB",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+211,54,Dr. Arjun Ansari,OBGYN,MBBS,Mon-Fri,16:00-20:00,500,"Hindi,English",true
+212,55,Dr. Aditya Verma,GENMED,"MBBS, MD",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+213,55,Dr. Kavita Mishra,ORTHO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+214,55,Dr. Sana Verma,CARDIO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+215,55,Dr. Priya Singh,OBGYN,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+216,56,Dr. Vivaan Singh,ENT,"MBBS, DNB",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+217,56,Dr. Aditya Ansari,GENMED,MBBS,Mon-Fri,09:00-13:00,200,"Hindi,English",true
+218,56,Dr. Priya Verma,ORTHO,"MBBS, MS",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+219,56,Dr. Aisha Mishra,CARDIO,"MBBS, MS",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+220,57,Dr. Meera Gupta,GENMED,MBBS,Tue-Sun,16:00-20:00,300,"Hindi,English",true
+221,57,Dr. Vivaan Yadav,ORTHO,"MBBS, MD",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+222,57,Dr. Meera Verma,CARDIO,"MBBS, MS",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+223,57,Dr. Kavita Patel,OBGYN,"MBBS, DNB",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+224,58,Dr. Aditya Jain,ENT,"MBBS, MS",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+225,58,Dr. Aditya Khan,GENMED,"MBBS, DNB",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+226,58,Dr. Rahul Sharma,ORTHO,MBBS,Mon-Sat,17:00-21:00,400,"Hindi,English",true
+227,58,Dr. Neha Singh,CARDIO,"MBBS, MD",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+228,59,Dr. Ananya Yadav,GENMED,MBBS,Mon-Fri,10:00-14:00,250,"Hindi,English",true
+229,59,Dr. Sana Yadav,ORTHO,MBBS,Mon-Fri,16:00-20:00,400,"Hindi,English",true
+230,59,Dr. Rahul Gupta,CARDIO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+231,59,Dr. Rohan Mishra,OBGYN,MBBS,Tue-Sun,17:00-21:00,200,"Hindi,English",true
+232,60,Dr. Karan Yadav,ENT,"MBBS, DNB",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+233,60,Dr. Priya Yadav,GENMED,MBBS,Mon-Fri,10:00-14:00,300,"Hindi,English",true
+234,60,Dr. Rohan Khan,ORTHO,"MBBS, MS",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+235,60,Dr. Aarav Ansari,CARDIO,"MBBS, DNB",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+236,61,Dr. Aisha Patel,GENMED,"MBBS, MS",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+237,61,Dr. Aarav Gupta,ORTHO,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+238,61,Dr. Kavita Gupta,CARDIO,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+239,61,Dr. Priya Sharma,OBGYN,"MBBS, MS",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+240,62,Dr. Arjun Singh,GENMED,MBBS,"Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+241,62,Dr. Priya Yadav,ORTHO,"MBBS, DNB",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+242,62,Dr. Amit Singh,CARDIO,"MBBS, MD",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+243,62,Dr. Aisha Verma,OBGYN,"MBBS, MD",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+244,63,Dr. Meera Khan,GENMED,"MBBS, MD",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+245,63,Dr. Rohan Khan,ORTHO,"MBBS, MD",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+246,63,Dr. Neha Ansari,CARDIO,"MBBS, DNB",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+247,63,Dr. Neha Verma,OBGYN,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+248,64,Dr. Kavita Sharma,GENMED,"MBBS, MS",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+249,64,Dr. Neha Sharma,ORTHO,MBBS,Tue-Sun,16:00-20:00,200,"Hindi,English",true
+250,64,Dr. Rahul Verma,CARDIO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+251,64,Dr. Arjun Yadav,OBGYN,"MBBS, MD",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+252,65,Dr. Aditya Sharma,GENMED,"MBBS, DNB",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+253,65,Dr. Vivaan Mishra,ORTHO,"MBBS, MD",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+254,65,Dr. Neha Ansari,CARDIO,"MBBS, MD",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+255,65,Dr. Priya Gupta,OBGYN,"MBBS, MS",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+256,66,Dr. Ananya Verma,GENMED,"MBBS, DNB",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+257,66,Dr. Meera Yadav,ORTHO,"MBBS, MD",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+258,66,Dr. Rahul Khan,CARDIO,"MBBS, MS",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+259,66,Dr. Kavita Verma,OBGYN,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+260,67,Dr. Rahul Mishra,OBGYN,MBBS,"Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+261,67,Dr. Ananya Jain,GENMED,"MBBS, MD",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+262,67,Dr. Rohan Patel,ORTHO,"MBBS, MD",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+263,67,Dr. Meera Verma,CARDIO,MBBS,Tue-Sun,10:00-14:00,500,"Hindi,English",true
+264,68,Dr. Priya Khan,ENT,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+265,68,Dr. Neha Sharma,GENMED,"MBBS, DNB",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+266,68,Dr. Kavita Jain,ORTHO,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+267,68,Dr. Sana Ansari,CARDIO,"MBBS, MD",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+268,69,Dr. Sana Jain,GENMED,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+269,69,Dr. Sana Yadav,ORTHO,"MBBS, MD",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+270,69,Dr. Neha Singh,CARDIO,MBBS,Mon-Fri,16:00-20:00,200,"Hindi,English",true
+271,69,Dr. Sana Khan,OBGYN,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+272,70,Dr. Vivaan Patel,PEDS,"MBBS, DNB",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+273,70,Dr. Aarav Gupta,GENMED,"MBBS, MS",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+274,70,Dr. Ananya Patel,ORTHO,MBBS,Tue-Sun,09:00-13:00,600,"Hindi,English",true
+275,70,Dr. Rahul Singh,CARDIO,"MBBS, MD",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+276,71,Dr. Arjun Ansari,ENT,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+277,71,Dr. Aarav Verma,GENMED,MBBS,Tue-Sun,10:00-14:00,250,"Hindi,English",true
+278,71,Dr. Aisha Yadav,ORTHO,"MBBS, DNB",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+279,71,Dr. Karan Verma,CARDIO,MBBS,Mon-Sat,17:00-21:00,600,"Hindi,English",true
+280,72,Dr. Sana Yadav,GENMED,"MBBS, DNB",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+281,72,Dr. Kavita Mishra,ORTHO,MBBS,Mon-Sat,10:00-14:00,300,"Hindi,English",true
+282,72,Dr. Priya Sharma,CARDIO,"MBBS, MS",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+283,72,Dr. Rahul Verma,OBGYN,"MBBS, MS",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+284,73,Dr. Meera Ansari,CARDIO,MBBS,"Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+285,73,Dr. Amit Sharma,ENT,"MBBS, MS",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+286,73,Dr. Amit Verma,GENMED,"MBBS, MS",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+287,73,Dr. Aisha Singh,ORTHO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+288,74,Dr. Aditya Khan,OPHTH,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+289,74,Dr. Rohan Sharma,ENT,"MBBS, MD",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+290,74,Dr. Aisha Gupta,GENMED,"MBBS, DNB",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+291,74,Dr. Rohan Jain,ORTHO,"MBBS, MS",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+292,75,Dr. Vivaan Singh,GENMED,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+293,75,Dr. Ananya Khan,ORTHO,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+294,75,Dr. Karan Verma,CARDIO,"MBBS, DNB",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+295,75,Dr. Meera Khan,OBGYN,"MBBS, MS",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+296,76,Dr. Ananya Jain,ENT,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+297,76,Dr. Amit Ansari,GENMED,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+298,76,Dr. Meera Singh,ORTHO,"MBBS, DNB",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+299,76,Dr. Rahul Gupta,CARDIO,"MBBS, MS",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+300,77,Dr. Meera Yadav,ENT,"MBBS, DNB",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+301,77,Dr. Rohan Singh,GENMED,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+302,77,Dr. Aditya Ansari,ORTHO,"MBBS, MS",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+303,77,Dr. Kavita Khan,CARDIO,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+304,78,Dr. Karan Patel,OBGYN,MBBS,Mon-Fri,10:00-14:00,400,"Hindi,English",true
+305,78,Dr. Aisha Gupta,ENT,MBBS,Tue-Sun,16:00-20:00,600,"Hindi,English",true
+306,78,Dr. Neha Patel,GENMED,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+307,78,Dr. Aditya Verma,ORTHO,"MBBS, DNB",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+308,79,Dr. Sana Singh,GENMED,"MBBS, MS",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+309,79,Dr. Meera Khan,ORTHO,"MBBS, MD",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+310,79,Dr. Rohan Khan,CARDIO,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+311,79,Dr. Aisha Yadav,OBGYN,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+312,80,Dr. Arjun Verma,GENMED,MBBS,Tue-Sun,17:00-21:00,600,"Hindi,English",true
+313,80,Dr. Amit Ansari,ORTHO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+314,80,Dr. Ananya Verma,CARDIO,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+315,80,Dr. Arjun Mishra,OBGYN,"MBBS, MD",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+316,81,Dr. Arjun Sharma,GENMED,MBBS,Mon-Sat,16:00-20:00,250,"Hindi,English",true
+317,81,Dr. Aditya Singh,ORTHO,"MBBS, MD",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+318,81,Dr. Karan Patel,CARDIO,"MBBS, MS",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+319,81,Dr. Aisha Verma,OBGYN,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+320,82,Dr. Kavita Yadav,GENMED,"MBBS, MS",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+321,82,Dr. Aarav Yadav,ORTHO,"MBBS, MS",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+322,82,Dr. Rahul Sharma,CARDIO,"MBBS, DNB",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+323,82,Dr. Rohan Gupta,OBGYN,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+324,83,Dr. Aarav Khan,GENMED,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+325,83,Dr. Rohan Singh,ORTHO,"MBBS, MD",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+326,83,Dr. Meera Singh,CARDIO,"MBBS, DNB",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+327,83,Dr. Aisha Verma,OBGYN,"MBBS, MS",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+328,84,Dr. Karan Ansari,GENMED,"MBBS, MD",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+329,84,Dr. Karan Gupta,ORTHO,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+330,84,Dr. Arjun Yadav,CARDIO,"MBBS, MS",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+331,84,Dr. Aisha Ansari,OBGYN,"MBBS, DNB",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+332,85,Dr. Vivaan Gupta,GENMED,"MBBS, DNB",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+333,85,Dr. Ananya Sharma,ORTHO,MBBS,Tue-Sun,17:00-21:00,500,"Hindi,English",true
+334,85,Dr. Arjun Ansari,CARDIO,"MBBS, MS",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+335,85,Dr. Aditya Jain,OBGYN,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+336,86,Dr. Priya Sharma,GENMED,"MBBS, MD",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+337,86,Dr. Priya Mishra,ORTHO,"MBBS, DNB",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+338,86,Dr. Vivaan Gupta,CARDIO,"MBBS, MS",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+339,86,Dr. Rohan Yadav,OBGYN,"MBBS, DNB",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+340,87,Dr. Aditya Singh,ENT,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+341,87,Dr. Arjun Mishra,GENMED,"MBBS, MD",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+342,88,Dr. Priya Yadav,OBGYN,"MBBS, MS",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+343,88,Dr. Kavita Jain,GENMED,"MBBS, DNB",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+344,88,Dr. Rahul Verma,ORTHO,"MBBS, DNB",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+345,88,Dr. Neha Jain,CARDIO,"MBBS, MD",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+346,89,Dr. Aisha Yadav,PEDS,"MBBS, DNB",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+347,89,Dr. Kavita Verma,GENMED,"MBBS, MD",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+348,89,Dr. Priya Khan,ORTHO,"MBBS, DNB",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+349,89,Dr. Sana Yadav,CARDIO,"MBBS, DNB",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+350,90,Dr. Rohan Mishra,OPHTH,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+351,90,Dr. Aditya Ansari,ENT,"MBBS, MS",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+352,90,Dr. Neha Patel,GENMED,"MBBS, MD",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+353,90,Dr. Karan Jain,ORTHO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+354,91,Dr. Ananya Mishra,ENT,"MBBS, MS",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+355,91,Dr. Rahul Mishra,GENMED,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+356,91,Dr. Karan Sharma,ORTHO,"MBBS, MS",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+357,91,Dr. Rahul Jain,CARDIO,"MBBS, DNB",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+358,92,Dr. Karan Mishra,OPHTH,"MBBS, MS",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+359,92,Dr. Amit Yadav,GENMED,"MBBS, MD",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+360,92,Dr. Arjun Mishra,ORTHO,"MBBS, MD",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+361,92,Dr. Priya Singh,CARDIO,"MBBS, DNB",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+362,93,Dr. Aisha Khan,OBGYN,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+363,93,Dr. Rohan Jain,GENMED,"MBBS, MS",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+364,94,Dr. Rahul Yadav,GENMED,"MBBS, MD",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+365,94,Dr. Arjun Khan,ORTHO,MBBS,"Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+366,94,Dr. Arjun Jain,CARDIO,MBBS,Mon-Fri,16:00-20:00,500,"Hindi,English",true
+367,94,Dr. Kavita Verma,OBGYN,"MBBS, MS",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+368,95,Dr. Aisha Mishra,ENT,"MBBS, DNB",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+369,95,Dr. Rohan Verma,GENMED,"MBBS, MS",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+370,95,Dr. Karan Khan,ORTHO,MBBS,Tue-Sun,16:00-20:00,500,"Hindi,English",true
+371,95,Dr. Rahul Patel,CARDIO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+372,96,Dr. Ananya Verma,PEDS,"MBBS, DNB",Mon-Fri,10:00-14:00,250,"Hindi,English",true
+373,96,Dr. Neha Singh,GENMED,"MBBS, MD",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+374,96,Dr. Rohan Ansari,ORTHO,"MBBS, MS",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+375,96,Dr. Amit Yadav,CARDIO,MBBS,Tue-Sun,16:00-20:00,600,"Hindi,English",true
+376,97,Dr. Rohan Sharma,GENMED,MBBS,"Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+377,97,Dr. Priya Mishra,ORTHO,"MBBS, MS",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+378,97,Dr. Kavita Patel,CARDIO,"MBBS, MD",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+379,97,Dr. Neha Yadav,OBGYN,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+380,98,Dr. Sana Patel,OBGYN,"MBBS, MD",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+381,98,Dr. Amit Singh,PEDS,MBBS,Mon-Fri,09:00-13:00,500,"Hindi,English",true
+382,98,Dr. Arjun Mishra,GENMED,"MBBS, MD",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+383,98,Dr. Meera Mishra,ORTHO,"MBBS, DNB",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+384,99,Dr. Kavita Ansari,GENMED,MBBS,"Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+385,99,Dr. Aditya Mishra,ORTHO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+386,99,Dr. Neha Jain,CARDIO,MBBS,"Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+387,99,Dr. Amit Patel,OBGYN,MBBS,Mon-Fri,17:00-21:00,300,"Hindi,English",true
+388,100,Dr. Amit Verma,GENMED,MBBS,Mon-Fri,17:00-21:00,200,"Hindi,English",true
+389,100,Dr. Karan Gupta,ORTHO,"MBBS, MD",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+390,100,Dr. Arjun Gupta,CARDIO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+391,100,Dr. Rahul Mishra,OBGYN,"MBBS, MD",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+392,101,Dr. Aisha Gupta,GENMED,"MBBS, MD",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+393,101,Dr. Karan Ansari,ORTHO,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+394,101,Dr. Neha Singh,CARDIO,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+395,101,Dr. Sana Verma,OBGYN,MBBS,"Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+396,102,Dr. Rohan Verma,GENMED,MBBS,Mon-Fri,17:00-21:00,500,"Hindi,English",true
+397,102,Dr. Rahul Sharma,ORTHO,"MBBS, MD",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+398,102,Dr. Rohan Mishra,CARDIO,"MBBS, MD",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+399,102,Dr. Karan Patel,OBGYN,"MBBS, MS",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+400,103,Dr. Arjun Khan,OPHTH,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+401,103,Dr. Aarav Mishra,ENT,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+402,103,Dr. Ananya Gupta,GENMED,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+403,103,Dr. Karan Gupta,ORTHO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+404,104,Dr. Karan Khan,OBGYN,"MBBS, DNB",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+405,104,Dr. Aisha Mishra,GENMED,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+406,104,Dr. Rohan Singh,ORTHO,MBBS,"Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+407,104,Dr. Aisha Patel,CARDIO,MBBS,Tue-Sun,17:00-21:00,600,"Hindi,English",true
+408,105,Dr. Kavita Yadav,CARDIO,MBBS,Mon-Fri,10:00-14:00,500,"Hindi,English",true
+409,105,Dr. Amit Mishra,OBGYN,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+410,105,Dr. Karan Sharma,ENT,"MBBS, MD",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+411,105,Dr. Sana Ansari,GENMED,"MBBS, MD",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+412,106,Dr. Aisha Singh,GENMED,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+413,107,Dr. Rahul Singh,GENMED,"MBBS, MS",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+414,107,Dr. Arjun Ansari,ORTHO,"MBBS, DNB",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+415,107,Dr. Arjun Patel,CARDIO,"MBBS, MS",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+416,107,Dr. Kavita Patel,OBGYN,"MBBS, MD",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+417,108,Dr. Arjun Yadav,GENMED,"MBBS, DNB",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+418,108,Dr. Ananya Patel,ORTHO,"MBBS, DNB",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+419,108,Dr. Rahul Singh,CARDIO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+420,108,Dr. Aditya Singh,OBGYN,"MBBS, MD",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+421,110,Dr. Arjun Mishra,ENT,MBBS,Mon-Fri,09:00-13:00,600,"Hindi,English",true
+422,110,Dr. Aarav Sharma,GENMED,"MBBS, DNB",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+423,110,Dr. Amit Khan,ORTHO,MBBS,Mon-Sat,17:00-21:00,300,"Hindi,English",true
+424,110,Dr. Aarav Yadav,CARDIO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+425,111,Dr. Aisha Mishra,ENT,"MBBS, DNB",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+426,111,Dr. Amit Jain,GENMED,"MBBS, MS",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+427,111,Dr. Vivaan Verma,ORTHO,"MBBS, MD",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+428,111,Dr. Aisha Jain,CARDIO,"MBBS, MS",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+429,113,Dr. Ananya Gupta,ENT,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+430,113,Dr. Rahul Verma,GENMED,MBBS,Mon-Fri,17:00-21:00,400,"Hindi,English",true
+431,113,Dr. Priya Mishra,ORTHO,"MBBS, DNB",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+432,113,Dr. Aditya Verma,CARDIO,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+433,117,Dr. Meera Verma,GENMED,MBBS,Mon-Sat,10:00-14:00,600,"Hindi,English",true
+434,117,Dr. Arjun Yadav,ORTHO,"MBBS, DNB",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+435,117,Dr. Rahul Jain,CARDIO,MBBS,Mon-Sat,16:00-20:00,200,"Hindi,English",true
+436,117,Dr. Rohan Yadav,OBGYN,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+437,118,Dr. Aditya Yadav,GENMED,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+438,118,Dr. Sana Khan,ORTHO,MBBS,Tue-Sun,09:00-13:00,200,"Hindi,English",true
+439,118,Dr. Priya Patel,CARDIO,MBBS,Tue-Sun,17:00-21:00,300,"Hindi,English",true
+440,118,Dr. Aarav Jain,OBGYN,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+441,119,Dr. Aisha Gupta,GENMED,"MBBS, DNB",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+442,119,Dr. Sana Yadav,ORTHO,"MBBS, MS",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+443,119,Dr. Karan Khan,CARDIO,"MBBS, DNB",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+444,119,Dr. Ananya Verma,OBGYN,MBBS,Mon-Fri,16:00-20:00,400,"Hindi,English",true
+445,124,Dr. Ananya Jain,ENT,MBBS,Mon-Sat,09:00-13:00,250,"Hindi,English",true
+446,124,Dr. Priya Ansari,GENMED,"MBBS, DNB",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+447,124,Dr. Ananya Mishra,ORTHO,MBBS,Tue-Sun,17:00-21:00,200,"Hindi,English",true
+448,124,Dr. Karan Gupta,CARDIO,"MBBS, DNB",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+449,127,Dr. Aisha Khan,ENT,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+450,127,Dr. Karan Jain,GENMED,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+451,127,Dr. Priya Jain,ORTHO,"MBBS, DNB",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+452,127,Dr. Ananya Jain,CARDIO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+453,130,Dr. Vivaan Khan,GENMED,"MBBS, MS",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+454,130,Dr. Meera Yadav,ORTHO,"MBBS, DNB",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+455,130,Dr. Priya Yadav,CARDIO,"MBBS, MD",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+456,130,Dr. Amit Patel,OBGYN,"MBBS, DNB",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+457,133,Dr. Ananya Jain,ENT,"MBBS, DNB",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+458,133,Dr. Karan Gupta,GENMED,"MBBS, MS",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+459,133,Dr. Aisha Khan,ORTHO,MBBS,"Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+460,133,Dr. Sana Jain,CARDIO,MBBS,"Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+461,135,Dr. Rahul Jain,ENT,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+462,135,Dr. Priya Gupta,GENMED,MBBS,"Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+463,135,Dr. Priya Mishra,ORTHO,"MBBS, DNB",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+464,135,Dr. Arjun Mishra,CARDIO,MBBS,Mon-Fri,10:00-14:00,600,"Hindi,English",true
+465,136,Dr. Rahul Singh,ENT,"MBBS, MD",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+466,136,Dr. Sana Gupta,GENMED,MBBS,Mon-Fri,09:00-13:00,300,"Hindi,English",true
+467,136,Dr. Rohan Mishra,ORTHO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+468,136,Dr. Neha Yadav,CARDIO,"MBBS, MD",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+469,138,Dr. Vivaan Jain,GENMED,"MBBS, DNB",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+470,138,Dr. Aditya Singh,ORTHO,"MBBS, MS",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+471,138,Dr. Aisha Ansari,CARDIO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+472,138,Dr. Amit Ansari,OBGYN,"MBBS, MS",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+473,142,Dr. Sana Verma,ENT,MBBS,Tue-Sun,09:00-13:00,600,"Hindi,English",true
+474,142,Dr. Sana Khan,GENMED,"MBBS, MD",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+475,142,Dr. Aisha Gupta,ORTHO,"MBBS, DNB",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+476,142,Dr. Aditya Khan,CARDIO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+477,143,Dr. Kavita Patel,GENMED,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+478,143,Dr. Amit Patel,ORTHO,"MBBS, MD",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+479,143,Dr. Vivaan Mishra,CARDIO,"MBBS, MD",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+480,143,Dr. Neha Verma,OBGYN,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+481,144,Dr. Priya Yadav,GENMED,"MBBS, DNB",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+482,144,Dr. Meera Ansari,ORTHO,"MBBS, MD",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+483,144,Dr. Aditya Singh,CARDIO,MBBS,Mon-Sat,16:00-20:00,200,"Hindi,English",true
+484,144,Dr. Aditya Singh,OBGYN,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+485,147,Dr. Aditya Yadav,ENT,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+486,147,Dr. Rahul Mishra,GENMED,"MBBS, MD",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+487,147,Dr. Aditya Khan,ORTHO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+488,147,Dr. Aarav Ansari,CARDIO,"MBBS, MD",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+489,148,Dr. Aisha Ansari,ENT,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+490,148,Dr. Meera Ansari,GENMED,"MBBS, DNB",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+491,148,Dr. Aarav Patel,ORTHO,"MBBS, MS",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+492,148,Dr. Aisha Jain,CARDIO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+493,149,Dr. Aisha Verma,GENMED,MBBS,Tue-Sun,16:00-20:00,500,"Hindi,English",true
+494,149,Dr. Meera Sharma,ORTHO,"MBBS, DNB",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+495,149,Dr. Amit Patel,CARDIO,"MBBS, MS",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+496,149,Dr. Ananya Verma,OBGYN,"MBBS, DNB",Mon-Fri,10:00-14:00,250,"Hindi,English",true
+497,150,Dr. Sana Yadav,ENT,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+498,150,Dr. Aditya Patel,GENMED,"MBBS, MD",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+499,150,Dr. Karan Yadav,ORTHO,"MBBS, MD",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+500,150,Dr. Kavita Jain,CARDIO,MBBS,Mon-Sat,17:00-21:00,200,"Hindi,English",true
+501,151,Dr. Karan Khan,GENMED,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+502,151,Dr. Ananya Patel,ORTHO,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+503,151,Dr. Rahul Jain,CARDIO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+504,151,Dr. Rahul Verma,OBGYN,"MBBS, DNB",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+505,152,Dr. Neha Singh,ENT,MBBS,Mon-Fri,17:00-21:00,600,"Hindi,English",true
+506,152,Dr. Rahul Singh,GENMED,MBBS,"Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+507,152,Dr. Meera Patel,ORTHO,"MBBS, DNB",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+508,152,Dr. Ananya Mishra,CARDIO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+509,153,Dr. Sana Sharma,ENT,MBBS,Mon-Fri,17:00-21:00,200,"Hindi,English",true
+510,153,Dr. Vivaan Khan,GENMED,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+511,153,Dr. Rohan Khan,ORTHO,"MBBS, MS",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+512,153,Dr. Rahul Singh,CARDIO,"MBBS, MS",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+513,154,Dr. Arjun Khan,GENMED,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+514,154,Dr. Amit Patel,ORTHO,"MBBS, DNB",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+515,154,Dr. Rohan Ansari,CARDIO,MBBS,Mon-Sat,10:00-14:00,500,"Hindi,English",true
+516,154,Dr. Rahul Ansari,OBGYN,MBBS,Mon-Fri,16:00-20:00,200,"Hindi,English",true
+517,155,Dr. Meera Gupta,ENT,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+518,155,Dr. Priya Verma,GENMED,MBBS,Mon-Fri,16:00-20:00,300,"Hindi,English",true
+519,155,Dr. Arjun Jain,ORTHO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+520,155,Dr. Rahul Khan,CARDIO,MBBS,Mon-Fri,10:00-14:00,400,"Hindi,English",true
+521,156,Dr. Ananya Patel,ORTHO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+522,156,Dr. Vivaan Verma,GENMED,"MBBS, MD",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+523,156,Dr. Priya Singh,CARDIO,"MBBS, MD",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+524,156,Dr. Vivaan Patel,OBGYN,"MBBS, MS",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+525,157,Dr. Aisha Yadav,OBGYN,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+526,157,Dr. Aarav Patel,PEDS,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+527,157,Dr. Neha Yadav,GENMED,MBBS,Mon-Fri,16:00-20:00,300,"Hindi,English",true
+528,157,Dr. Aditya Gupta,ORTHO,"MBBS, DNB",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+529,158,Dr. Sana Verma,GENMED,MBBS,Mon-Fri,09:00-13:00,300,"Hindi,English",true
+530,158,Dr. Rohan Sharma,ORTHO,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+531,158,Dr. Amit Mishra,CARDIO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+532,158,Dr. Rahul Mishra,OBGYN,"MBBS, MD",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+533,159,Dr. Vivaan Mishra,GENMED,"MBBS, MD",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+534,159,Dr. Kavita Verma,ORTHO,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+535,159,Dr. Rohan Verma,CARDIO,"MBBS, DNB",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+536,159,Dr. Kavita Sharma,OBGYN,"MBBS, MS",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+537,160,Dr. Amit Khan,GENMED,MBBS,Mon-Sat,17:00-21:00,300,"Hindi,English",true
+538,160,Dr. Aisha Mishra,ORTHO,"MBBS, MS",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+539,160,Dr. Amit Jain,CARDIO,MBBS,Mon-Fri,16:00-20:00,400,"Hindi,English",true
+540,160,Dr. Karan Mishra,OBGYN,MBBS,Tue-Sun,09:00-13:00,400,"Hindi,English",true
+541,161,Dr. Neha Mishra,PEDS,"MBBS, MS",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+542,161,Dr. Aditya Singh,GENMED,"MBBS, MD",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+543,161,Dr. Rahul Verma,ORTHO,"MBBS, MD",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+544,161,Dr. Rohan Sharma,CARDIO,"MBBS, DNB",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+545,162,Dr. Aditya Sharma,GENMED,"MBBS, DNB",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+546,162,Dr. Priya Singh,ORTHO,"MBBS, MS",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+547,162,Dr. Aisha Sharma,CARDIO,"MBBS, MD",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+548,162,Dr. Vivaan Ansari,OBGYN,"MBBS, MS",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+549,163,Dr. Aisha Ansari,GENMED,MBBS,Tue-Sun,10:00-14:00,300,"Hindi,English",true
+550,163,Dr. Kavita Jain,ORTHO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+551,163,Dr. Neha Patel,CARDIO,"MBBS, MD",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+552,163,Dr. Aarav Patel,OBGYN,"MBBS, MS",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+553,164,Dr. Sana Gupta,GENMED,"MBBS, MS",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+554,164,Dr. Rohan Gupta,ORTHO,"MBBS, DNB",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+555,164,Dr. Karan Verma,CARDIO,MBBS,Mon-Sat,17:00-21:00,600,"Hindi,English",true
+556,164,Dr. Arjun Singh,OBGYN,"MBBS, DNB",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+557,165,Dr. Aditya Gupta,PEDS,MBBS,Mon-Fri,17:00-21:00,600,"Hindi,English",true
+558,165,Dr. Aditya Patel,GENMED,"MBBS, MS",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+559,165,Dr. Amit Singh,ORTHO,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+560,165,Dr. Vivaan Patel,CARDIO,"MBBS, MD",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+561,167,Dr. Aditya Ansari,GENMED,"MBBS, DNB",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+562,167,Dr. Aisha Singh,ORTHO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+563,167,Dr. Karan Verma,CARDIO,MBBS,Mon-Sat,16:00-20:00,600,"Hindi,English",true
+564,167,Dr. Amit Yadav,OBGYN,MBBS,Mon-Sat,16:00-20:00,250,"Hindi,English",true
+565,168,Dr. Vivaan Patel,GENMED,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+566,168,Dr. Karan Jain,ORTHO,"MBBS, MD",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+567,168,Dr. Aisha Mishra,CARDIO,"MBBS, MD",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+568,168,Dr. Sana Khan,OBGYN,MBBS,Mon-Fri,09:00-13:00,250,"Hindi,English",true
+569,169,Dr. Aditya Patel,GENMED,"MBBS, DNB",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+570,169,Dr. Kavita Jain,ORTHO,MBBS,Mon-Fri,09:00-13:00,250,"Hindi,English",true
+571,169,Dr. Arjun Ansari,CARDIO,"MBBS, MD",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+572,169,Dr. Aarav Ansari,OBGYN,MBBS,Mon-Sat,17:00-21:00,600,"Hindi,English",true
+573,170,Dr. Priya Ansari,OPHTH,MBBS,"Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+574,170,Dr. Ananya Patel,GENMED,"MBBS, MD",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+575,170,Dr. Arjun Khan,ORTHO,MBBS,Mon-Sat,16:00-20:00,400,"Hindi,English",true
+576,170,Dr. Priya Mishra,CARDIO,"MBBS, DNB",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+577,171,Dr. Priya Khan,GENMED,"MBBS, DNB",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+578,171,Dr. Sana Mishra,ORTHO,MBBS,"Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+579,171,Dr. Aisha Ansari,CARDIO,"MBBS, MS",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+580,171,Dr. Aditya Sharma,OBGYN,"MBBS, MS",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+581,172,Dr. Aarav Ansari,GENMED,"MBBS, MS",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+582,172,Dr. Rohan Patel,ORTHO,"MBBS, MS",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+583,172,Dr. Meera Gupta,CARDIO,"MBBS, MS",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+584,172,Dr. Kavita Singh,OBGYN,"MBBS, MS",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+585,173,Dr. Kavita Khan,GENMED,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+586,173,Dr. Neha Sharma,ORTHO,MBBS,Mon-Fri,10:00-14:00,500,"Hindi,English",true
+587,173,Dr. Rohan Sharma,CARDIO,"MBBS, DNB",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+588,173,Dr. Rohan Khan,OBGYN,"MBBS, MS",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+589,174,Dr. Aarav Khan,GENMED,"MBBS, MD",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+590,174,Dr. Ananya Gupta,ORTHO,MBBS,Tue-Sun,16:00-20:00,300,"Hindi,English",true
+591,174,Dr. Aditya Khan,CARDIO,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+592,174,Dr. Amit Mishra,OBGYN,"MBBS, MS",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+593,175,Dr. Karan Jain,GENMED,"MBBS, MD",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+594,175,Dr. Kavita Gupta,ORTHO,MBBS,Mon-Sat,16:00-20:00,500,"Hindi,English",true
+595,175,Dr. Rohan Yadav,CARDIO,MBBS,"Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+596,175,Dr. Amit Verma,OBGYN,"MBBS, MD",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+597,176,Dr. Rahul Verma,ENT,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+598,176,Dr. Rohan Patel,GENMED,MBBS,Tue-Sun,16:00-20:00,200,"Hindi,English",true
+599,176,Dr. Amit Sharma,ORTHO,MBBS,"Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+600,176,Dr. Priya Khan,CARDIO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+601,177,Dr. Aisha Gupta,GENMED,MBBS,"Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+602,177,Dr. Neha Verma,ORTHO,MBBS,Tue-Sun,09:00-13:00,300,"Hindi,English",true
+603,177,Dr. Karan Verma,CARDIO,MBBS,Tue-Sun,10:00-14:00,400,"Hindi,English",true
+604,177,Dr. Aditya Verma,OBGYN,MBBS,Tue-Sun,17:00-21:00,600,"Hindi,English",true
+605,178,Dr. Aarav Gupta,GENMED,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+606,178,Dr. Vivaan Singh,ORTHO,"MBBS, MD",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+607,178,Dr. Aisha Mishra,CARDIO,"MBBS, MS",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+608,178,Dr. Vivaan Sharma,OBGYN,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+609,179,Dr. Ananya Sharma,GENMED,"MBBS, DNB",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+610,179,Dr. Rahul Yadav,ORTHO,"MBBS, DNB",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+611,179,Dr. Rohan Khan,CARDIO,"MBBS, MS",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+612,179,Dr. Karan Gupta,OBGYN,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+613,180,Dr. Rahul Mishra,GENMED,"MBBS, DNB",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+614,180,Dr. Ananya Khan,ORTHO,"MBBS, DNB",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+615,180,Dr. Neha Jain,CARDIO,"MBBS, MD",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+616,180,Dr. Sana Verma,OBGYN,MBBS,Tue-Sun,17:00-21:00,500,"Hindi,English",true
+617,181,Dr. Rohan Mishra,ORTHO,MBBS,"Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+618,181,Dr. Rahul Ansari,GENMED,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+619,181,Dr. Priya Sharma,CARDIO,"MBBS, MD",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+620,181,Dr. Aditya Patel,OBGYN,"MBBS, MD",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+621,182,Dr. Vivaan Gupta,GENMED,"MBBS, MD",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+622,182,Dr. Arjun Verma,ORTHO,MBBS,"Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+623,182,Dr. Ananya Jain,CARDIO,"MBBS, DNB",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+624,182,Dr. Priya Khan,OBGYN,"MBBS, MD",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+625,183,Dr. Sana Verma,GENMED,"MBBS, MS",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+626,183,Dr. Priya Ansari,ORTHO,"MBBS, DNB",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+627,183,Dr. Priya Khan,CARDIO,"MBBS, DNB",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+628,183,Dr. Amit Patel,OBGYN,MBBS,"Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+629,184,Dr. Aarav Singh,GENMED,"MBBS, MS",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+630,184,Dr. Meera Verma,ORTHO,"MBBS, MD",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+631,184,Dr. Neha Singh,CARDIO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+632,184,Dr. Neha Patel,OBGYN,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+633,185,Dr. Aisha Khan,GENMED,MBBS,Tue-Sun,17:00-21:00,250,"Hindi,English",true
+634,185,Dr. Sana Mishra,ORTHO,MBBS,Mon-Sat,10:00-14:00,250,"Hindi,English",true
+635,185,Dr. Meera Sharma,CARDIO,"MBBS, MD",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+636,185,Dr. Arjun Singh,OBGYN,"MBBS, MD",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+637,186,Dr. Aisha Gupta,GENMED,MBBS,Mon-Fri,10:00-14:00,300,"Hindi,English",true
+638,186,Dr. Neha Yadav,ORTHO,"MBBS, DNB",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+639,186,Dr. Aisha Singh,CARDIO,"MBBS, MS",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+640,186,Dr. Meera Verma,OBGYN,"MBBS, MS",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+641,187,Dr. Aditya Yadav,CARDIO,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+642,187,Dr. Rohan Jain,ENT,"MBBS, DNB",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+643,187,Dr. Arjun Khan,GENMED,"MBBS, MD",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+644,187,Dr. Kavita Jain,ORTHO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+645,188,Dr. Neha Jain,GENMED,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+646,188,Dr. Aisha Yadav,ORTHO,"MBBS, DNB",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+647,188,Dr. Rahul Singh,CARDIO,"MBBS, MS",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+648,188,Dr. Vivaan Singh,OBGYN,"MBBS, MS",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+649,189,Dr. Rahul Jain,DERM,"MBBS, MD",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+650,189,Dr. Sana Yadav,GENMED,"MBBS, DNB",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+651,190,Dr. Aarav Ansari,GENMED,"MBBS, MS",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+652,190,Dr. Priya Sharma,ORTHO,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+653,190,Dr. Aisha Ansari,CARDIO,"MBBS, MS",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+654,190,Dr. Arjun Mishra,OBGYN,"MBBS, MD",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+655,191,Dr. Aditya Jain,GENMED,"MBBS, MD",Tue-Sun,09:00-13:00,250,"Hindi,English",true
+656,191,Dr. Ananya Patel,ORTHO,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+657,191,Dr. Karan Yadav,CARDIO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+658,191,Dr. Aarav Yadav,OBGYN,MBBS,"Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+659,192,Dr. Vivaan Gupta,GENMED,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+660,192,Dr. Aditya Patel,ORTHO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+661,192,Dr. Ananya Khan,CARDIO,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+662,192,Dr. Aditya Singh,OBGYN,MBBS,Mon-Fri,17:00-21:00,300,"Hindi,English",true
+663,193,Dr. Rohan Khan,GENMED,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+664,193,Dr. Kavita Gupta,ORTHO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+665,193,Dr. Priya Sharma,CARDIO,MBBS,Mon-Sat,16:00-20:00,200,"Hindi,English",true
+666,193,Dr. Arjun Singh,OBGYN,"MBBS, MD",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+667,194,Dr. Amit Patel,GENMED,"MBBS, MD",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+668,194,Dr. Vivaan Gupta,ORTHO,"MBBS, MS",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+669,194,Dr. Karan Jain,CARDIO,"MBBS, DNB",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+670,194,Dr. Aditya Singh,OBGYN,"MBBS, DNB",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+671,195,Dr. Arjun Gupta,GENMED,MBBS,Mon-Sat,10:00-14:00,600,"Hindi,English",true
+672,195,Dr. Aditya Patel,ORTHO,MBBS,Mon-Sat,09:00-13:00,300,"Hindi,English",true
+673,195,Dr. Amit Sharma,CARDIO,"MBBS, DNB",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+674,195,Dr. Aarav Verma,OBGYN,MBBS,Mon-Fri,09:00-13:00,400,"Hindi,English",true
+675,196,Dr. Neha Gupta,GENMED,MBBS,Tue-Sun,17:00-21:00,600,"Hindi,English",true
+676,196,Dr. Aditya Patel,ORTHO,MBBS,Tue-Sun,17:00-21:00,600,"Hindi,English",true
+677,196,Dr. Vivaan Mishra,CARDIO,"MBBS, MS",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+678,196,Dr. Aisha Yadav,OBGYN,MBBS,Tue-Sun,09:00-13:00,200,"Hindi,English",true
+679,197,Dr. Neha Patel,GENMED,"MBBS, MD",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+680,197,Dr. Amit Gupta,ORTHO,"MBBS, MS",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+681,197,Dr. Neha Patel,CARDIO,"MBBS, DNB",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+682,197,Dr. Aarav Verma,OBGYN,MBBS,"Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+683,198,Dr. Sana Mishra,GENMED,MBBS,Mon-Fri,16:00-20:00,600,"Hindi,English",true
+684,198,Dr. Rohan Ansari,ORTHO,"MBBS, MS",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+685,198,Dr. Vivaan Khan,CARDIO,MBBS,Tue-Sun,16:00-20:00,600,"Hindi,English",true
+686,198,Dr. Ananya Gupta,OBGYN,MBBS,Mon-Fri,09:00-13:00,200,"Hindi,English",true
+687,199,Dr. Meera Khan,GENMED,"MBBS, MD",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+688,199,Dr. Kavita Jain,ORTHO,MBBS,Tue-Sun,16:00-20:00,250,"Hindi,English",true
+689,199,Dr. Vivaan Gupta,CARDIO,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+690,199,Dr. Amit Ansari,OBGYN,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+691,200,Dr. Amit Sharma,GENMED,"MBBS, MD",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+692,200,Dr. Neha Yadav,ORTHO,"MBBS, DNB",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+693,200,Dr. Kavita Sharma,CARDIO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+694,200,Dr. Arjun Gupta,OBGYN,"MBBS, DNB",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+695,201,Dr. Rahul Singh,CARDIO,MBBS,Mon-Sat,16:00-20:00,500,"Hindi,English",true
+696,201,Dr. Aisha Yadav,GENMED,MBBS,"Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+697,201,Dr. Ananya Gupta,ORTHO,"MBBS, MD",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+698,201,Dr. Arjun Khan,OBGYN,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+699,202,Dr. Sana Ansari,GENMED,"MBBS, MS",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+700,202,Dr. Aarav Mishra,ORTHO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+701,202,Dr. Vivaan Ansari,CARDIO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+702,202,Dr. Neha Singh,OBGYN,MBBS,"Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+703,203,Dr. Priya Gupta,ENT,MBBS,Mon-Fri,09:00-13:00,500,"Hindi,English",true
+704,203,Dr. Kavita Jain,GENMED,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+705,203,Dr. Meera Sharma,ORTHO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+706,203,Dr. Sana Yadav,CARDIO,"MBBS, DNB",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+707,204,Dr. Vivaan Patel,GENMED,MBBS,Tue-Sun,16:00-20:00,600,"Hindi,English",true
+708,204,Dr. Sana Jain,ORTHO,"MBBS, MS",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+709,204,Dr. Neha Khan,CARDIO,"MBBS, DNB",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+710,204,Dr. Rohan Patel,OBGYN,MBBS,"Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+711,205,Dr. Meera Patel,GENMED,"MBBS, MS",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+712,205,Dr. Arjun Yadav,ORTHO,MBBS,"Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+713,205,Dr. Kavita Mishra,CARDIO,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+714,205,Dr. Amit Sharma,OBGYN,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+715,206,Dr. Kavita Khan,GENMED,"MBBS, MD",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+716,206,Dr. Kavita Yadav,ORTHO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+717,206,Dr. Arjun Patel,CARDIO,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+718,206,Dr. Neha Khan,OBGYN,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+719,207,Dr. Aisha Singh,GENMED,"MBBS, MD",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+720,207,Dr. Amit Jain,ORTHO,"MBBS, MS",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+721,207,Dr. Aisha Singh,CARDIO,MBBS,Tue-Sun,17:00-21:00,500,"Hindi,English",true
+722,207,Dr. Kavita Gupta,OBGYN,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+723,208,Dr. Vivaan Sharma,ENT,"MBBS, DNB",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+724,208,Dr. Aarav Patel,GENMED,"MBBS, MS",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+725,208,Dr. Karan Khan,ORTHO,MBBS,Tue-Sun,10:00-14:00,500,"Hindi,English",true
+726,208,Dr. Aarav Singh,CARDIO,"MBBS, DNB",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+727,209,Dr. Rahul Mishra,GENMED,"MBBS, DNB",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+728,209,Dr. Rahul Sharma,ORTHO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+729,209,Dr. Ananya Mishra,CARDIO,MBBS,Mon-Fri,16:00-20:00,250,"Hindi,English",true
+730,209,Dr. Kavita Ansari,OBGYN,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+731,210,Dr. Rohan Jain,GENMED,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+732,210,Dr. Aditya Mishra,ORTHO,MBBS,"Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+733,210,Dr. Karan Mishra,CARDIO,"MBBS, MS",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+734,210,Dr. Meera Jain,OBGYN,MBBS,Tue-Sun,17:00-21:00,600,"Hindi,English",true
+735,211,Dr. Arjun Khan,GENMED,MBBS,Mon-Sat,16:00-20:00,500,"Hindi,English",true
+736,211,Dr. Aarav Yadav,ORTHO,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+737,211,Dr. Sana Singh,CARDIO,"MBBS, MD",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+738,211,Dr. Aditya Gupta,OBGYN,"MBBS, DNB",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+739,212,Dr. Arjun Patel,ENT,"MBBS, MS",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+740,212,Dr. Rohan Yadav,GENMED,"MBBS, DNB",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+741,212,Dr. Ananya Ansari,ORTHO,"MBBS, MD",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+742,212,Dr. Arjun Singh,CARDIO,"MBBS, DNB",Mon-Fri,17:00-21:00,300,"Hindi,English",true
+743,213,Dr. Aisha Jain,GENMED,MBBS,Tue-Sun,17:00-21:00,400,"Hindi,English",true
+744,213,Dr. Aarav Jain,ORTHO,"MBBS, MD",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+745,213,Dr. Aditya Mishra,CARDIO,MBBS,Mon-Fri,10:00-14:00,600,"Hindi,English",true
+746,213,Dr. Rahul Patel,OBGYN,"MBBS, DNB",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+747,214,Dr. Meera Gupta,GENMED,MBBS,Mon-Sat,09:00-13:00,400,"Hindi,English",true
+748,214,Dr. Amit Singh,ORTHO,MBBS,Mon-Fri,09:00-13:00,200,"Hindi,English",true
+749,214,Dr. Aditya Jain,CARDIO,MBBS,Mon-Sat,16:00-20:00,400,"Hindi,English",true
+750,214,Dr. Priya Ansari,OBGYN,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+751,215,Dr. Priya Verma,GENMED,MBBS,Mon-Fri,09:00-13:00,600,"Hindi,English",true
+752,215,Dr. Meera Verma,ORTHO,"MBBS, MS",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+753,215,Dr. Karan Yadav,CARDIO,MBBS,Tue-Sun,17:00-21:00,400,"Hindi,English",true
+754,215,Dr. Priya Sharma,OBGYN,"MBBS, DNB",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+755,216,Dr. Amit Gupta,GENMED,"MBBS, MS",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+756,216,Dr. Arjun Singh,ORTHO,MBBS,Mon-Sat,09:00-13:00,200,"Hindi,English",true
+757,216,Dr. Aarav Yadav,CARDIO,"MBBS, DNB",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+758,216,Dr. Amit Singh,OBGYN,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+759,217,Dr. Aditya Patel,GENMED,"MBBS, MS",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+760,217,Dr. Rahul Yadav,ORTHO,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+761,217,Dr. Rahul Verma,CARDIO,"MBBS, MS",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+762,217,Dr. Kavita Ansari,OBGYN,"MBBS, MS",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+763,218,Dr. Rahul Patel,GENMED,MBBS,Tue-Sun,09:00-13:00,250,"Hindi,English",true
+764,218,Dr. Ananya Ansari,ORTHO,"MBBS, DNB",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+765,218,Dr. Kavita Khan,CARDIO,"MBBS, MS",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+766,218,Dr. Aarav Singh,OBGYN,"MBBS, MD",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+767,219,Dr. Meera Singh,GENMED,"MBBS, MD",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+768,219,Dr. Neha Singh,ORTHO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+769,219,Dr. Rahul Yadav,CARDIO,MBBS,Tue-Sun,10:00-14:00,500,"Hindi,English",true
+770,219,Dr. Rohan Jain,OBGYN,MBBS,Mon-Fri,09:00-13:00,500,"Hindi,English",true
+771,220,Dr. Rahul Sharma,GENMED,"MBBS, DNB",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+772,220,Dr. Karan Mishra,ORTHO,"MBBS, DNB",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+773,220,Dr. Rohan Yadav,CARDIO,"MBBS, MS",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+774,220,Dr. Aisha Verma,OBGYN,"MBBS, DNB",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+775,221,Dr. Rohan Yadav,GENMED,"MBBS, MD",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+776,221,Dr. Aditya Yadav,ORTHO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+777,221,Dr. Rohan Ansari,CARDIO,"MBBS, MD",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+778,221,Dr. Rohan Sharma,OBGYN,"MBBS, MD",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+779,222,Dr. Arjun Ansari,GENMED,MBBS,Mon-Fri,16:00-20:00,200,"Hindi,English",true
+780,222,Dr. Amit Mishra,ORTHO,"MBBS, MS",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+781,222,Dr. Rahul Gupta,CARDIO,"MBBS, MS",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+782,222,Dr. Arjun Patel,OBGYN,"MBBS, DNB",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+783,223,Dr. Sana Ansari,GENMED,MBBS,Mon-Sat,17:00-21:00,250,"Hindi,English",true
+784,223,Dr. Rohan Verma,ORTHO,"MBBS, MS",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+785,223,Dr. Aditya Singh,CARDIO,MBBS,Mon-Sat,17:00-21:00,300,"Hindi,English",true
+786,223,Dr. Amit Verma,OBGYN,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+787,224,Dr. Kavita Khan,GENMED,"MBBS, DNB",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+788,224,Dr. Aditya Yadav,ORTHO,"MBBS, MD",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+789,224,Dr. Aditya Sharma,CARDIO,"MBBS, MD",Tue-Sun,10:00-14:00,500,"Hindi,English",true
+790,224,Dr. Priya Yadav,OBGYN,MBBS,Tue-Sun,09:00-13:00,250,"Hindi,English",true
+791,225,Dr. Neha Yadav,GENMED,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+792,225,Dr. Meera Gupta,ORTHO,"MBBS, MD",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+793,225,Dr. Amit Singh,CARDIO,"MBBS, DNB",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+794,225,Dr. Priya Khan,OBGYN,MBBS,Mon-Fri,10:00-14:00,500,"Hindi,English",true
+795,226,Dr. Meera Mishra,GENMED,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+796,226,Dr. Neha Yadav,ORTHO,MBBS,Mon-Fri,09:00-13:00,400,"Hindi,English",true
+797,226,Dr. Rahul Khan,CARDIO,MBBS,"Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+798,226,Dr. Meera Sharma,OBGYN,"MBBS, DNB",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+799,227,Dr. Ananya Yadav,GENMED,MBBS,"Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+800,227,Dr. Neha Patel,ORTHO,MBBS,Tue-Sun,17:00-21:00,300,"Hindi,English",true
+801,227,Dr. Rohan Sharma,CARDIO,MBBS,Mon-Fri,09:00-13:00,400,"Hindi,English",true
+802,227,Dr. Rahul Patel,OBGYN,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+803,228,Dr. Aditya Gupta,GENMED,"MBBS, MS",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+804,228,Dr. Ananya Yadav,ORTHO,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+805,228,Dr. Aisha Mishra,CARDIO,"MBBS, DNB",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+806,228,Dr. Aisha Ansari,OBGYN,"MBBS, MS",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+807,229,Dr. Priya Khan,ENT,MBBS,Mon-Sat,17:00-21:00,600,"Hindi,English",true
+808,229,Dr. Aditya Verma,GENMED,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+809,229,Dr. Kavita Sharma,ORTHO,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+810,229,Dr. Meera Khan,CARDIO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+811,230,Dr. Karan Patel,ENT,"MBBS, MS",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+812,230,Dr. Priya Gupta,GENMED,"MBBS, MS",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+813,230,Dr. Neha Ansari,ORTHO,MBBS,Mon-Sat,16:00-20:00,250,"Hindi,English",true
+814,230,Dr. Aarav Yadav,CARDIO,"MBBS, MD",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+815,231,Dr. Rohan Sharma,GENMED,"MBBS, MD",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+816,231,Dr. Ananya Gupta,ORTHO,"MBBS, DNB",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+817,231,Dr. Amit Verma,CARDIO,MBBS,Tue-Sun,16:00-20:00,300,"Hindi,English",true
+818,231,Dr. Meera Jain,OBGYN,"MBBS, MD",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+819,232,Dr. Kavita Sharma,GENMED,"MBBS, MS",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+820,232,Dr. Vivaan Mishra,ORTHO,MBBS,Tue-Sun,16:00-20:00,200,"Hindi,English",true
+821,232,Dr. Sana Mishra,CARDIO,"MBBS, MS",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+822,232,Dr. Kavita Ansari,OBGYN,"MBBS, MD",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+823,233,Dr. Neha Yadav,GENMED,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+824,234,Dr. Vivaan Gupta,GENMED,"MBBS, MD",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+825,234,Dr. Ananya Mishra,ORTHO,MBBS,Tue-Sun,10:00-14:00,300,"Hindi,English",true
+826,234,Dr. Vivaan Gupta,CARDIO,"MBBS, MS",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+827,234,Dr. Ananya Singh,OBGYN,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+828,235,Dr. Rahul Patel,PEDS,"MBBS, DNB",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+829,235,Dr. Rohan Jain,GENMED,"MBBS, MD",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+830,235,Dr. Meera Yadav,ORTHO,"MBBS, MS",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+831,235,Dr. Arjun Verma,CARDIO,"MBBS, DNB",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+832,236,Dr. Ananya Yadav,GENMED,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+833,236,Dr. Aditya Mishra,ORTHO,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+834,236,Dr. Aditya Sharma,CARDIO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+835,236,Dr. Ananya Gupta,OBGYN,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+836,237,Dr. Aisha Ansari,GENMED,"MBBS, MS",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+837,237,Dr. Rohan Gupta,ORTHO,MBBS,Tue-Sun,16:00-20:00,500,"Hindi,English",true
+838,237,Dr. Meera Jain,CARDIO,"MBBS, MD",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+839,237,Dr. Neha Yadav,OBGYN,"MBBS, MS",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+840,238,Dr. Priya Patel,GENMED,"MBBS, DNB",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+841,238,Dr. Karan Ansari,ORTHO,"MBBS, MD",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+842,238,Dr. Amit Jain,CARDIO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+843,238,Dr. Aditya Khan,OBGYN,"MBBS, DNB",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+844,239,Dr. Neha Khan,GENMED,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+845,239,Dr. Aisha Yadav,ORTHO,MBBS,"Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+846,239,Dr. Aditya Sharma,CARDIO,"MBBS, MD",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+847,239,Dr. Vivaan Ansari,OBGYN,"MBBS, MS",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+848,240,Dr. Aisha Mishra,GENMED,"MBBS, MS",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+849,240,Dr. Vivaan Singh,ORTHO,"MBBS, MD",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+850,240,Dr. Ananya Mishra,CARDIO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+851,240,Dr. Kavita Jain,OBGYN,"MBBS, DNB",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+852,241,Dr. Sana Singh,GENMED,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+853,241,Dr. Aditya Singh,ORTHO,"MBBS, MD",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+854,241,Dr. Karan Jain,CARDIO,"MBBS, DNB",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+855,241,Dr. Amit Yadav,OBGYN,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+856,242,Dr. Meera Sharma,GENMED,"MBBS, MD",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+857,242,Dr. Amit Verma,ORTHO,"MBBS, MD",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+858,242,Dr. Vivaan Verma,CARDIO,"MBBS, DNB",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+859,242,Dr. Aisha Verma,OBGYN,MBBS,Tue-Sun,10:00-14:00,200,"Hindi,English",true
+860,243,Dr. Rahul Gupta,ENT,"MBBS, MS",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+861,243,Dr. Karan Ansari,GENMED,"MBBS, MD",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+862,243,Dr. Aarav Singh,ORTHO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+863,243,Dr. Arjun Jain,CARDIO,"MBBS, DNB",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+864,244,Dr. Kavita Ansari,GENMED,"MBBS, DNB",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+865,244,Dr. Aisha Patel,ORTHO,MBBS,"Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+866,244,Dr. Priya Jain,CARDIO,"MBBS, MD",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+867,244,Dr. Aisha Khan,OBGYN,"MBBS, MS",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+868,245,Dr. Aarav Ansari,GENMED,"MBBS, DNB",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+869,245,Dr. Sana Jain,ORTHO,"MBBS, MD",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+870,245,Dr. Priya Mishra,CARDIO,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+871,245,Dr. Amit Gupta,OBGYN,"MBBS, DNB",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+872,246,Dr. Priya Patel,GENMED,"MBBS, MS",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+873,246,Dr. Rohan Verma,ORTHO,"MBBS, MD",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+874,246,Dr. Rahul Ansari,CARDIO,"MBBS, DNB",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+875,246,Dr. Ananya Sharma,OBGYN,"MBBS, MD",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+876,247,Dr. Vivaan Jain,GENMED,"MBBS, MS",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+877,247,Dr. Aarav Patel,ORTHO,MBBS,Mon-Sat,09:00-13:00,400,"Hindi,English",true
+878,247,Dr. Rohan Singh,CARDIO,"MBBS, DNB",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+879,247,Dr. Neha Sharma,OBGYN,"MBBS, MS",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+880,248,Dr. Karan Gupta,GENMED,MBBS,"Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+881,248,Dr. Arjun Jain,ORTHO,"MBBS, DNB",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+882,248,Dr. Rohan Gupta,CARDIO,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+883,248,Dr. Neha Verma,OBGYN,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,600,"Hindi,English",true
+884,249,Dr. Karan Singh,OPHTH,"MBBS, MD",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+885,249,Dr. Neha Jain,GENMED,"MBBS, MD",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+886,249,Dr. Rohan Verma,ORTHO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+887,249,Dr. Aditya Jain,CARDIO,MBBS,"Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+888,250,Dr. Aarav Yadav,GENMED,"MBBS, DNB",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+889,250,Dr. Rohan Khan,ORTHO,"MBBS, DNB",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+890,250,Dr. Aarav Sharma,CARDIO,"MBBS, MS",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+891,250,Dr. Neha Patel,OBGYN,"MBBS, MS",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+892,251,Dr. Rohan Sharma,ORTHO,"MBBS, DNB",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+893,251,Dr. Arjun Sharma,ENT,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+894,251,Dr. Amit Ansari,GENMED,"MBBS, MD",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+895,251,Dr. Amit Ansari,CARDIO,"MBBS, MS",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+896,252,Dr. Aditya Ansari,GENMED,"MBBS, MS",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+897,252,Dr. Aarav Mishra,ORTHO,"MBBS, DNB",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+898,252,Dr. Meera Singh,CARDIO,"MBBS, MD",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+899,252,Dr. Aisha Gupta,OBGYN,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+900,253,Dr. Karan Singh,GENMED,"MBBS, DNB",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+901,253,Dr. Aisha Verma,ORTHO,MBBS,Mon-Sat,10:00-14:00,200,"Hindi,English",true
+902,253,Dr. Rohan Verma,CARDIO,"MBBS, DNB",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+903,253,Dr. Kavita Gupta,OBGYN,"MBBS, DNB",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+904,254,Dr. Rohan Yadav,GENMED,MBBS,Mon-Fri,10:00-14:00,600,"Hindi,English",true
+905,254,Dr. Neha Verma,ORTHO,"MBBS, DNB",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+906,254,Dr. Amit Gupta,CARDIO,"MBBS, MS",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+907,254,Dr. Aarav Verma,OBGYN,"MBBS, MS",Mon-Fri,10:00-14:00,500,"Hindi,English",true
+908,255,Dr. Vivaan Verma,GENMED,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+909,255,Dr. Aisha Patel,ORTHO,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+910,255,Dr. Kavita Singh,CARDIO,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+911,255,Dr. Sana Khan,OBGYN,"MBBS, DNB",Tue-Sun,10:00-14:00,500,"Hindi,English",true
+912,256,Dr. Kavita Ansari,GENMED,"MBBS, MS",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+913,256,Dr. Priya Gupta,ORTHO,"MBBS, MS",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+914,256,Dr. Sana Mishra,CARDIO,"MBBS, MS",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+915,256,Dr. Priya Sharma,OBGYN,MBBS,Tue-Sun,09:00-13:00,500,"Hindi,English",true
+916,257,Dr. Aditya Jain,GENMED,MBBS,Tue-Sun,10:00-14:00,250,"Hindi,English",true
+917,257,Dr. Meera Singh,ORTHO,MBBS,Tue-Sun,10:00-14:00,200,"Hindi,English",true
+918,257,Dr. Aarav Ansari,CARDIO,"MBBS, MS",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+919,257,Dr. Ananya Yadav,OBGYN,"MBBS, MD",Mon-Sat,16:00-20:00,300,"Hindi,English",true
+920,258,Dr. Vivaan Yadav,GENMED,"MBBS, DNB",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+921,258,Dr. Ananya Ansari,ORTHO,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+922,258,Dr. Rahul Jain,CARDIO,MBBS,"Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+923,258,Dr. Arjun Singh,OBGYN,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+924,259,Dr. Meera Patel,GENMED,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+925,259,Dr. Aisha Sharma,ORTHO,"MBBS, MS",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+926,259,Dr. Amit Patel,CARDIO,"MBBS, MD",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+927,259,Dr. Sana Yadav,OBGYN,MBBS,Mon-Sat,17:00-21:00,300,"Hindi,English",true
+928,260,Dr. Sana Gupta,GENMED,"MBBS, MD",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+929,260,Dr. Neha Yadav,ORTHO,MBBS,"Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+930,260,Dr. Priya Mishra,CARDIO,"MBBS, DNB",Mon-Sat,10:00-14:00,400,"Hindi,English",true
+931,260,Dr. Aisha Patel,OBGYN,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+932,261,Dr. Kavita Mishra,PEDS,"MBBS, MD",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+933,261,Dr. Sana Gupta,GENMED,"MBBS, MS",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+934,261,Dr. Priya Gupta,ORTHO,"MBBS, MS",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+935,261,Dr. Ananya Yadav,CARDIO,MBBS,Tue-Sun,10:00-14:00,300,"Hindi,English",true
+936,262,Dr. Kavita Ansari,GENMED,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+937,262,Dr. Rohan Singh,ORTHO,"MBBS, MD",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+938,262,Dr. Aarav Patel,CARDIO,"MBBS, MD",Tue-Sun,09:00-13:00,300,"Hindi,English",true
+939,262,Dr. Amit Verma,OBGYN,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+940,263,Dr. Ananya Patel,GENMED,"MBBS, MD",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+941,263,Dr. Neha Yadav,ORTHO,"MBBS, MD",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+942,263,Dr. Arjun Mishra,CARDIO,MBBS,Tue-Sun,10:00-14:00,200,"Hindi,English",true
+943,263,Dr. Karan Patel,OBGYN,"MBBS, MS",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+944,264,Dr. Aarav Verma,ENT,"MBBS, DNB",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+945,264,Dr. Aarav Jain,GENMED,"MBBS, DNB",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+946,264,Dr. Amit Verma,ORTHO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+947,264,Dr. Rohan Mishra,CARDIO,"MBBS, DNB",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+948,265,Dr. Arjun Mishra,GENMED,"MBBS, MS",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+949,265,Dr. Amit Khan,ORTHO,MBBS,Tue-Sun,16:00-20:00,300,"Hindi,English",true
+950,265,Dr. Rahul Jain,CARDIO,"MBBS, MD",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+951,265,Dr. Karan Gupta,OBGYN,MBBS,Tue-Sun,10:00-14:00,250,"Hindi,English",true
+952,266,Dr. Ananya Gupta,GENMED,"MBBS, MD",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+953,266,Dr. Rahul Yadav,ORTHO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+954,266,Dr. Aditya Gupta,CARDIO,"MBBS, MS",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+955,266,Dr. Aditya Patel,OBGYN,"MBBS, MD",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+956,267,Dr. Amit Mishra,OPHTH,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+957,267,Dr. Arjun Yadav,GENMED,"MBBS, MD",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+958,267,Dr. Aisha Verma,ORTHO,"MBBS, MD",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+959,267,Dr. Aarav Singh,CARDIO,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+960,268,Dr. Amit Jain,GENMED,"MBBS, MD",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+961,268,Dr. Aditya Sharma,ORTHO,"MBBS, MS",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+962,268,Dr. Rahul Sharma,CARDIO,"MBBS, MS",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+963,268,Dr. Aisha Yadav,OBGYN,"MBBS, DNB",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+964,269,Dr. Neha Ansari,GENMED,"MBBS, MD",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+965,269,Dr. Aarav Gupta,ORTHO,MBBS,Tue-Sun,17:00-21:00,250,"Hindi,English",true
+966,269,Dr. Amit Patel,CARDIO,"MBBS, MD",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+967,269,Dr. Meera Yadav,OBGYN,"MBBS, DNB",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+968,270,Dr. Priya Gupta,PEDS,MBBS,"Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+969,270,Dr. Kavita Yadav,GENMED,MBBS,Mon-Fri,17:00-21:00,400,"Hindi,English",true
+970,270,Dr. Meera Sharma,ORTHO,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+971,270,Dr. Priya Mishra,CARDIO,MBBS,Mon-Sat,16:00-20:00,400,"Hindi,English",true
+972,271,Dr. Priya Jain,GENMED,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+973,271,Dr. Karan Yadav,ORTHO,MBBS,Mon-Sat,17:00-21:00,600,"Hindi,English",true
+974,271,Dr. Neha Verma,CARDIO,MBBS,Mon-Sat,10:00-14:00,400,"Hindi,English",true
+975,271,Dr. Priya Singh,OBGYN,"MBBS, DNB",Mon-Fri,10:00-14:00,400,"Hindi,English",true
+976,272,Dr. Kavita Patel,GENMED,"MBBS, DNB",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+977,272,Dr. Amit Khan,ORTHO,MBBS,Mon-Fri,09:00-13:00,600,"Hindi,English",true
+978,272,Dr. Neha Singh,CARDIO,MBBS,"Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+979,272,Dr. Aisha Gupta,OBGYN,MBBS,Mon-Sat,16:00-20:00,500,"Hindi,English",true
+980,273,Dr. Meera Khan,GENMED,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+981,273,Dr. Aarav Gupta,ORTHO,"MBBS, MS",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+982,273,Dr. Rahul Khan,CARDIO,MBBS,Mon-Sat,10:00-14:00,200,"Hindi,English",true
+983,273,Dr. Kavita Jain,OBGYN,MBBS,"Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+984,274,Dr. Aisha Sharma,GENMED,"MBBS, DNB",Mon-Sat,10:00-14:00,500,"Hindi,English",true
+985,274,Dr. Rahul Ansari,ORTHO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+986,274,Dr. Kavita Yadav,CARDIO,MBBS,Mon-Sat,16:00-20:00,500,"Hindi,English",true
+987,274,Dr. Rahul Mishra,OBGYN,"MBBS, MD",Mon-Fri,10:00-14:00,250,"Hindi,English",true
+988,275,Dr. Aarav Singh,GENMED,MBBS,Mon-Sat,09:00-13:00,600,"Hindi,English",true
+989,275,Dr. Kavita Yadav,ORTHO,"MBBS, MS",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+990,275,Dr. Vivaan Gupta,CARDIO,"MBBS, MD",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+991,275,Dr. Rahul Yadav,OBGYN,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+992,276,Dr. Vivaan Jain,GENMED,"MBBS, MS",Tue-Sun,17:00-21:00,200,"Hindi,English",true
+993,276,Dr. Sana Gupta,ORTHO,MBBS,Tue-Sun,17:00-21:00,250,"Hindi,English",true
+994,276,Dr. Vivaan Jain,CARDIO,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+995,276,Dr. Rohan Yadav,OBGYN,MBBS,Mon-Fri,09:00-13:00,400,"Hindi,English",true
+996,277,Dr. Amit Yadav,GENMED,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+997,277,Dr. Aisha Yadav,ORTHO,"MBBS, MS",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+998,277,Dr. Amit Ansari,CARDIO,"MBBS, DNB",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+999,277,Dr. Karan Patel,OBGYN,MBBS,Mon-Fri,09:00-13:00,400,"Hindi,English",true
+1000,278,Dr. Rahul Verma,GENMED,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+1001,278,Dr. Ananya Singh,ORTHO,"MBBS, MD",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+1002,278,Dr. Karan Jain,CARDIO,MBBS,Tue-Sun,16:00-20:00,500,"Hindi,English",true
+1003,278,Dr. Aisha Singh,OBGYN,MBBS,Mon-Fri,16:00-20:00,300,"Hindi,English",true
+1004,279,Dr. Priya Yadav,OBGYN,MBBS,Mon-Sat,10:00-14:00,300,"Hindi,English",true
+1005,279,Dr. Meera Singh,GENMED,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+1006,279,Dr. Aditya Ansari,ORTHO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+1007,279,Dr. Sana Gupta,CARDIO,MBBS,Tue-Sun,16:00-20:00,500,"Hindi,English",true
+1008,280,Dr. Aisha Sharma,GENMED,"MBBS, MD",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+1009,280,Dr. Aditya Jain,ORTHO,MBBS,Tue-Sun,17:00-21:00,600,"Hindi,English",true
+1010,280,Dr. Aisha Khan,CARDIO,"MBBS, DNB",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+1011,280,Dr. Amit Singh,OBGYN,MBBS,Tue-Sun,17:00-21:00,200,"Hindi,English",true
+1012,281,Dr. Neha Patel,GENMED,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+1013,281,Dr. Aisha Jain,ORTHO,"MBBS, MD",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+1014,281,Dr. Sana Patel,CARDIO,MBBS,"Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+1015,281,Dr. Arjun Mishra,OBGYN,"MBBS, MD",Mon-Sat,16:00-20:00,400,"Hindi,English",true
+1016,282,Dr. Amit Mishra,GENMED,"MBBS, MS",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+1017,282,Dr. Meera Mishra,ORTHO,"MBBS, MD",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+1018,282,Dr. Priya Mishra,CARDIO,MBBS,Mon-Fri,16:00-20:00,200,"Hindi,English",true
+1019,282,Dr. Rahul Yadav,OBGYN,MBBS,Tue-Sun,17:00-21:00,200,"Hindi,English",true
+1020,283,Dr. Vivaan Mishra,GENMED,"MBBS, MS",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+1021,283,Dr. Arjun Patel,ORTHO,"MBBS, MS",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+1022,283,Dr. Karan Mishra,CARDIO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+1023,283,Dr. Aditya Khan,OBGYN,"MBBS, MS",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+1024,284,Dr. Aisha Mishra,GENMED,MBBS,Mon-Sat,16:00-20:00,500,"Hindi,English",true
+1025,284,Dr. Ananya Jain,ORTHO,"MBBS, MD",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+1026,284,Dr. Vivaan Jain,CARDIO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+1027,284,Dr. Aarav Ansari,OBGYN,MBBS,Mon-Fri,17:00-21:00,200,"Hindi,English",true
+1028,285,Dr. Vivaan Gupta,GENMED,"MBBS, DNB",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+1029,285,Dr. Ananya Jain,ORTHO,"MBBS, MS",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+1030,285,Dr. Kavita Khan,CARDIO,MBBS,"Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+1031,285,Dr. Karan Ansari,OBGYN,"MBBS, DNB",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+1032,286,Dr. Meera Yadav,GENMED,"MBBS, MS",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+1033,286,Dr. Amit Singh,ORTHO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+1034,286,Dr. Vivaan Ansari,CARDIO,MBBS,Tue-Sun,17:00-21:00,400,"Hindi,English",true
+1035,286,Dr. Meera Khan,OBGYN,"MBBS, MS",Tue-Sun,10:00-14:00,500,"Hindi,English",true
+1036,287,Dr. Vivaan Gupta,GENMED,MBBS,Tue-Sun,09:00-13:00,300,"Hindi,English",true
+1037,287,Dr. Aisha Ansari,ORTHO,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+1038,287,Dr. Rohan Mishra,CARDIO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+1039,287,Dr. Ananya Patel,OBGYN,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+1040,288,Dr. Amit Patel,OPHTH,"MBBS, MD",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+1041,288,Dr. Kavita Yadav,GENMED,"MBBS, DNB",Tue-Sun,09:00-13:00,400,"Hindi,English",true
+1042,288,Dr. Aditya Jain,ORTHO,"MBBS, DNB",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+1043,288,Dr. Meera Yadav,CARDIO,"MBBS, DNB",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+1044,289,Dr. Rahul Sharma,GENMED,MBBS,Mon-Sat,10:00-14:00,500,"Hindi,English",true
+1045,289,Dr. Arjun Sharma,ORTHO,"MBBS, MD",Mon-Sat,17:00-21:00,500,"Hindi,English",true
+1046,289,Dr. Karan Gupta,CARDIO,"MBBS, DNB",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+1047,289,Dr. Arjun Singh,OBGYN,"MBBS, MS",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+1048,290,Dr. Arjun Singh,ENT,MBBS,Mon-Fri,17:00-21:00,250,"Hindi,English",true
+1049,290,Dr. Meera Jain,GENMED,MBBS,Tue-Sun,09:00-13:00,200,"Hindi,English",true
+1050,290,Dr. Amit Mishra,ORTHO,"MBBS, MS",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+1051,290,Dr. Rohan Gupta,CARDIO,"MBBS, DNB",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+1052,291,Dr. Priya Gupta,GENMED,"MBBS, MD",Mon-Sat,17:00-21:00,250,"Hindi,English",true
+1053,291,Dr. Rohan Mishra,ORTHO,"MBBS, DNB",Tue-Sun,17:00-21:00,250,"Hindi,English",true
+1054,291,Dr. Karan Khan,CARDIO,"MBBS, MD",Mon-Fri,09:00-13:00,600,"Hindi,English",true
+1055,291,Dr. Aarav Khan,OBGYN,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+1056,292,Dr. Aditya Gupta,GENMED,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+1057,292,Dr. Aisha Gupta,ORTHO,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+1058,292,Dr. Aditya Gupta,CARDIO,MBBS,"Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+1059,292,Dr. Aisha Jain,OBGYN,"MBBS, DNB",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+1060,293,Dr. Kavita Ansari,GENMED,"MBBS, MS",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+1061,293,Dr. Vivaan Khan,ORTHO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+1062,293,Dr. Arjun Yadav,CARDIO,MBBS,Mon-Sat,17:00-21:00,600,"Hindi,English",true
+1063,293,Dr. Amit Verma,OBGYN,"MBBS, MS",Mon-Fri,16:00-20:00,500,"Hindi,English",true
+1064,294,Dr. Sana Sharma,PEDS,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+1065,294,Dr. Amit Singh,GENMED,"MBBS, DNB",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+1066,294,Dr. Aditya Sharma,ORTHO,"MBBS, MS",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+1067,294,Dr. Neha Yadav,CARDIO,"MBBS, MD",Mon-Fri,16:00-20:00,600,"Hindi,English",true
+1068,295,Dr. Kavita Sharma,ENT,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+1069,295,Dr. Aisha Verma,GENMED,"MBBS, MS",Tue-Sun,10:00-14:00,500,"Hindi,English",true
+1070,295,Dr. Karan Jain,ORTHO,"MBBS, MS",Mon-Fri,09:00-13:00,500,"Hindi,English",true
+1071,295,Dr. Aditya Yadav,CARDIO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+1072,296,Dr. Karan Patel,OPHTH,"MBBS, DNB",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+1073,296,Dr. Vivaan Khan,GENMED,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,400,"Hindi,English",true
+1074,296,Dr. Rohan Ansari,ORTHO,"MBBS, MD",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+1075,296,Dr. Rahul Jain,CARDIO,MBBS,Mon-Fri,10:00-14:00,400,"Hindi,English",true
+1076,297,Dr. Priya Ansari,GENMED,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+1077,297,Dr. Rahul Gupta,ORTHO,"MBBS, DNB",Tue-Sun,10:00-14:00,500,"Hindi,English",true
+1078,297,Dr. Meera Gupta,CARDIO,MBBS,Tue-Sun,17:00-21:00,400,"Hindi,English",true
+1079,297,Dr. Rahul Singh,OBGYN,MBBS,Mon-Fri,16:00-20:00,400,"Hindi,English",true
+1080,298,Dr. Kavita Jain,GENMED,"MBBS, MS",Tue-Sun,16:00-20:00,200,"Hindi,English",true
+1081,298,Dr. Karan Yadav,ORTHO,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+1082,298,Dr. Rahul Yadav,CARDIO,"MBBS, MD",Tue-Sun,10:00-14:00,300,"Hindi,English",true
+1083,298,Dr. Aisha Sharma,OBGYN,MBBS,Mon-Fri,09:00-13:00,400,"Hindi,English",true
+1084,299,Dr. Vivaan Mishra,GENMED,MBBS,"Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+1085,299,Dr. Amit Jain,ORTHO,"MBBS, MS",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+1086,299,Dr. Kavita Verma,CARDIO,MBBS,Mon-Sat,09:00-13:00,600,"Hindi,English",true
+1087,299,Dr. Vivaan Verma,OBGYN,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+1088,300,Dr. Amit Khan,ENT,"MBBS, MS",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+1089,300,Dr. Arjun Verma,GENMED,"MBBS, DNB",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+1090,300,Dr. Arjun Singh,ORTHO,"MBBS, MS",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+1091,300,Dr. Sana Sharma,CARDIO,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+1092,301,Dr. Karan Jain,GENMED,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+1093,301,Dr. Arjun Patel,ORTHO,"MBBS, DNB",Mon-Sat,17:00-21:00,200,"Hindi,English",true
+1094,301,Dr. Aditya Mishra,CARDIO,"MBBS, DNB",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+1095,301,Dr. Amit Jain,OBGYN,MBBS,Mon-Fri,09:00-13:00,200,"Hindi,English",true
+1096,302,Dr. Kavita Jain,GENMED,"MBBS, DNB",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+1097,302,Dr. Rahul Sharma,ORTHO,MBBS,"Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+1098,302,Dr. Amit Singh,CARDIO,"MBBS, DNB",Mon-Fri,17:00-21:00,400,"Hindi,English",true
+1099,302,Dr. Priya Gupta,OBGYN,MBBS,Mon-Sat,09:00-13:00,400,"Hindi,English",true
+1100,303,Dr. Amit Ansari,GENMED,MBBS,Tue-Sun,16:00-20:00,600,"Hindi,English",true
+1101,303,Dr. Karan Gupta,ORTHO,MBBS,Mon-Fri,16:00-20:00,500,"Hindi,English",true
+1102,303,Dr. Meera Singh,CARDIO,MBBS,"Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+1103,303,Dr. Rohan Khan,OBGYN,MBBS,"Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+1104,304,Dr. Amit Gupta,ENT,MBBS,Tue-Sun,17:00-21:00,200,"Hindi,English",true
+1105,304,Dr. Arjun Ansari,GENMED,"MBBS, MD",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+1106,304,Dr. Aarav Yadav,ORTHO,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+1107,304,Dr. Sana Mishra,CARDIO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+1108,305,Dr. Aarav Singh,GENMED,MBBS,Tue-Sun,09:00-13:00,400,"Hindi,English",true
+1109,305,Dr. Vivaan Patel,ORTHO,"MBBS, DNB",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+1110,305,Dr. Aarav Khan,CARDIO,"MBBS, DNB",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+1111,305,Dr. Aarav Patel,OBGYN,"MBBS, MD",Mon-Fri,10:00-14:00,600,"Hindi,English",true
+1112,306,Dr. Aarav Jain,GENMED,MBBS,"Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+1113,306,Dr. Vivaan Verma,ORTHO,MBBS,"Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+1114,306,Dr. Sana Patel,CARDIO,"MBBS, DNB",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+1115,306,Dr. Vivaan Yadav,OBGYN,"MBBS, MD",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+1116,307,Dr. Kavita Khan,GENMED,"MBBS, MS",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+1117,307,Dr. Aditya Gupta,ORTHO,"MBBS, MD",Tue-Sun,10:00-14:00,400,"Hindi,English",true
+1118,307,Dr. Rohan Yadav,CARDIO,MBBS,Mon-Sat,09:00-13:00,600,"Hindi,English",true
+1119,307,Dr. Kavita Gupta,OBGYN,"MBBS, MD",Mon-Fri,17:00-21:00,200,"Hindi,English",true
+1120,308,Dr. Aarav Sharma,GENMED,"MBBS, MD",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+1121,308,Dr. Amit Ansari,ORTHO,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+1122,308,Dr. Karan Mishra,CARDIO,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+1123,308,Dr. Kavita Sharma,OBGYN,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,600,"Hindi,English",true
+1124,309,Dr. Meera Jain,GENMED,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+1125,309,Dr. Rohan Patel,ORTHO,MBBS,Mon-Fri,16:00-20:00,500,"Hindi,English",true
+1126,309,Dr. Aisha Patel,CARDIO,"MBBS, DNB",Mon-Sat,16:00-20:00,200,"Hindi,English",true
+1127,309,Dr. Rohan Verma,OBGYN,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+1128,310,Dr. Aditya Sharma,GENMED,MBBS,Tue-Sun,16:00-20:00,250,"Hindi,English",true
+1129,310,Dr. Priya Jain,ORTHO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+1130,310,Dr. Amit Sharma,CARDIO,"MBBS, MD",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+1131,310,Dr. Aisha Verma,OBGYN,MBBS,Mon-Sat,17:00-21:00,500,"Hindi,English",true
+1132,311,Dr. Kavita Singh,GENMED,"MBBS, DNB",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+1133,311,Dr. Sana Verma,ORTHO,"MBBS, MS",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+1134,311,Dr. Amit Gupta,CARDIO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+1135,311,Dr. Neha Yadav,OBGYN,"MBBS, DNB",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+1136,312,Dr. Rohan Yadav,GENMED,"MBBS, DNB",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+1137,312,Dr. Aditya Ansari,ORTHO,"MBBS, MD",Tue-Sun,16:00-20:00,250,"Hindi,English",true
+1138,312,Dr. Ananya Khan,CARDIO,MBBS,Mon-Fri,16:00-20:00,250,"Hindi,English",true
+1139,312,Dr. Vivaan Ansari,OBGYN,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+1140,313,Dr. Rohan Jain,OPHTH,"MBBS, MD",Mon-Sat,10:00-14:00,200,"Hindi,English",true
+1141,313,Dr. Priya Mishra,ENT,"MBBS, DNB",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+1142,313,Dr. Karan Sharma,GENMED,"MBBS, DNB",Mon-Sat,10:00-14:00,300,"Hindi,English",true
+1143,313,Dr. Priya Yadav,ORTHO,"MBBS, MD",Mon-Sat,09:00-13:00,400,"Hindi,English",true
+1144,314,Dr. Aarav Sharma,OBGYN,"MBBS, DNB",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+1145,314,Dr. Priya Ansari,GENMED,MBBS,"Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+1146,314,Dr. Vivaan Mishra,ORTHO,MBBS,"Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+1147,314,Dr. Ananya Jain,CARDIO,"MBBS, MD",Mon-Fri,09:00-13:00,400,"Hindi,English",true
+1148,315,Dr. Rahul Jain,GENMED,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+1149,315,Dr. Neha Khan,ORTHO,"MBBS, DNB",Mon-Sat,16:00-20:00,600,"Hindi,English",true
+1150,315,Dr. Neha Sharma,CARDIO,MBBS,"Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+1151,315,Dr. Aarav Jain,OBGYN,"MBBS, DNB",Tue-Sun,10:00-14:00,600,"Hindi,English",true
+1152,316,Dr. Vivaan Yadav,GENMED,"MBBS, MS",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+1153,316,Dr. Vivaan Gupta,ORTHO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+1154,316,Dr. Ananya Khan,CARDIO,MBBS,Mon-Sat,10:00-14:00,300,"Hindi,English",true
+1155,316,Dr. Rohan Mishra,OBGYN,MBBS,"Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+1156,317,Dr. Sana Patel,GENMED,"MBBS, MS",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+1157,317,Dr. Rahul Gupta,ORTHO,"MBBS, MS",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+1158,317,Dr. Ananya Ansari,CARDIO,"MBBS, DNB",Mon-Fri,17:00-21:00,600,"Hindi,English",true
+1159,317,Dr. Aisha Mishra,OBGYN,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+1160,318,Dr. Amit Verma,GENMED,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,200,"Hindi,English",true
+1161,318,Dr. Priya Khan,ORTHO,"MBBS, MS",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+1162,318,Dr. Karan Verma,CARDIO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,250,"Hindi,English",true
+1163,318,Dr. Aisha Sharma,OBGYN,"MBBS, MS","Mon, Wed, Fri",10:00-14:00,400,"Hindi,English",true
+1164,319,Dr. Ananya Gupta,GENMED,"MBBS, DNB",Mon-Fri,16:00-20:00,250,"Hindi,English",true
+1165,319,Dr. Vivaan Sharma,ORTHO,"MBBS, MD",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+1166,319,Dr. Ananya Singh,CARDIO,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+1167,319,Dr. Kavita Khan,OBGYN,"MBBS, MS",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+1168,320,Dr. Neha Singh,GENMED,"MBBS, MS",Mon-Fri,10:00-14:00,300,"Hindi,English",true
+1169,320,Dr. Karan Ansari,ORTHO,"MBBS, MD",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+1170,320,Dr. Aditya Khan,CARDIO,"MBBS, MD",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+1171,320,Dr. Ananya Yadav,OBGYN,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+1172,321,Dr. Aditya Patel,OBGYN,MBBS,Tue-Sun,16:00-20:00,250,"Hindi,English",true
+1173,321,Dr. Ananya Ansari,GENMED,"MBBS, MD",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+1174,321,Dr. Priya Ansari,ORTHO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+1175,321,Dr. Aarav Mishra,CARDIO,"MBBS, MS",Tue-Sun,17:00-21:00,300,"Hindi,English",true
+1176,322,Dr. Sana Yadav,GENMED,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+1177,322,Dr. Vivaan Ansari,ORTHO,MBBS,Mon-Sat,09:00-13:00,300,"Hindi,English",true
+1178,322,Dr. Aarav Gupta,CARDIO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+1179,322,Dr. Ananya Sharma,OBGYN,"MBBS, MD",Mon-Sat,16:00-20:00,250,"Hindi,English",true
+1180,323,Dr. Aarav Verma,GENMED,"MBBS, DNB",Mon-Fri,17:00-21:00,250,"Hindi,English",true
+1181,323,Dr. Neha Singh,ORTHO,MBBS,Tue-Sun,17:00-21:00,250,"Hindi,English",true
+1182,323,Dr. Amit Gupta,CARDIO,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+1183,323,Dr. Karan Singh,OBGYN,"MBBS, MS",Tue-Sun,17:00-21:00,500,"Hindi,English",true
+1184,324,Dr. Vivaan Patel,GENMED,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+1185,324,Dr. Aditya Gupta,ORTHO,"MBBS, DNB",Mon-Sat,09:00-13:00,250,"Hindi,English",true
+1186,324,Dr. Rohan Jain,CARDIO,"MBBS, DNB",Tue-Sun,09:00-13:00,500,"Hindi,English",true
+1187,324,Dr. Sana Gupta,OBGYN,MBBS,Mon-Fri,17:00-21:00,600,"Hindi,English",true
+1188,325,Dr. Arjun Jain,GENMED,"MBBS, DNB",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+1189,325,Dr. Kavita Khan,ORTHO,"MBBS, MD",Mon-Sat,17:00-21:00,300,"Hindi,English",true
+1190,325,Dr. Aisha Ansari,CARDIO,MBBS,Tue-Sun,16:00-20:00,400,"Hindi,English",true
+1191,325,Dr. Aisha Ansari,OBGYN,"MBBS, MD",Mon-Fri,09:00-13:00,250,"Hindi,English",true
+1192,326,Dr. Karan Jain,GENMED,"MBBS, DNB",Mon-Fri,16:00-20:00,400,"Hindi,English",true
+1193,326,Dr. Aditya Ansari,ORTHO,"MBBS, MD",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+1194,326,Dr. Neha Verma,CARDIO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+1195,326,Dr. Rahul Ansari,OBGYN,MBBS,Tue-Sun,09:00-13:00,300,"Hindi,English",true
+1196,327,Dr. Aditya Yadav,ENT,MBBS,Mon-Sat,16:00-20:00,400,"Hindi,English",true
+1197,327,Dr. Arjun Khan,GENMED,"MBBS, MS",Mon-Sat,09:00-13:00,300,"Hindi,English",true
+1198,327,Dr. Ananya Gupta,ORTHO,"MBBS, MS",Mon-Fri,16:00-20:00,300,"Hindi,English",true
+1199,327,Dr. Aisha Verma,CARDIO,"MBBS, MD",Mon-Sat,09:00-13:00,500,"Hindi,English",true
+1200,328,Dr. Sana Khan,OBGYN,"MBBS, MS",Tue-Sun,16:00-20:00,300,"Hindi,English",true
+1201,328,Dr. Rahul Singh,ENT,MBBS,Tue-Sun,10:00-14:00,200,"Hindi,English",true
+1202,328,Dr. Aditya Mishra,GENMED,"MBBS, MS",Tue-Sun,17:00-21:00,400,"Hindi,English",true
+1203,328,Dr. Ananya Khan,ORTHO,MBBS,Mon-Sat,10:00-14:00,500,"Hindi,English",true
+1204,329,Dr. Rohan Patel,GENMED,MBBS,"Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+1205,329,Dr. Vivaan Khan,ORTHO,MBBS,"Mon, Wed, Fri",16:00-20:00,300,"Hindi,English",true
+1206,329,Dr. Amit Singh,CARDIO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,250,"Hindi,English",true
+1207,329,Dr. Amit Jain,OBGYN,MBBS,Mon-Fri,10:00-14:00,250,"Hindi,English",true
+1208,330,Dr. Meera Khan,GENMED,"MBBS, MD",Tue-Sun,10:00-14:00,250,"Hindi,English",true
+1209,330,Dr. Aditya Verma,ORTHO,"MBBS, DNB",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+1210,330,Dr. Sana Ansari,CARDIO,"MBBS, DNB",Mon-Fri,10:00-14:00,200,"Hindi,English",true
+1211,330,Dr. Aarav Mishra,OBGYN,MBBS,"Mon, Wed, Fri",09:00-13:00,300,"Hindi,English",true
+1212,331,Dr. Aarav Verma,GENMED,"MBBS, MS",Mon-Fri,09:00-13:00,200,"Hindi,English",true
+1213,331,Dr. Arjun Yadav,ORTHO,"MBBS, MD",Mon-Sat,10:00-14:00,600,"Hindi,English",true
+1214,331,Dr. Ananya Sharma,CARDIO,MBBS,Mon-Sat,16:00-20:00,500,"Hindi,English",true
+1215,331,Dr. Ananya Singh,OBGYN,"MBBS, MD",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+1216,332,Dr. Meera Yadav,GENMED,MBBS,Mon-Sat,10:00-14:00,300,"Hindi,English",true
+1217,332,Dr. Aditya Mishra,ORTHO,MBBS,Mon-Fri,10:00-14:00,500,"Hindi,English",true
+1218,332,Dr. Meera Ansari,CARDIO,"MBBS, MS",Mon-Sat,17:00-21:00,600,"Hindi,English",true
+1219,332,Dr. Vivaan Khan,OBGYN,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+1220,333,Dr. Aisha Patel,GENMED,"MBBS, DNB",Mon-Fri,16:00-20:00,200,"Hindi,English",true
+1221,333,Dr. Neha Verma,ORTHO,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+1222,333,Dr. Karan Mishra,CARDIO,MBBS,Mon-Fri,16:00-20:00,400,"Hindi,English",true
+1223,333,Dr. Vivaan Gupta,OBGYN,"MBBS, MS","Mon, Wed, Fri",16:00-20:00,600,"Hindi,English",true
+1224,334,Dr. Meera Ansari,GENMED,"MBBS, MD","Mon, Wed, Fri",16:00-20:00,400,"Hindi,English",true
+1225,334,Dr. Rohan Verma,ORTHO,"MBBS, DNB",Tue-Sun,10:00-14:00,200,"Hindi,English",true
+1226,334,Dr. Rahul Ansari,CARDIO,MBBS,"Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+1227,334,Dr. Rahul Verma,OBGYN,MBBS,Mon-Sat,17:00-21:00,400,"Hindi,English",true
+1228,335,Dr. Amit Yadav,GENMED,MBBS,Mon-Sat,09:00-13:00,300,"Hindi,English",true
+1229,335,Dr. Rohan Singh,ORTHO,"MBBS, MD","Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+1230,335,Dr. Meera Gupta,CARDIO,"MBBS, DNB",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+1231,335,Dr. Priya Singh,OBGYN,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+1232,336,Dr. Karan Khan,GENMED,"MBBS, DNB",Mon-Fri,09:00-13:00,300,"Hindi,English",true
+1233,336,Dr. Neha Ansari,ORTHO,"MBBS, MD",Mon-Sat,09:00-13:00,200,"Hindi,English",true
+1234,336,Dr. Amit Sharma,CARDIO,MBBS,"Mon, Wed, Fri",09:00-13:00,250,"Hindi,English",true
+1235,336,Dr. Priya Yadav,OBGYN,"MBBS, MS",Mon-Sat,16:00-20:00,500,"Hindi,English",true
+1236,337,Dr. Kavita Verma,GENMED,MBBS,"Mon, Wed, Fri",17:00-21:00,250,"Hindi,English",true
+1237,337,Dr. Karan Ansari,ORTHO,"MBBS, DNB",Tue-Sun,16:00-20:00,500,"Hindi,English",true
+1238,337,Dr. Aisha Sharma,CARDIO,MBBS,"Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+1239,337,Dr. Neha Singh,OBGYN,"MBBS, DNB","Mon, Wed, Fri",17:00-21:00,200,"Hindi,English",true
+1240,338,Dr. Aarav Khan,ENT,"MBBS, MS",Mon-Sat,17:00-21:00,400,"Hindi,English",true
+1241,338,Dr. Aditya Jain,GENMED,"MBBS, DNB","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+1242,338,Dr. Rahul Ansari,ORTHO,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,500,"Hindi,English",true
+1243,338,Dr. Aarav Gupta,CARDIO,"MBBS, MS","Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+1244,339,Dr. Rahul Singh,GENMED,"MBBS, MS",Tue-Sun,09:00-13:00,200,"Hindi,English",true
+1245,339,Dr. Kavita Sharma,ORTHO,"MBBS, MD",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+1246,339,Dr. Kavita Sharma,CARDIO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,400,"Hindi,English",true
+1247,339,Dr. Ananya Singh,OBGYN,"MBBS, DNB",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+1248,340,Dr. Rohan Patel,ENT,"MBBS, MD",Tue-Sun,09:00-13:00,600,"Hindi,English",true
+1249,340,Dr. Vivaan Jain,GENMED,MBBS,Tue-Sun,10:00-14:00,200,"Hindi,English",true
+1250,340,Dr. Aisha Singh,ORTHO,MBBS,"Mon, Wed, Fri",17:00-21:00,500,"Hindi,English",true
+1251,340,Dr. Aisha Gupta,CARDIO,"MBBS, MS",Mon-Fri,17:00-21:00,500,"Hindi,English",true
+1252,341,Dr. Aarav Singh,GENMED,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,500,"Hindi,English",true
+1253,341,Dr. Vivaan Ansari,ORTHO,MBBS,Mon-Sat,16:00-20:00,400,"Hindi,English",true
+1254,341,Dr. Aisha Singh,CARDIO,"MBBS, MD",Tue-Sun,16:00-20:00,400,"Hindi,English",true
+1255,341,Dr. Rohan Ansari,OBGYN,MBBS,Mon-Sat,16:00-20:00,300,"Hindi,English",true
+1256,441,Dr. Aarav Jain,GENMED,"MBBS, DNB",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+1257,441,Dr. Meera Yadav,ORTHO,MBBS,Tue-Sun,16:00-20:00,200,"Hindi,English",true
+1258,441,Dr. Kavita Mishra,CARDIO,"MBBS, DNB","Mon, Wed, Fri",10:00-14:00,300,"Hindi,English",true
+1259,441,Dr. Sana Verma,OBGYN,"MBBS, MS",Tue-Sun,17:00-21:00,600,"Hindi,English",true
+1260,442,Dr. Aisha Singh,GENMED,"MBBS, MD","Mon, Wed, Fri",17:00-21:00,300,"Hindi,English",true
+1261,443,Dr. Kavita Mishra,GENMED,"MBBS, DNB",Mon-Sat,09:00-13:00,600,"Hindi,English",true
+1262,443,Dr. Amit Mishra,ORTHO,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,600,"Hindi,English",true
+1263,443,Dr. Meera Ansari,CARDIO,"MBBS, MS","Mon, Wed, Fri",09:00-13:00,500,"Hindi,English",true
+1264,443,Dr. Rohan Singh,OBGYN,"MBBS, DNB",Mon-Sat,10:00-14:00,250,"Hindi,English",true
+1265,444,Dr. Amit Jain,GENMED,"MBBS, DNB","Mon, Wed, Fri",16:00-20:00,200,"Hindi,English",true
+1266,445,Dr. Rahul Patel,ENT,"MBBS, DNB",Tue-Sun,16:00-20:00,600,"Hindi,English",true
+1267,445,Dr. Aditya Jain,GENMED,"MBBS, MD","Mon, Wed, Fri",10:00-14:00,200,"Hindi,English",true
+1268,446,Dr. Aditya Patel,GENMED,MBBS,Mon-Sat,16:00-20:00,400,"Hindi,English",true
