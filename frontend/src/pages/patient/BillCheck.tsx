@@ -20,6 +20,7 @@ const statusStyles: Record<BillStatus, string> = {
 export default function BillCheck() {
   const { t } = useTranslation()
   const [lines, setLines] = useState<BillLine[]>([])
+  const [hospitalCategory, setHospitalCategory] = useState('PRIVATE_STANDARD')
   const [message, setMessage] = useState('')
   const [result, setResult] = useState<BillCheckType | null>(null)
   const [ocrLoading, setOcrLoading] = useState(false)
@@ -28,9 +29,7 @@ export default function BillCheck() {
     mutationFn: () =>
       api<BillCheckType>('/bill-checks', {
         method: 'POST',
-        body: {
-          facilityId: 57,
-          hospitalCategory: 'PRIVATE_STANDARD',
+        body: {          hospitalCategory,
           items: lines,
         },
       }),
@@ -139,6 +138,22 @@ export default function BillCheck() {
       </div>
 
       <div className="rounded-xl border bg-white p-5">
+        <div className="mb-4">
+          <label htmlFor="hospital-category" className="mb-2 block font-semibold">
+            Hospital type
+          </label>
+          <select
+            id="hospital-category"
+            value={hospitalCategory}
+            onChange={(event) => setHospitalCategory(event.target.value)}
+            className="w-full rounded-lg border p-3 text-sm"
+          >
+            <option value="GOVT">Government</option>
+            <option value="TRUST">Trust</option>
+            <option value="PRIVATE_STANDARD">Private Standard</option>
+            <option value="PRIVATE_PREMIUM">Private Premium</option>
+          </select>
+        </div>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-semibold">{t('billCheck.items')}</h2>
           <button

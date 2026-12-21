@@ -8,7 +8,6 @@ import AdminFacility from '../pages/admin/AdminFacility'
 import Placeholder from '../components/Placeholder'
 import BillCheck from '../pages/patient/BillCheck'
 import Login from '../pages/auth/Login'
-import Report from '../pages/patient/Report'
 
 // Owners as in docs/design-pack.md "Team roles (final)". Replace each Placeholder with the real page.
 export default function App() {
@@ -25,7 +24,6 @@ export default function App() {
         <Route path="/plans" element={<Placeholder title="Plans" owner="Muneeba" route="/plans" notes="list of plans, budget vs spent" />} />
         <Route path="/plans/:id" element={<Placeholder title="Plan detail" owner="Muneeba" route="/plans/:id" notes="steps, expenses, reminders, review card" />} />
         <Route path="/profile" element={<Placeholder title="Profile" owner="Muneeba" route="/profile" notes="consent, home city, PM-JAY card, delete my data" />} />
-        <Route path="/report" element={<Report />} />
         <Route path="/login" element={<Login />} />
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/services" element={<AdminServices />} />
@@ -35,6 +33,7 @@ export default function App() {
     </Routes>
   )
 }
+
 
 
 
