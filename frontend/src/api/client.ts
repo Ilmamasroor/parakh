@@ -46,10 +46,10 @@ export class ApiError extends Error {
 }
 
 async function fromMock<T>(method: string, path: string, body?: unknown): Promise<T> {
-  // Lets you see the emergency screen with mocks: any message containing "chest pain" or "à¤¸à¥€à¤¨à¥‡".
+  // Lets you see the emergency screen with mocks: any message containing "chest pain" or "\u0938\u0940\u0928\u0947".
   if (path === '/assistant/messages' && typeof body === 'object' && body && 'message' in body) {
     const msg = String((body as { message: string }).message).toLowerCase()
-    if (msg.includes('chest pain') || msg.includes('à¤¸à¥€à¤¨à¥‡')) {
+    if (msg.includes('chest pain') || msg.includes('\u0938\u0940\u0928\u0947')) {
       const m = (await mockFiles['../mocks/assistant-emergency.json']()) as { default: T }
       return m.default
     }

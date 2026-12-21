@@ -65,7 +65,7 @@ export default function BillCheck() {
         .map((line) => line.trim())
         .filter(Boolean)
         .map((line) => {
-          const match = line.match(/(?:â‚¹|Rs\.?|INR)?\s*([\d,]+(?:\.\d{1,2})?)\s*$/i)
+          const match = line.match(/(?:\u20B9|Rs\.?|INR)?\s*([\d,]+(?:\.\d{1,2})?)\s*$/i)
           if (!match) return null
 
           return {
@@ -170,7 +170,7 @@ export default function BillCheck() {
                 min="0"
                 value={line.amount || ''}
                 onChange={(event) => updateLine(index, 'amount', event.target.value)}
-                placeholder="Amount â‚¹"
+                placeholder={`Amount ${String.fromCharCode(0x20B9)}`}
                 className="w-28 rounded-lg border p-3 text-sm"
               />
               <button
@@ -186,7 +186,7 @@ export default function BillCheck() {
 
         <div className="mt-5 flex justify-between border-t pt-4 font-semibold">
           <span>{t('billCheck.total')}</span>
-          <span>â‚¹{total.toLocaleString('en-IN')}</span>
+          <span>{'\u20B9'}{total.toLocaleString('en-IN')}</span>
         </div>
 
         <button
@@ -207,7 +207,7 @@ export default function BillCheck() {
           <div className="rounded-xl border bg-white p-5">
             <h2 className="font-bold">{t('billCheck.summary')}</h2>
             <p className="mt-2 text-xl font-bold">
-              â‚¹{result.totalBilled.toLocaleString('en-IN')}
+              {'\u20B9'}{result.totalBilled.toLocaleString('en-IN')}
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {(['fair', 'high', 'veryHigh', 'unknown'] as const).map((key) => (
@@ -229,12 +229,12 @@ export default function BillCheck() {
               </div>
 
               <p className="mt-2 text-sm">
-                Billed: â‚¹{item.amount.toLocaleString('en-IN')}
+                Billed: {'\u20B9'}{item.amount.toLocaleString('en-IN')}
               </p>
 
               {item.benchmarkLow !== null && item.benchmarkHigh !== null && (
                 <p className="mt-1 text-sm text-slate-600">
-                  Usual range: â‚¹{item.benchmarkLow.toLocaleString('en-IN')} â€“ â‚¹
+                  Usual range: {'\u20B9'}{item.benchmarkLow.toLocaleString('en-IN')} {'\u2013'} {'\u20B9'}
                   {item.benchmarkHigh.toLocaleString('en-IN')}
                 </p>
               )}
