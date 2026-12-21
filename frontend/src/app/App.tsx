@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from './Layout'
 import Home from '../pages/patient/Home'
 import Estimate from '../pages/patient/Estimate'
+import Discover from '../pages/patient/Discover'
 import Placeholder from '../components/Placeholder'
 
 // Owners as in docs/design-pack.md "Team roles (final)". Replace each Placeholder with the real page.
@@ -11,7 +12,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/assistant" element={<Placeholder title="Assistant" owner="Muneeba" route="/assistant" notes="chat bubbles, specialty chips, mic, not-a-diagnosis line, EmergencyBanner on emergency:true" />} />
-        <Route path="/discover" element={<Placeholder title="Discover" owner="Mubashshira" route="/discover" notes="Leaflet map + list, Hospitals | Doctors toggle, filters: specialty, distance, category, PM-JAY, Treatment, Budget" />} />
+        <Route path="/discover" element={<Discover />} />
         <Route path="/facility/:id" element={<Placeholder title="Facility" owner="Mubashshira" route="/facility/:id" notes="services with price ranges, doctors, PM-JAY flag, synthetic label, Add to compare" />} />
         <Route path="/compare" element={<Placeholder title="Compare" owner="Mubashshira" route="/compare" notes="2–3 facilities, preference sliders, rank + reason" />} />
         <Route path="/estimate" element={<Estimate />} />
