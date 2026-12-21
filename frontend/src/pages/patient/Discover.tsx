@@ -45,7 +45,7 @@ export default function Discover() {
 
   const tab: DiscoverTab = searchParams.get('tab') === 'doctors' ? 'doctors' : 'facilities'
   const urlQ = searchParams.get('q') ?? ''
-  const specialty = searchParams.get('specialty') ?? ''
+  const specialty = (searchParams.get('specialty') ?? '').trim().toUpperCase()
   const category = searchParams.get('category') ?? ''
   const type = searchParams.get('type') ?? ''
   const pmjay = searchParams.get('pmjay') === 'true'
@@ -72,6 +72,10 @@ export default function Discover() {
   }, [urlQ])
 
   useEffect(() => {
+    if (specialty) setShowFilters(true)
+  }, [specialty])
+
+  useEffect(() => {
     const handle = window.setTimeout(() => {
       if (queryInput.trim() === urlQ.trim()) return
       updateParams({ q: queryInput.trim() || null, page: null })
@@ -81,12 +85,17 @@ export default function Discover() {
   }, [queryInput])
 
   function updateParams(updates: Record<string, string | null>) {
-    const next = new URLSearchParams(searchParams)
-    for (const [key, value] of Object.entries(updates)) {
-      if (value === null || value === '') next.delete(key)
-      else next.set(key, value)
-    }
-    setSearchParams(next, { replace: true })
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        for (const [key, value] of Object.entries(updates)) {
+          if (value === null || value === '') next.delete(key)
+          else next.set(key, value)
+        }
+        return next
+      },
+      { replace: true },
+    )
   }
 
   function clearFilters() {
@@ -409,11 +418,14 @@ export default function Discover() {
                 className="h-11 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-normal text-slate-900"
               >
                 <option value="">{t('discover.all')}</option>
-                {(specialtiesQuery.data ?? []).map((s) => (
-                  <option key={s.code} value={s.code}>
-                    {i18n.language === 'hi' && s.nameHi ? s.nameHi : s.nameEn}
-                  </option>
-                ))}
+                {(specialtiesQuery.data ?? []).map((s) => {
+                  const code = s.code.toUpperCase()
+                  return (
+                    <option key={code} value={code}>
+                      {i18n.language === 'hi' && s.nameHi ? s.nameHi : s.nameEn}
+                    </option>
+                  )
+                })}
               </select>
             </label>
 
