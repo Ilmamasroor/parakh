@@ -29,10 +29,17 @@ export default function Layout() {
             {t('app.name')}
           </Link>
           <div className="flex items-center gap-1.5">
-            <button onClick={() => setLanguage(hi ? 'en' : 'hi')} aria-label={t('patient.switchLanguage')}
-              className="rounded-lg px-3 text-sm font-semibold hover:bg-white/10">
-              {hi ? 'English' : 'हिंदी'}
-            </button>
+            <div role="group" aria-label={t('patient.switchLanguage')} className="flex rounded-full bg-white/15 p-0.5">
+              {(['en', 'hi'] as const).map((l) => {
+                const on = (l === 'hi') === hi
+                return (
+                  <button key={l} lang={l} aria-pressed={on} onClick={() => setLanguage(l)}
+                    className={`rounded-full px-3.5 text-sm font-semibold ${on ? 'bg-white text-primary' : 'text-white/85 hover:text-white'}`}>
+                    {l === 'en' ? 'EN' : 'हि'}
+                  </button>
+                )
+              })}
+            </div>
             {!isAdmin && (
               <NavLink to="/profile" aria-label={t('nav.profile')} className="flex w-11 items-center justify-center rounded-lg hover:bg-white/10">
                 <Icon name="user" />

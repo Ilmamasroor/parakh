@@ -60,6 +60,11 @@ async function fromMock<T>(method: string, path: string, body?: unknown): Promis
       const m = (await mockFiles['../mocks/assistant-emergency.json']()) as { default: T }
       return m.default
     }
+    // The sample reply follows the chosen language, like the real backend.
+    if ((body as { language?: string }).language === 'en') {
+      const m = (await mockFiles['../mocks/assistant-normal-en.json']()) as { default: T }
+      return m.default
+    }
   }
   // In-memory mock CRUD for Admin Facility
   if (path.split('?')[0] === '/admin/facility') {
