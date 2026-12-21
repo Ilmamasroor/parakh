@@ -1,0 +1,10 @@
+{
+  "sessionId": 88,
+  "emergency": false,
+  "fallback": false,
+  "reply": "For knee pain that has lasted a while, see an orthopedic specialist (bone and joint doctor). This is not a diagnosis. Please consult a qualified doctor.",
+  "specialties": [
+    { "code": "ORTHO", "name": "Orthopedics" }
+  ],
+  "suggestedActions": ["FIND_FACILITIES", "ESTIMATE_COST"]
+}

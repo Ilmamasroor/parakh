@@ -30,18 +30,34 @@ export interface AssistantReply {
   specialties?: { code: string; name: string }[]
   suggestedActions?: string[]
   callNumber?: string
-  nearestEmergency?: { id: number; name: string; distanceKm: number; lat: number; lng: number }[]
+  helpline?: string
+  nearestEmergency?: { id: number; name: string; distanceKm: number; lat: number; lng: number; phone?: string | null }[]
 }
 export interface Estimate {
   id: number; procedure: { code: string; name: string }; cost: Cost
   items: { name: string; low: number; high: number }[]; fallback: boolean
+  cityTier?: number; hospitalCategory?: HospitalCategory; roomCategory?: RoomCategory
+  stayDays?: number; notes?: string[]
 }
 export interface TrueCost {
   treatmentMid: number
   lines: { name: string; amount: number; formula: string }[]
   trueTotal: number
-  pmjay: { eligible: boolean; coveredUpTo: number; outOfPocketLow: number; outOfPocketHigh: number; note: string }
+  pmjay: { eligible: boolean; coveredUpTo: number | null; outOfPocketLow: number | null; outOfPocketHigh: number | null; note: string } | null
+  distanceKm?: number
 }
+export type TravelMode = 'BUS' | 'TRAIN' | 'CAR' | 'BIKE'
+export interface Procedure {
+  code: string; nameEn: string; nameHi: string; specialty: string
+  type: 'CONSULT' | 'TEST' | 'PROCEDURE'; typicalStayDays: number
+}
+export interface Profile {
+  ageBand: string | null; homeCity: string | null; hasPmjayCard: boolean | null
+  conditionsNote: string | null; consentAt: string | null
+}
+export interface Reminder { id: number; title: string; remindAt: string; done: boolean; planId?: number }
+export interface Review { estimateId: number; withinRange: boolean | null; errorPct: number | null; rating: number }
+export type ExpenseCategory = 'TREATMENT' | 'MEDICINE' | 'TEST' | 'TRAVEL' | 'STAY' | 'OTHER'
 export interface TrackRecord {
   procedureCode: string; reviews: number; withinRangeRate: number | null
   medianErrorPct: number | null; avgRating: number | null; includesSynthetic: boolean
@@ -58,12 +74,8 @@ export interface BillCheck {
 export interface Plan {
   id: number; title: string; budget: number; spent: number; estimateId: number | null
   items?: { id: number; title: string; dueDate: string | null; done: boolean }[]
-  expenses?: { id: number; category: string; amount: number; spentOn: string; note: string | null }[]
+  expenses?: { id: number; category: ExpenseCategory; amount: number; spentOn: string; note: string | null }[]
   reminders?: { id: number; title: string; remindAt: string; done: boolean }[]
 }
 export interface ApiErrorBody { error: { code: string; message: string; field?: string } }
 export interface Specialty { code: string; nameEn: string; nameHi: string }
-export interface Procedure {
-  code: string; nameEn: string; nameHi: string
-  specialty: string; type: string; typicalStayDays: number
-}

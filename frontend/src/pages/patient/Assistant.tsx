@@ -1,183 +1,201 @@
-﻿import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+// Owner: Muneeba. Symptom → specialty chat (never a diagnosis). Red flags open the emergency overlay.
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { api } from '../../api/client'
+import { api, ApiError } from '../../api/client'
 import type { AssistantReply } from '../../api/types'
+import EmergencyBanner from '../../components/EmergencyBanner'
+import Icon from '../../components/Icon'
+import { cityByName, useLang } from '../../lib/patient'
 
-type ReplyWithHelpline = AssistantReply & { helpline?: string }
+interface Msg { id: number; from: 'user' | 'bot'; text: string; reply?: AssistantReply; failed?: boolean }
 
-interface ChatMessage {
-  role: 'user' | 'assistant'
-  text: string
-  specialties?: AssistantReply['specialties']
+// Minimal typing for the Web Speech API (not in TypeScript's DOM lib).
+interface SpeechRec { lang: string; interimResults: boolean; start(): void; stop(): void
+  onresult: ((e: { results: { 0: { transcript: string } }[] }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null }
+type SpeechCtor = new () => SpeechRec
+const speechCtor = (): SpeechCtor | undefined => {
+  const w = window as unknown as { SpeechRecognition?: SpeechCtor; webkitSpeechRecognition?: SpeechCtor }
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition
+}
+
+function useLocation(): { lat: number; lng: number } | null {
+  const [pos, setPos] = useState<{ lat: number; lng: number } | null>(() => {
+    const c = cityByName(localStorage.getItem('parakh.homeCity'))
+    return c ? { lat: c.lat, lng: c.lng } : null
+  })
+  useEffect(() => {
+    navigator.geolocation?.getCurrentPosition((p) => setPos({ lat: p.coords.latitude, lng: p.coords.longitude }), () => {}, { timeout: 8000, maximumAge: 600_000 })
+  }, [])
+  return pos
 }
 
 export default function Assistant() {
-  const { i18n } = useTranslation()
-  const [message, setMessage] = useState('')
-  const [messages, setMessages] = useState<ChatMessage[]>([])
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
-  const [emergency, setEmergency] = useState<ReplyWithHelpline | null>(null)
+  const { t } = useTranslation()
+  const lang = useLang()
+  const [params] = useSearchParams()
+  const [text, setText] = useState(params.get('q') ?? '')
+  const [msgs, setMsgs] = useState<Msg[]>([])
+  const [sessionId, setSessionId] = useState<number | null>(null)
+  const [emergency, setEmergency] = useState<AssistantReply | null>(null)
+  const [listening, setListening] = useState(false)
+  const recRef = useRef<SpeechRec | null>(null)
+  const endRef = useRef<HTMLDivElement>(null)
+  const sentInitial = useRef(false)
+  const loc = useLocation()
 
-  async function sendMessage(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const text = message.trim()
-    if (!text || loading || text.length > 1000) return
+  const send = useMutation({
+    mutationFn: (message: string) => api<AssistantReply>('/assistant/messages', {
+      method: 'POST', body: { sessionId, message, language: lang, lat: loc?.lat, lng: loc?.lng },
+    }),
+    onSuccess: (reply) => {
+      setSessionId(reply.sessionId)
+      if (reply.emergency) setEmergency(reply)
+      setMsgs((m) => [...m, { id: Date.now(), from: 'bot', text: reply.reply, reply }])
+    },
+    onError: (e) => {
+      const msg = e instanceof ApiError && e.status === 429 ? t('patient.rateLimited') : t('common.error')
+      setMsgs((m) => [...m, { id: Date.now(), from: 'bot', text: msg, failed: true }])
+    },
+  })
 
-    setMessages((previous) => [...previous, { role: 'user', text }])
-    setMessage('')
-    setError('')
-    setLoading(true)
-
-    try {
-      const result = await api<ReplyWithHelpline>('/assistant/messages', {
-        method: 'POST',
-        body: { message: text, language: i18n.language === 'hi' ? 'hi' : 'en' },
-      })
-
-      if (result.emergency) {
-        setEmergency(result)
-      } else {
-        setMessages((previous) => [
-          ...previous,
-          {
-            role: 'assistant',
-            text: result.reply,
-            specialties: result.specialties,
-          },
-        ])
-      }
-    } catch {
-      setError('Unable to get a response. Please try again.')
-    } finally {
-      setLoading(false)
-    }
+  const submit = (value: string) => {
+    const message = value.trim().slice(0, 1000)
+    if (!message || send.isPending) return
+    setMsgs((m) => [...m, { id: Date.now(), from: 'user', text: message }])
+    setText('')
+    send.mutate(message)
   }
 
-  if (emergency) {
-    return (
-      <main className="min-h-[75vh] rounded-2xl bg-red-700 p-5 text-white">
-        <div className="mx-auto max-w-2xl space-y-6 py-8">
-          <div className="text-5xl" aria-hidden="true">⚠️</div>
-          <h1 className="text-3xl font-bold">Emergency Alert</h1>
-          <p className="text-lg">{emergency.reply}</p>
-          <a
-            href="tel:108"
-            className="inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-4 text-xl font-bold text-red-700"
-          >
-            Call 108
-          </a>
+  // Coming from the Home search box with ?q=… sends it straight away.
+  useEffect(() => {
+    if (!sentInitial.current && params.get('q')) { sentInitial.current = true; submit(params.get('q') ?? '') }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
-          {emergency.nearestEmergency && emergency.nearestEmergency.length > 0 && (
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold">Nearest Emergency Facilities</h2>
-              {emergency.nearestEmergency.map((facility) => (
-                <div key={facility.id} className="rounded-xl bg-white/15 p-4">
-                  <p className="font-semibold">{facility.name}</p>
-                  <p className="text-sm">{facility.distanceKm} km away</p>
-                  <a
-                    className="mt-2 inline-block underline"
-                    href={`https://www.google.com/maps/search/?api=1&query=${facility.lat},${facility.lng}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    View location
-                  </a>
-                </div>
-              ))}
-            </section>
-          )}
+  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [msgs, send.isPending])
 
-          {emergency.helpline && (
-            <a
-              href="tel:14416"
-              className="block rounded-xl border border-white px-5 py-4 text-center font-semibold"
-            >
-              Tele-MANAS 14416
-            </a>
-          )}
-          <button
-            onClick={() => setEmergency(null)}
-            className="text-sm underline"
-          >
-            Back to Assistant
-          </button>
-        </div>
-      </main>
-    )
+  const Speech = speechCtor()
+  const toggleMic = () => {
+    if (!Speech) return
+    if (listening) { recRef.current?.stop(); return }
+    const rec = new Speech()
+    rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN'
+    rec.interimResults = false
+    rec.onresult = (e) => setText((prev) => `${prev} ${e.results[0][0].transcript}`.trim())
+    rec.onend = () => setListening(false)
+    rec.onerror = () => setListening(false)
+    recRef.current = rec
+    setListening(true)
+    rec.start()
   }
+
+  const onSubmit = (e: FormEvent) => { e.preventDefault(); submit(text) }
+  const examples = [t('patient.ask.ex1'), t('patient.ask.ex2'), t('patient.ask.ex3')]
 
   return (
-    <main className="mx-auto flex min-h-[70vh] max-w-3xl flex-col gap-4">
-      <header>
-        <h1 className="text-2xl font-bold text-slate-800">Parakh Assistant</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Ask health-related questions and find the right medical specialty.
-        </p>
-      </header>
+    <div className="flex flex-col">
+      {emergency && <EmergencyBanner reply={emergency} onClose={() => setEmergency(null)} />}
 
-      <section
-        aria-live="polite"
-        className="flex-1 space-y-4 rounded-2xl border bg-white p-4"
-      >
-        {messages.length === 0 && (
-          <p className="py-10 text-center text-slate-500">
-            Namaste! How can I help you today?
-          </p>
-        )}
+      <div className="mb-4 flex items-start gap-2 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <Icon name="info" className="mt-0.5 h-4 w-4 flex-none" />
+        <p>{t('common.notDiagnosis')}</p>
+      </div>
 
-        {messages.map((item, index) => (
-          <div
-            key={index}
-            className={`max-w-[90%] rounded-2xl p-3 ${
-              item.role === 'user'
-                ? 'ml-auto bg-blue-700 text-white'
-                : 'mr-auto bg-slate-100 text-slate-800'
-            }`}
-          >
-            <p className="whitespace-pre-wrap">{item.text}</p>
-            {item.specialties && item.specialties.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {item.specialties.map((specialty) => (
-                  <Link
-                    key={specialty.code}
-                    to={`/discover?specialty=${encodeURIComponent(specialty.code)}`}
-                    className="rounded-full border border-blue-300 bg-white px-3 py-1 text-sm font-medium text-blue-700"
-                  >
-                    {specialty.name}
-                  </Link>
-                ))}
-              </div>
-            )}
+      {msgs.length === 0 && (
+        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+          <h1 className="text-2xl font-bold tracking-tight">{t('patient.ask.title')}</h1>
+          <p className="mt-1 text-[15px] text-slate-600">{t('patient.ask.intro')}</p>
+          <p className="mt-5 text-sm font-medium text-slate-500">{t('patient.ask.tryThese')}</p>
+          <div className="mt-2 flex flex-col gap-2">
+            {examples.map((ex) => (
+              <button key={ex} onClick={() => submit(ex)} className="flex items-center justify-between rounded-xl border border-slate-200 px-4 text-left text-[15px] hover:border-primary hover:bg-primary/5">
+                {ex}<Icon name="arrow" className="h-4 w-4 flex-none text-primary" />
+              </button>
+            ))}
           </div>
+        </section>
+      )}
+
+      <ol className="space-y-3" aria-live="polite">
+        {msgs.map((m) => (
+          <li key={m.id} className={m.from === 'user' ? 'flex justify-end' : 'flex justify-start'}>
+            {m.from === 'user' ? (
+              <p className="max-w-[85%] rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-[15px] text-white">{m.text}</p>
+            ) : (
+              <BotBubble msg={m} onRetry={() => { const last = [...msgs].reverse().find((x) => x.from === 'user'); if (last) send.mutate(last.text) }} />
+            )}
+          </li>
         ))}
+        {send.isPending && (
+          <li className="flex" aria-label={t('patient.ask.typing')}>
+            <span className="flex gap-1 rounded-2xl rounded-bl-md bg-white px-4 py-3.5 shadow-sm ring-1 ring-slate-200">
+              {[0, 1, 2].map((i) => <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-slate-400 motion-reduce:animate-none" style={{ animationDelay: `${i * 150}ms` }} />)}
+            </span>
+          </li>
+        )}
+      </ol>
+      <div ref={endRef} className="h-24" />
 
-        {loading && <p className="text-sm text-slate-500">Assistant is typing...</p>}
-        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-      </section>
-
-      <form onSubmit={sendMessage} className="flex gap-2">
-        <input
-          value={message}
-          onChange={(event) => setMessage(event.target.value.slice(0, 1000))}
-          maxLength={1000}
-          placeholder="Describe your concern..."
-          aria-label="Your message"
-          className="min-w-0 flex-1 rounded-xl border bg-white px-4 py-3 outline-none focus:border-blue-500"
-        />
-        <button
-          type="submit"
-          disabled={!message.trim() || loading}
-          className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-50"
-        >
-          Send
-        </button>
+      <form onSubmit={onSubmit} className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-slate-200 bg-slate-50/95 backdrop-blur">
+        <div className="mx-auto flex max-w-3xl items-end gap-2 px-4 py-2.5">
+          {Speech && (
+            <button type="button" onClick={toggleMic} aria-pressed={listening} aria-label={t('patient.ask.speak')}
+              className={`flex h-12 w-12 flex-none items-center justify-center rounded-full ${listening ? 'animate-pulse bg-danger text-white motion-reduce:animate-none' : 'bg-white text-slate-700 ring-1 ring-slate-300'}`}>
+              <Icon name="mic" />
+            </button>
+          )}
+          <label htmlFor="ask-input" className="sr-only">{t('home.search')}</label>
+          <textarea id="ask-input" rows={1} value={text} maxLength={1000}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(text) } }}
+            placeholder={listening ? t('patient.ask.listening') : t('home.search')}
+            className="max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-slate-300 bg-white px-4 py-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+          <button type="submit" disabled={!text.trim() || send.isPending} aria-label={t('patient.ask.send')}
+            className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-primary text-white disabled:opacity-40">
+            <Icon name="send" />
+          </button>
+        </div>
       </form>
+    </div>
+  )
+}
 
-      <p className="text-center text-xs text-slate-500">
-        This assistant does not provide a medical diagnosis. Please consult a qualified doctor.
-      </p>
-    </main>
+function BotBubble({ msg, onRetry }: { msg: Msg; onRetry: () => void }) {
+  const { t } = useTranslation()
+  const r = msg.reply
+  if (r?.emergency) {
+    return (
+      <div className="max-w-[90%] rounded-2xl rounded-bl-md bg-red-50 px-4 py-3 text-[15px] text-red-900 ring-1 ring-red-200">
+        <p className="font-semibold">{msg.text}</p>
+        <a href="tel:108" className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-danger px-4 font-bold text-white"><Icon name="phone" className="h-4 w-4" />{t('emergency.call')}</a>
+      </div>
+    )
+  }
+  return (
+    <div className={`max-w-[90%] rounded-2xl rounded-bl-md px-4 py-3 text-[15px] shadow-sm ring-1 ${msg.failed ? 'bg-red-50 ring-red-200' : 'bg-white ring-slate-200'}`}>
+      <p className="whitespace-pre-line">{msg.text}</p>
+      {msg.failed && <button onClick={onRetry} className="mt-1 text-sm font-semibold text-primary underline">{t('patient.retry')}</button>}
+
+      {!!r?.specialties?.length && (
+        <div className="mt-3 border-t border-slate-100 pt-3">
+          <p className="text-xs font-medium text-slate-500">{t('patient.ask.seeSpecialist')}</p>
+          <div className="mt-1.5 flex flex-wrap gap-2">
+            {r.specialties.map((s) => (
+              <Link key={s.code} to={`/discover?specialty=${s.code}`} className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3.5 text-sm font-semibold text-primary hover:bg-primary/15">
+                <Icon name="map" className="h-4 w-4" />{s.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+      {r?.suggestedActions?.includes('ESTIMATE_COST') && (
+        <Link to={`/estimate${r.specialties?.[0] ? `?specialty=${r.specialties[0].code}` : ''}`} className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-3.5 text-sm font-medium hover:border-primary">
+          <Icon name="rupee" className="h-4 w-4" />{t('patient.ask.checkCost')}
+        </Link>
+      )}
+      {r?.fallback && <p className="mt-2 text-xs text-slate-500">{t('patient.ask.fallback')}</p>}
+    </div>
   )
 }
