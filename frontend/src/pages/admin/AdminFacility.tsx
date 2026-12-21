@@ -14,6 +14,8 @@ type FacilityForm = {
   category: string
   city: string
   address: string
+  lat: number
+  lng: number
   phone: string
   specialties: string[]
   pmjayEmpanelled: boolean
@@ -26,6 +28,8 @@ const initialForm: FacilityForm = {
   category: 'GOVT',
   city: '',
   address: '',
+  lat: 0,
+  lng: 0,
   phone: '',
   specialties: [],
   pmjayEmpanelled: false,
@@ -56,6 +60,8 @@ export default function AdminFacility() {
           category: facility.category ?? 'GOVT',
           city: facility.city ?? '',
           address: facility.address ?? '',
+          lat: Number(facility.lat ?? 0),
+          lng: Number(facility.lng ?? 0),
           phone: facility.phone ?? '',
           specialties: facility.specialties ?? [],
           pmjayEmpanelled: facility.pmjayEmpanelled ?? false,

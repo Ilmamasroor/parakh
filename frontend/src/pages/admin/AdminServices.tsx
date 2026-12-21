@@ -300,7 +300,7 @@ export default function AdminServices() {
             {t('adminServices.empty')}
           </p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Services table" >
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead className="bg-slate-50 text-slate-600">
                 <tr>
@@ -357,6 +357,7 @@ export default function AdminServices() {
     </div>
   )
 }
+
 
 
 

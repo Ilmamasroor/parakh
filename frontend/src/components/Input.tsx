@@ -1,4 +1,4 @@
-﻿import type { InputHTMLAttributes } from 'react'
+﻿import { useId, type InputHTMLAttributes } from 'react'
 
 type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label?: string
@@ -12,7 +12,9 @@ export default function Input({
   className = '',
   ...props
 }: InputProps) {
-  const inputId = id || props.name
+  const generatedId = useId()
+  const inputId = id || props.name || generatedId
+  const errorId = `${inputId}-error`
 
   return (
     <div className="w-full space-y-1.5">
@@ -31,7 +33,7 @@ export default function Input({
         {...props}
       />
 
-      {error && <p className="text-sm text-danger">{error}</p>}
+      {error && <p id={errorId} role="alert" className="text-sm text-danger">{error}</p>}
     </div>
   )
 }

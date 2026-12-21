@@ -100,7 +100,9 @@ async function fromMock<T>(method: string, path: string, body?: unknown): Promis
 
     const input = body as any
     if (method === 'POST' || method === 'PUT') {
-      if (!input?.procedureCode || !input?.roomCategory ||
+      if (!input?.procedureCode?.trim() || !input?.roomCategory ||
+          input.priceLow === '' || input.priceLow == null ||
+          input.priceHigh === '' || input.priceHigh == null ||
           !Number.isFinite(Number(input.priceLow)) ||
           !Number.isFinite(Number(input.priceHigh))) {
         throw new ApiError(400, 'VALIDATION_ERROR', 'Please complete all fields.')

@@ -52,7 +52,7 @@ export default function AdminDashboard() {
     date ? new Date(date).toLocaleString('en-IN') : t('adminDashboard.noUpdates')
 
   if (loading) return <p className="p-6 text-slate-500">{t('adminDashboard.loading')}</p>
-  if (error) return <p className="rounded-xl bg-red-50 p-4 text-red-700">{error}</p>
+  if (error) return <p role="alert" className="rounded-xl bg-red-50 p-4 text-red-700">{error}</p>
 
   return (
     <div className="space-y-6">
@@ -106,3 +106,4 @@ export default function AdminDashboard() {
     </div>
   )
 }
+
