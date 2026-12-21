@@ -19,6 +19,12 @@ class EstimateRulesTest {
     }
 
     @Test
+    void collapsedModelRangesAreNotUsed() {
+        assertEquals(false, EstimateService.plausible(new com.neuralknights.parakh.ml.CostModelService.Quantiles(17_326, 115_194, 135_451)));
+        assertEquals(true, EstimateService.plausible(new com.neuralknights.parakh.ml.CostModelService.Quantiles(90_000, 115_000, 135_000)));
+    }
+
+    @Test
     void roomIsNaOnlyWithoutAStay() {
         assertEquals("NA", EstimateService.roomFor(false, "PRIVATE"));
         assertEquals("GENERAL", EstimateService.roomFor(true, null));
