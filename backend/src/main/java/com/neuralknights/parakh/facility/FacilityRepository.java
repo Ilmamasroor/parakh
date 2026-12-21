@@ -13,6 +13,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -22,6 +23,8 @@ import org.springframework.stereotype.Repository;
 /** Read-only repository for facilities, specialties, services, doctors, and benchmark rates. */
 @Repository
 public class FacilityRepository {
+
+    private static final int IN_CLAUSE_BATCH_SIZE = 500;
 
     private final JdbcTemplate db;
 
@@ -82,8 +85,12 @@ public class FacilityRepository {
             args.add(procedureId);
         }
         if (query != null) {
-            String like = "%" + query.toLowerCase() + "%";
-            sql.append(" AND (LOWER(f.name) LIKE ? OR LOWER(f.city) LIKE ? OR LOWER(COALESCE(f.address, '')) LIKE ?)");
+            String like = "%" + escapeLike(query.toLowerCase(Locale.ROOT)) + "%";
+            sql.append("""
+                     AND (LOWER(f.name) LIKE ? ESCAPE '\\'
+                          OR LOWER(f.city) LIKE ? ESCAPE '\\'
+                          OR LOWER(COALESCE(f.address, '')) LIKE ? ESCAPE '\\')
+                    """);
             args.add(like);
             args.add(like);
             args.add(like);
@@ -126,20 +133,23 @@ public class FacilityRepository {
         if (facilityIds == null || facilityIds.isEmpty()) {
             return Collections.emptyMap();
         }
-        String placeholders = facilityIds.stream().map(i -> "?").collect(Collectors.joining(","));
-        String sql = """
-                SELECT fs.facility_id, s.code
-                FROM facility_specialties fs
-                JOIN specialties s ON s.id = fs.specialty_id
-                WHERE fs.facility_id IN (%s)
-                ORDER BY s.code ASC
-                """.formatted(placeholders);
-
         Map<Long, List<String>> map = new HashMap<>();
-        db.query(sql, rs -> {
-            long fid = rs.getLong("facility_id");
-            map.computeIfAbsent(fid, k -> new ArrayList<>()).add(rs.getString("code"));
-        }, facilityIds.toArray());
+        List<Long> idList = new ArrayList<>(facilityIds);
+        for (int i = 0; i < idList.size(); i += IN_CLAUSE_BATCH_SIZE) {
+            List<Long> batch = idList.subList(i, Math.min(i + IN_CLAUSE_BATCH_SIZE, idList.size()));
+            String placeholders = batch.stream().map(id -> "?").collect(Collectors.joining(","));
+            String sql = """
+                    SELECT fs.facility_id, s.code
+                    FROM facility_specialties fs
+                    JOIN specialties s ON s.id = fs.specialty_id
+                    WHERE fs.facility_id IN (%s)
+                    ORDER BY s.code ASC
+                    """.formatted(placeholders);
+            db.query(sql, rs -> {
+                long fid = rs.getLong("facility_id");
+                map.computeIfAbsent(fid, k -> new ArrayList<>()).add(rs.getString("code"));
+            }, batch.toArray());
+        }
         return map;
     }
 
@@ -151,7 +161,7 @@ public class FacilityRepository {
                 FROM doctors d
                 JOIN specialties s ON s.id = d.specialty_id
                 WHERE d.facility_id = ?
-                ORDER BY s.code ASC, d.name ASC
+                ORDER BY s.code ASC, d.name ASC, d.id ASC
                 """, (rs, n) -> new DoctorDto(
                 rs.getLong("id"),
                 rs.getString("name"),
@@ -220,29 +230,33 @@ public class FacilityRepository {
         if (facilityIds == null || facilityIds.isEmpty()) {
             return Collections.emptyMap();
         }
-        String placeholders = facilityIds.stream().map(i -> "?").collect(Collectors.joining(","));
         String availClause = availableOnly ? " AND sp.available = TRUE" : "";
-        String sql = """
-                SELECT sp.facility_id,
-                       MIN(sp.price_low_inr) AS price_low,
-                       MAX(sp.price_high_inr) AS price_high,
-                       BOOL_OR(sp.available) AS has_available
-                FROM service_prices sp
-                WHERE sp.procedure_id = ? AND sp.facility_id IN (%s)%s
-                GROUP BY sp.facility_id
-                """.formatted(placeholders, availClause);
-
-        List<Object> args = new ArrayList<>();
-        args.add(procedureId);
-        args.addAll(facilityIds);
-
         Map<Long, PriceRange> map = new HashMap<>();
-        db.query(sql, rs -> {
-            map.put(
-                    rs.getLong("facility_id"),
-                    new PriceRange(rs.getLong("price_low"), rs.getLong("price_high"), rs.getBoolean("has_available"))
-            );
-        }, args.toArray());
+        List<Long> idList = new ArrayList<>(facilityIds);
+        for (int i = 0; i < idList.size(); i += IN_CLAUSE_BATCH_SIZE) {
+            List<Long> batch = idList.subList(i, Math.min(i + IN_CLAUSE_BATCH_SIZE, idList.size()));
+            String placeholders = batch.stream().map(id -> "?").collect(Collectors.joining(","));
+            String sql = """
+                    SELECT sp.facility_id,
+                           MIN(sp.price_low_inr) AS price_low,
+                           MAX(sp.price_high_inr) AS price_high,
+                           BOOL_OR(sp.available) AS has_available
+                    FROM service_prices sp
+                    WHERE sp.procedure_id = ? AND sp.facility_id IN (%s)%s
+                    GROUP BY sp.facility_id
+                    """.formatted(placeholders, availClause);
+
+            List<Object> args = new ArrayList<>();
+            args.add(procedureId);
+            args.addAll(batch);
+
+            db.query(sql, rs -> {
+                map.put(
+                        rs.getLong("facility_id"),
+                        new PriceRange(rs.getLong("price_low"), rs.getLong("price_high"), rs.getBoolean("has_available"))
+                );
+            }, args.toArray());
+        }
         return map;
     }
 
@@ -259,6 +273,12 @@ public class FacilityRepository {
                 rs.getString("source_url"),
                 rs.getObject("source_year", Integer.class)
         ), procedureId);
+    }
+
+    private static String escapeLike(String raw) {
+        return raw.replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_");
     }
 
     private static FacilityRow mapFacilityRow(ResultSet rs, int n) throws SQLException {

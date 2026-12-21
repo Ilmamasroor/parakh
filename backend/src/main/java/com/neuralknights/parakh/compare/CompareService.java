@@ -20,6 +20,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import org.springframework.http.HttpStatus;
@@ -47,7 +48,7 @@ public class CompareService {
         CompareWeights weights = validateWeights(req.weights());
         boolean hindi = LocalizedText.isHindi(acceptLanguage);
 
-        String procCode = req.procedureCode() == null ? "" : req.procedureCode().trim().toUpperCase();
+        String procCode = req.procedureCode() == null ? "" : req.procedureCode().trim().toUpperCase(Locale.ROOT);
         if (procCode.isEmpty()) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR",
                     "procedureCode is required", "procedureCode");
@@ -82,8 +83,9 @@ public class CompareService {
             FacilityRow row = byId.get(id);
             Double dist = hasLocation ? GeoUtils.distanceKm(req.lat(), req.lng(), row.lat(), row.lng()) : null;
             List<String> specs = specialtiesByFacility.getOrDefault(id, List.of());
-            boolean specialtyMatch = procedure.specialtyCode() == null
-                    || specs.contains(procedure.specialtyCode().toUpperCase());
+            String requiredSpecialty = normalizeCode(procedure.specialtyCode());
+            boolean specialtyMatch = requiredSpecialty == null
+                    || specs.stream().map(CompareService::normalizeCode).anyMatch(requiredSpecialty::equals);
             CostDto cost = buildCost(priceRanges.get(id), benchmarks, benchmarkSources, label);
             candidates.add(new Candidate(row, dist, specialtyMatch, cost));
         }
@@ -211,7 +213,7 @@ public class CompareService {
         if (priceRange != null) {
             long low = priceRange.low();
             long high = priceRange.high();
-            long mid = Math.round((low + high) / 2.0);
+            long mid = low + Math.round((high - low) / 2.0);
             List<SourceDto> sources = new ArrayList<>(benchmarkSources);
             sources.add(new SourceDto("Synthetic hospital prices", 2026, null));
             return new CostDto(low, mid, high, "MEDIUM", "STATISTICAL", label, sources);
@@ -231,7 +233,9 @@ public class CompareService {
         if (n % 2 == 1) {
             return sorted.get(n / 2);
         }
-        return Math.round((sorted.get(n / 2 - 1) + sorted.get(n / 2)) / 2.0);
+        long left = sorted.get(n / 2 - 1);
+        long right = sorted.get(n / 2);
+        return left + Math.round((right - left) / 2.0);
     }
 
     private double normalizeLowerBetter(Double value, double min, double max, double missingFallback) {
@@ -314,6 +318,13 @@ public class CompareService {
             return first + (hindi ? " लेकिन PM-JAY उपलब्ध नहीं" : " but no PM-JAY");
         }
         return first;
+    }
+
+    private static String normalizeCode(String code) {
+        if (code == null || code.isBlank()) {
+            return null;
+        }
+        return code.trim().toUpperCase(Locale.ROOT);
     }
 
     private record Candidate(FacilityRow row, Double distanceKm, boolean specialtyMatch, CostDto cost) {}

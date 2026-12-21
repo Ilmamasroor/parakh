@@ -1,8 +1,9 @@
 package com.neuralknights.parakh.doctor;
 
-import java.util.ArrayList;
+import com.neuralknights.parakh.common.GeoUtils;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -36,7 +37,7 @@ public class DoctorRepository {
 
         if (specialty != null && !specialty.isBlank()) {
             sql.append(" AND UPPER(s.code) = UPPER(:specialty)");
-            params.addValue("specialty", specialty.trim());
+            params.addValue("specialty", specialty.trim().toUpperCase(Locale.ROOT));
         }
 
         if (facilityId != null) {
@@ -53,7 +54,7 @@ public class DoctorRepository {
                 Double distance = null;
 
                 if (lat != null && lng != null) {
-                    distance = calculateDistance(
+                    distance = GeoUtils.distanceKm(
                         lat, lng,
                         rs.getDouble("facility_lat"),
                         rs.getDouble("facility_lng")
@@ -82,24 +83,5 @@ public class DoctorRepository {
         }
 
         return doctors;
-    }
-
-    private double calculateDistance(
-            double lat1, double lng1, double lat2, double lng2) {
-
-        double earthRadius = 6371.0;
-
-        double dLat = Math.toRadians(lat2 - lat1);
-        double dLng = Math.toRadians(lng2 - lng1);
-
-        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
-                + Math.cos(Math.toRadians(lat1))
-                * Math.cos(Math.toRadians(lat2))
-                * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-
-        double distance = 2 * earthRadius
-                * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-        return Math.round(distance * 10.0) / 10.0;
     }
 }

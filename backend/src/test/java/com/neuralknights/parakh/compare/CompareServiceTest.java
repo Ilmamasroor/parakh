@@ -141,4 +141,68 @@ class CompareServiceTest {
                 .isInstanceOf(ApiException.class)
                 .extracting("status").isEqualTo(HttpStatus.NOT_FOUND);
     }
+
+    @Test
+    void matchesMixedCaseSpecialtyCodesConsistently() {
+        ProcedureRow mixedProc = new ProcedureRow(10L, "knee_replacement", "Knee replacement", "घुटना प्रत्यारोपण",
+                2L, "Ortho", "PROCEDURE", 5);
+        when(facilityRepo.findProcedureByCode("KNEE_REPLACEMENT")).thenReturn(Optional.of(mixedProc));
+        when(facilityRepo.findByIds(List.of(41L, 57L))).thenReturn(List.of(f41, f57));
+        when(facilityRepo.findSpecialtiesByFacilityIds(List.of(41L, 57L))).thenReturn(Map.of(
+                41L, List.of("ortho", "genmed"),
+                57L, List.of("CARDIO")
+        ));
+        when(facilityRepo.findPriceRanges(List.of(41L, 57L), 10L, true)).thenReturn(Map.of(
+                41L, new PriceRange(100000, 120000, true),
+                57L, new PriceRange(100000, 120000, true)
+        ));
+        when(facilityRepo.findBenchmarkRates(10L)).thenReturn(List.of());
+
+        CompareResponse resp = service.compare(
+                new CompareRequest(List.of(41L, 57L), "  knee_replacement  ", null, null,
+                        new CompareWeights(0.0, 0.0, 1.0, 0.0, 0.0)), "en");
+
+        assertThat(resp.results().get(0).facilityId()).isEqualTo(41L);
+        assertThat(resp.results().get(0).score()).isEqualTo(1.0);
+        assertThat(resp.results().get(1).facilityId()).isEqualTo(57L);
+        assertThat(resp.results().get(1).score()).isEqualTo(0.0);
+    }
+
+    @Test
+    void computesMidpointAndMedianWithoutLongOverflow() {
+        long highBase = Long.MAX_VALUE - 10;
+        when(facilityRepo.findProcedureByCode("KNEE_REPLACEMENT")).thenReturn(Optional.of(knee));
+        when(facilityRepo.findByIds(List.of(41L, 57L))).thenReturn(List.of(f41, f57));
+        when(facilityRepo.findSpecialtiesByFacilityIds(any())).thenReturn(Map.of());
+        when(facilityRepo.findPriceRanges(any(), anyLong(), anyBoolean())).thenReturn(Map.of(
+                41L, new PriceRange(highBase, Long.MAX_VALUE, true)
+        ));
+        when(facilityRepo.findBenchmarkRates(10L)).thenReturn(List.of(
+                new BenchmarkRateRow("CGHS", highBase, "CGHS", null, 2024),
+                new BenchmarkRateRow("PMJAY", Long.MAX_VALUE, "PM-JAY", null, 2024)
+        ));
+
+        CompareResponse resp = service.compare(
+                new CompareRequest(List.of(41L, 57L), "KNEE_REPLACEMENT", null, null, null), "en");
+
+        assertThat(resp.results()).allSatisfy(item -> {
+            assertThat(item.cost().mid()).isPositive();
+            assertThat(item.cost().mid()).isBetween(highBase, Long.MAX_VALUE);
+        });
+    }
+
+    @Test
+    void handlesMissingPricesAndBenchmarksGracefully() {
+        when(facilityRepo.findProcedureByCode("KNEE_REPLACEMENT")).thenReturn(Optional.of(knee));
+        when(facilityRepo.findByIds(List.of(41L, 57L))).thenReturn(List.of(f41, f57));
+        when(facilityRepo.findSpecialtiesByFacilityIds(any())).thenReturn(Map.of());
+        when(facilityRepo.findPriceRanges(any(), anyLong(), anyBoolean())).thenReturn(Map.of());
+        when(facilityRepo.findBenchmarkRates(10L)).thenReturn(List.of());
+
+        CompareResponse resp = service.compare(
+                new CompareRequest(List.of(41L, 57L), "KNEE_REPLACEMENT", null, null, null), "en");
+
+        assertThat(resp.results()).hasSize(2);
+        assertThat(resp.results()).allSatisfy(item -> assertThat(item.cost()).isNull());
+    }
 }

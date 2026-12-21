@@ -193,26 +193,27 @@ public class AdminRepository {
         return id;
     }
 
-    public void updateService(
+    public int updateService(
             long id,
+            long facilityId,
             long procedureId,
             String roomCategory,
             long priceLow,
             long priceHigh,
             boolean available
     ) {
-        db.update("""
+        return db.update("""
                 UPDATE service_prices
                 SET procedure_id = ?, room_category = ?, price_low_inr = ?, price_high_inr = ?,
                     available = ?, updated_at = now()
-                WHERE id = ?
+                WHERE id = ? AND facility_id = ?
                 """,
-                procedureId, roomCategory, priceLow, priceHigh, available, id
+                procedureId, roomCategory, priceLow, priceHigh, available, id, facilityId
         );
     }
 
-    public void deleteService(long id) {
-        db.update("DELETE FROM service_prices WHERE id = ?", id);
+    public int deleteService(long id, long facilityId) {
+        return db.update("DELETE FROM service_prices WHERE id = ? AND facility_id = ?", id, facilityId);
     }
 
     private static ServicePriceRow mapServiceRow(java.sql.ResultSet rs, int n) throws java.sql.SQLException {

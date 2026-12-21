@@ -14,7 +14,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import javax.crypto.SecretKey;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -29,6 +32,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
 
+    private static final Logger log = LoggerFactory.getLogger(JwtAuthFilter.class);
     private static final int MIN_SECRET_BYTES = 32;
     private static final int MIN_DISTINCT_CHARS = 8;
     private static final Set<String> KNOWN_PLACEHOLDERS = Set.of(
@@ -114,6 +118,15 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                     }
                 } catch (JwtException | IllegalArgumentException e) {
                     SecurityContextHolder.clearContext();
+                } catch (DataAccessException e) {
+                    SecurityContextHolder.clearContext();
+                    log.error("Database failure while validating bearer token ({})", e.getClass().getSimpleName());
+                    response.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+                    response.setContentType("application/json");
+                    response.getWriter().write(
+                            "{\"error\":{\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"Authentication service temporarily unavailable\"}}"
+                    );
+                    return;
                 }
             }
         }

@@ -15,10 +15,12 @@ import java.time.OffsetDateTime;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -119,7 +121,7 @@ public class AdminService {
     @Transactional
     public AdminServiceResponse createService(AuthenticatedUser admin, AdminServiceRequest req, String acceptLanguage) {
         long facilityId = requireFacilityId(admin);
-        String procCode = req.procedureCode().trim().toUpperCase();
+        String procCode = req.procedureCode().trim().toUpperCase(Locale.ROOT);
         String roomCategory = normalizeRoom(req.roomCategory());
         validatePrices(req.priceLow(), req.priceHigh());
         boolean available = req.available() == null || req.available();
@@ -134,7 +136,14 @@ public class AdminService {
                     "procedureCode");
         }
 
-        long id = repo.insertService(facilityId, procedureId, roomCategory, req.priceLow(), req.priceHigh(), available);
+        long id;
+        try {
+            id = repo.insertService(facilityId, procedureId, roomCategory, req.priceLow(), req.priceHigh(), available);
+        } catch (DuplicateKeyException e) {
+            throw new ApiException(HttpStatus.CONFLICT, "CONFLICT",
+                    "Service already exists for " + procCode + " (" + roomCategory + "). Use PUT to update.",
+                    "procedureCode");
+        }
         ServicePriceRow saved = repo.findServiceById(id)
                 .orElseThrow(() -> new IllegalStateException("Saved service not found: " + id));
 
@@ -165,7 +174,7 @@ public class AdminService {
                     "You can only manage services for your own facility");
         }
 
-        String procCode = req.procedureCode().trim().toUpperCase();
+        String procCode = req.procedureCode().trim().toUpperCase(Locale.ROOT);
         String roomCategory = normalizeRoom(req.roomCategory());
         validatePrices(req.priceLow(), req.priceHigh());
         boolean available = req.available() == null ? before.available() : req.available();
@@ -180,7 +189,17 @@ public class AdminService {
                     "procedureCode");
         }
 
-        repo.updateService(id, procedureId, roomCategory, req.priceLow(), req.priceHigh(), available);
+        try {
+            int updated = repo.updateService(id, facilityId, procedureId, roomCategory, req.priceLow(), req.priceHigh(), available);
+            if (updated == 0) {
+                throw new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND",
+                        "Service not found: " + id, "id");
+            }
+        } catch (DuplicateKeyException e) {
+            throw new ApiException(HttpStatus.CONFLICT, "CONFLICT",
+                    "Another service row already exists for " + procCode + " (" + roomCategory + ")",
+                    "procedureCode");
+        }
         ServicePriceRow after = repo.findServiceById(id)
                 .orElseThrow(() -> new IllegalStateException("Updated service not found: " + id));
 
@@ -207,7 +226,11 @@ public class AdminService {
                     "You can only manage services for your own facility");
         }
 
-        repo.deleteService(id);
+        int deleted = repo.deleteService(id, facilityId);
+        if (deleted == 0) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND",
+                    "Service not found: " + id, "id");
+        }
 
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("facilityId", facilityId);
@@ -264,7 +287,7 @@ public class AdminService {
     }
 
     private String validateEnum(String raw, Set<String> allowed, String field) {
-        String norm = raw == null ? "" : raw.trim().toUpperCase();
+        String norm = raw == null ? "" : raw.trim().toUpperCase(Locale.ROOT);
         if (!allowed.contains(norm)) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR",
                     field + " must be one of " + allowed, field);
@@ -300,7 +323,7 @@ public class AdminService {
                 throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR",
                         "specialty codes must not be blank", "specialties");
             }
-            unique.add(code.trim().toUpperCase());
+            unique.add(code.trim().toUpperCase(Locale.ROOT));
         }
         return List.copyOf(unique);
     }

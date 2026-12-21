@@ -37,7 +37,7 @@ public final class AdminDtos {
             @NotBlank(message = "is required") String type,
             @NotBlank(message = "is required") String category,
             @NotBlank(message = "is required") @Size(max = 60) String city,
-            String address,
+            @Size(max = 500) String address,
             @NotNull(message = "is required") Double lat,
             @NotNull(message = "is required") Double lng,
             @NotNull(message = "is required") Boolean pmjayEmpanelled,

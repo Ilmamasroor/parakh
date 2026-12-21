@@ -34,13 +34,13 @@ public class DoctorController {
             );
         }
 
-        if (lat != null && (lat < -90 || lat > 90)) {
+        if (lat != null && (Double.isNaN(lat) || Double.isInfinite(lat) || lat < -90 || lat > 90)) {
             throw new ResponseStatusException(
                 HttpStatus.BAD_REQUEST, "Invalid latitude"
             );
         }
 
-        if (lng != null && (lng < -180 || lng > 180)) {
+        if (lng != null && (Double.isNaN(lng) || Double.isInfinite(lng) || lng < -180 || lng > 180)) {
             throw new ResponseStatusException(
                 HttpStatus.BAD_REQUEST, "Invalid longitude"
             );

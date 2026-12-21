@@ -1761,6 +1761,104 @@
           ]
         }
       ]
+    },
+    {
+      "name": "8. Public Catalog & Doctors",
+      "item": [
+        {
+          "name": "List Specialties",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/specialties",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "specialties"]
+            },
+            "description": "Public endpoint returning all specialties ordered by `code ASC` (`code`, `nameEn`, `nameHi`)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns array of specialties', () => pm.expect(body).to.be.an('array'));",
+                  "if (body.length > 0) {",
+                  "  pm.expect(body[0]).to.have.all.keys('code', 'nameEn', 'nameHi');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Procedures (Filtered)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/procedures?specialty=ORTHO&q=knee",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "procedures"],
+              "query": [
+                { "key": "specialty", "value": "ORTHO" },
+                { "key": "q", "value": "knee" }
+              ]
+            },
+            "description": "Public endpoint returning procedures filtered by optional `specialty` and search query `q`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns array of procedures', () => pm.expect(body).to.be.an('array'));",
+                  "if (body.length > 0) {",
+                  "  pm.expect(body[0]).to.have.all.keys('code', 'nameEn', 'nameHi', 'specialty', 'type', 'typicalStayDays');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Doctors (PR #5, Public GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/doctors?specialty=ORTHO&lat=23.52&lng=77.81",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "doctors"],
+              "query": [
+                { "key": "specialty", "value": "ORTHO" },
+                { "key": "lat", "value": "23.52" },
+                { "key": "lng", "value": "77.81" }
+              ]
+            },
+            "description": "Public endpoint returning `{ items: DoctorResponse[] }` sorted by distance when `lat` and `lng` are both supplied."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns items array', () => pm.expect(body.items).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

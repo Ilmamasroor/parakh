@@ -1,10 +1,33 @@
 # Parakh (Healthcare Navigator) Backend — Security Audit
 
 - **Repository:** `C:\Users\HP\parakh\backend`
-- **Branch:** `feat/mubashshira-backend`
-- **Commit:** `be145b3`
+- **Branch:** `feat/mubashshira-post-merge-updates` (originally audited on `feat/mubashshira-backend` commit `be145b3`)
 - **Scope:** Static source-code and configuration security review across authentication, authorization, facility isolation, audit logging, query construction, validation, error handling, data exposure, pending routes, and concurrency.
-- **Note:** No source code, configuration, tests, or schema files were modified, and no production secrets or live databases were accessed. Findings are strictly evidence-based from the inspected code.
+- **Note:** Initial audit findings below are preserved verbatim as the baseline; see the **Remediation Status Update (2026-12-21)** table immediately below for current verification status.
+
+---
+
+## Remediation Status Update (2026-12-21)
+
+| ID | Status | Evidence in Current Branch (`feat/mubashshira-post-merge-updates`) |
+| --- | --- | --- |
+| **SEC-01** | **FIXED** | `JWT_SECRET` has no fallback in `application.yml`; `JwtAuthFilter.validateAndBuildKey` rejects blank, short, placeholder, and low-entropy secrets (`ApplicationConfigTest`, `JwtSecretValidationTest`). |
+| **SEC-02** | **FIXED** | `SecurityConfig` uses deny-by-default `.anyRequest().authenticated()` with explicit public GET allowlist (incl. `/api/v1/specialties`, `/api/v1/procedures`, `/api/v1/doctors`) and `POST /api/v1/compare` (`SecurityAuthorizationMvcTest`). |
+| **SEC-03** | **OPEN (Ilma)** | `/api/v1/auth/**` login/registration/token-issuance controller is not yet implemented in this branch. |
+| **SEC-04** | **OPEN (Team Decision)** | `JwtAuthFilter` now returns safe `503 SERVICE_UNAVAILABLE` on DB failures (`JwtAuthFilterTest`), but required `exp`/`iss`/`aud` claims and revocation await alignment with Ilma's auth module. |
+| **SEC-05** | **FIXED** | Removed `OR al.user_id = ?` from `AuditService.listForAdmin(Long facilityId, boolean verify)` (`AuditServiceTest`). |
+| **SEC-06** | **FIXED** | `AuditService.verifyChain()` now validates in bounded keyset-paginated batches (default `500`, `WHERE al.id > ? ORDER BY al.id ASC LIMIT ?`) with package-private `verifyChain(int batchSize)` (`AuditServiceTest`). |
+| **SEC-07** | **PARTIALLY FIXED** | `FacilityRepository` now batches `IN (...)` clauses at `500` IDs; pushing full geo-filtering and pagination to SQL remains a future scalability task. |
+| **SEC-08** | **FIXED** | `GlobalExceptionHandler` handles `ResponseStatusException` (fixes `DoctorController`), `405`, `415`, `404`, `409`, `503`, and logs unexpected `500` errors server-side without leaking internals. |
+| **SEC-09** | **PARTIALLY FIXED** | `AdminService.createService` and `updateService` catch `DuplicateKeyException` and return `409 CONFLICT` (`AdminServiceTest`). Optimistic locking (`version`) not yet added (requires schema change). |
+| **SEC-10** | **FIXED** | DB credential defaults moved exclusively to `application-local.yml` (`ApplicationConfigTest`). |
+| **SEC-11** | **FIXED** | `FacilityService.search` computes `long fromLong = (long) page * size` before casting (`FacilityServiceTest`). |
+| **SEC-12** | **FIXED** | `AdminRepository.updateService` and `deleteService` enforce `WHERE id = ? AND facility_id = ?` and return affected row counts (`AdminServiceTest`). |
+| **SEC-14** | **FIXED** | `FacilityRepository` and `CatalogRepository` escape `\`, `%`, and `_` with `ESCAPE '\'` (`FacilityServiceTest`, `CatalogServiceTest`). |
+| **SEC-15** | **PARTIALLY FIXED** | Added `@Size(max = 500)` on `AdminFacilityUpdateRequest.address` and length caps on `q`/`specialty`/`procedureCode` in `FacilityService` and `CatalogService`. |
+| **SEC-16** | **FIXED** | `CompareService` computes overflow-safe midpoint and even-count median (`CompareServiceTest`). |
+| **SEC-17** | **MITIGATED** | Under deny-by-default `.anyRequest().authenticated()`, `/swagger-ui.html` and `/v3/api-docs` now return `401` when unauthenticated (`SecurityAuthorizationMvcTest`). |
+| **PR #5 Hardening** | **FIXED** | `DoctorRepository` uses `Locale.ROOT` and reuses `GeoUtils.distanceKm`; `DoctorController` rejects `NaN`/`Infinity`; `PlanController` and `PlanResourceController` use `PlanInputParser` + `ApiException` so invalid `Long`/`LocalDate`/`OffsetDateTime`/`Boolean` inputs return `400 VALIDATION_ERROR` and missing/unowned resources return `404 NOT_FOUND` in the standard envelope (`DoctorRepositoryTest`, `PlanValidationMvcTest`). |
 
 ---
 

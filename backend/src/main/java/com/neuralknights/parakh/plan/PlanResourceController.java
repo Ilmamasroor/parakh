@@ -1,17 +1,18 @@
 
 package com.neuralknights.parakh.plan;
 
+import com.neuralknights.parakh.common.ApiException;
+import com.neuralknights.parakh.common.AuthenticatedUser;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import com.neuralknights.parakh.common.AuthenticatedUser;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -36,8 +37,8 @@ public class PlanResourceController {
         return count != null && count > 0;
     }
 
-    private ResponseEntity<?> notFound() {
-        return ResponseEntity.notFound().build();
+    private static ApiException notFound(String message, String field) {
+        return new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND", message, field);
     }
 
     // PLAN ITEMS
@@ -48,16 +49,11 @@ public class PlanResourceController {
             @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!ownsPlan(id, user.id())) return notFound();
+        if (!ownsPlan(id, user.id())) throw notFound("Plan not found", "id");
 
-        String title = (String) body.get("title");
-        if (title == null || title.isBlank()) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Title is required"));
-        }
-
-        LocalDate dueDate = body.get("dueDate") == null
-                ? null : LocalDate.parse(body.get("dueDate").toString());
+        Map<String, Object> input = PlanInputParser.requireBody(body);
+        String title = PlanInputParser.requireNonBlankString(input, "title");
+        LocalDate dueDate = PlanInputParser.optionalLocalDate(input, "dueDate");
 
         Long itemId = jdbc.queryForObject("""
                 INSERT INTO plan_items (plan_id, title, due_date)
@@ -77,14 +73,12 @@ public class PlanResourceController {
             @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!ownsPlan(id, user.id())) return notFound();
+        if (!ownsPlan(id, user.id())) throw notFound("Plan not found", "id");
 
-        String title = (String) body.get("title");
-        Boolean done = body.get("done") == null
-                ? null : Boolean.valueOf(body.get("done").toString());
-
-        LocalDate dueDate = body.get("dueDate") == null
-                ? null : LocalDate.parse(body.get("dueDate").toString());
+        Map<String, Object> input = PlanInputParser.requireBody(body);
+        String title = PlanInputParser.optionalNonBlankStringWhenPresent(input, "title");
+        Boolean done = PlanInputParser.optionalBoolean(input, "done");
+        LocalDate dueDate = PlanInputParser.optionalLocalDate(input, "dueDate");
 
         int updated = jdbc.update("""
                 UPDATE plan_items
@@ -94,7 +88,7 @@ public class PlanResourceController {
                 WHERE id = ? AND plan_id = ?
                 """, title, done, dueDate, itemId, id);
 
-        if (updated == 0) return notFound();
+        if (updated == 0) throw notFound("Plan item not found", "itemId");
 
         return ResponseEntity.ok(Map.of("message", "Item updated"));
     }
@@ -105,14 +99,14 @@ public class PlanResourceController {
             @PathVariable Long itemId,
             @AuthenticationPrincipal AuthenticatedUser user) {
 
-        if (!ownsPlan(id, user.id())) return notFound();
+        if (!ownsPlan(id, user.id())) throw notFound("Plan not found", "id");
 
         int deleted = jdbc.update(
                 "DELETE FROM plan_items WHERE id=? AND plan_id=?",
                 itemId, id);
 
-        return deleted == 0 ? notFound()
-                : ResponseEntity.noContent().build();
+        if (deleted == 0) throw notFound("Plan item not found", "itemId");
+        return ResponseEntity.noContent().build();
     }
 
     // EXPENSES
@@ -123,28 +117,21 @@ public class PlanResourceController {
             @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!ownsPlan(id, user.id())) return notFound();
+        if (!ownsPlan(id, user.id())) throw notFound("Plan not found", "id");
 
-        String category = String.valueOf(body.get("category"));
+        Map<String, Object> input = PlanInputParser.requireBody(body);
+        String category = PlanInputParser.requireNonBlankString(input, "category").toUpperCase(Locale.ROOT);
         if (!CATEGORIES.contains(category)) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Invalid expense category"));
+            throw PlanInputParser.badRequest("Invalid expense category", "category");
         }
 
-        if (body.get("amount") == null || body.get("spentOn") == null) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Amount and spentOn are required"));
-        }
-
-        long amount = Long.parseLong(body.get("amount").toString());
+        long amount = PlanInputParser.requireLong(input, "amount");
         if (amount <= 0) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Amount must be positive"));
+            throw PlanInputParser.badRequest("amount must be positive", "amount");
         }
 
-        LocalDate spentOn = LocalDate.parse(body.get("spentOn").toString());
-        String note = body.get("note") == null
-                ? null : body.get("note").toString();
+        LocalDate spentOn = PlanInputParser.requireLocalDate(input, "spentOn");
+        String note = PlanInputParser.optionalString(input, "note");
 
         Long expenseId = jdbc.queryForObject("""
                 INSERT INTO expenses
@@ -163,14 +150,14 @@ public class PlanResourceController {
             @PathVariable Long expenseId,
             @AuthenticationPrincipal AuthenticatedUser user) {
 
-        if (!ownsPlan(id, user.id())) return notFound();
+        if (!ownsPlan(id, user.id())) throw notFound("Plan not found", "id");
 
         int deleted = jdbc.update(
                 "DELETE FROM expenses WHERE id=? AND plan_id=?",
                 expenseId, id);
 
-        return deleted == 0 ? notFound()
-                : ResponseEntity.noContent().build();
+        if (deleted == 0) throw notFound("Expense not found", "expenseId");
+        return ResponseEntity.noContent().build();
     }
 
     // REMINDERS
@@ -181,16 +168,11 @@ public class PlanResourceController {
             @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!ownsPlan(id, user.id())) return notFound();
+        if (!ownsPlan(id, user.id())) throw notFound("Plan not found", "id");
 
-        String title = (String) body.get("title");
-        if (title == null || title.isBlank() || body.get("remindAt") == null) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Title and remindAt are required"));
-        }
-
-        OffsetDateTime remindAt =
-                OffsetDateTime.parse(body.get("remindAt").toString());
+        Map<String, Object> input = PlanInputParser.requireBody(body);
+        String title = PlanInputParser.requireNonBlankString(input, "title");
+        OffsetDateTime remindAt = PlanInputParser.requireOffsetDateTime(input, "remindAt");
 
         Long reminderId = jdbc.queryForObject("""
                 INSERT INTO reminders (plan_id, title, remind_at)
@@ -209,14 +191,12 @@ public class PlanResourceController {
             @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        if (!ownsPlan(id, user.id())) return notFound();
+        if (!ownsPlan(id, user.id())) throw notFound("Plan not found", "id");
 
-        String title = (String) body.get("title");
-        Boolean done = body.get("done") == null
-                ? null : Boolean.valueOf(body.get("done").toString());
-
-        OffsetDateTime remindAt = body.get("remindAt") == null
-                ? null : OffsetDateTime.parse(body.get("remindAt").toString());
+        Map<String, Object> input = PlanInputParser.requireBody(body);
+        String title = PlanInputParser.optionalNonBlankStringWhenPresent(input, "title");
+        Boolean done = PlanInputParser.optionalBoolean(input, "done");
+        OffsetDateTime remindAt = PlanInputParser.optionalOffsetDateTime(input, "remindAt");
 
         int updated = jdbc.update("""
                 UPDATE reminders
@@ -226,8 +206,8 @@ public class PlanResourceController {
                 WHERE id = ? AND plan_id = ?
                 """, title, done, remindAt, reminderId, id);
 
-        return updated == 0 ? notFound()
-                : ResponseEntity.ok(Map.of("message", "Reminder updated"));
+        if (updated == 0) throw notFound("Reminder not found", "reminderId");
+        return ResponseEntity.ok(Map.of("message", "Reminder updated"));
     }
 
     @DeleteMapping("/plans/{id}/reminders/{reminderId}")
@@ -236,14 +216,14 @@ public class PlanResourceController {
             @PathVariable Long reminderId,
             @AuthenticationPrincipal AuthenticatedUser user) {
 
-        if (!ownsPlan(id, user.id())) return notFound();
+        if (!ownsPlan(id, user.id())) throw notFound("Plan not found", "id");
 
         int deleted = jdbc.update(
                 "DELETE FROM reminders WHERE id=? AND plan_id=?",
                 reminderId, id);
 
-        return deleted == 0 ? notFound()
-                : ResponseEntity.noContent().build();
+        if (deleted == 0) throw notFound("Reminder not found", "reminderId");
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/reminders/upcoming")

@@ -1,6 +1,6 @@
 # Parakh (Healthcare Navigator) Backend — API Documentation
 
-> **Source of truth:** Extracted directly from the repository implementation at `backend/` on branch `feat/mubashshira-backend` (commit `be145b3`). No endpoints, fields, status codes, or security rules were assumed or invented.
+> **Source of truth:** Extracted directly from the repository implementation at `backend/` on branch `feat/mubashshira-post-merge-updates` (after merging PR #5 and PR #7). No endpoints, fields, status codes, or security rules were assumed or invented.
 
 ## 1. Overview & Configuration
 
@@ -34,10 +34,22 @@
 | 5. Admin Services (`/admin/services`) | `DELETE` | `/api/v1/admin/services/{id}` | Yes (JWT) | `ADMIN` | Own `facility_id` + row ownership | `AdminController#deleteService` |
 | 6. Admin Facility (`/admin/facility`) | `GET` | `/api/v1/admin/facility` | Yes (JWT) | `ADMIN` | Own `facility_id` | `AdminController#getFacility` |
 | 6. Admin Facility (`/admin/facility`) | `PUT` | `/api/v1/admin/facility` | Yes (JWT) | `ADMIN` | Own `facility_id` | `AdminController#updateFacility` |
-| 7. Audit Logging | `GET` | `/api/v1/admin/audit` | Yes (JWT) | `ADMIN` | Own `facility_id` or own `user_id` | `AuditController#getAudit` |
+| 7. Audit Logging | `GET` | `/api/v1/admin/audit` | Yes (JWT) | `ADMIN` | Own `facility_id` | `AuditController#getAudit` |
+| 8. Public Catalog | `GET` | `/api/v1/specialties` | No | Public | N/A | `CatalogController#listSpecialties` |
+| 8. Public Catalog | `GET` | `/api/v1/procedures` | No | Public | N/A | `CatalogController#listProcedures` |
+| 9. Doctors (PR #5) | `GET` | `/api/v1/doctors` | No | Public | N/A | `DoctorController#getDoctors` |
+| 10. Care Plans (PR #5) | `GET / POST` | `/api/v1/plans` | Yes (JWT) | Authenticated user | Own `user_id` | `PlanController` |
+| 10. Care Plans (PR #5) | `GET / PATCH / DELETE` | `/api/v1/plans/{id}` | Yes (JWT) | Authenticated user | Own `user_id` | `PlanController` |
+| 10. Care Plans (PR #5) | `POST` | `/api/v1/plans/{id}/items` | Yes (JWT) | Authenticated user | Own `user_id` | `PlanResourceController` |
+| 10. Care Plans (PR #5) | `PATCH / DELETE` | `/api/v1/plans/{id}/items/{itemId}` | Yes (JWT) | Authenticated user | Own `user_id` | `PlanResourceController` |
+| 10. Care Plans (PR #5) | `POST` | `/api/v1/plans/{id}/expenses` | Yes (JWT) | Authenticated user | Own `user_id` | `PlanResourceController` |
+| 10. Care Plans (PR #5) | `DELETE` | `/api/v1/plans/{id}/expenses/{expenseId}` | Yes (JWT) | Authenticated user | Own `user_id` | `PlanResourceController` |
+| 10. Care Plans (PR #5) | `POST` | `/api/v1/plans/{id}/reminders` | Yes (JWT) | Authenticated user | Own `user_id` | `PlanResourceController` |
+| 10. Care Plans (PR #5) | `PATCH / DELETE` | `/api/v1/plans/{id}/reminders/{reminderId}` | Yes (JWT) | Authenticated user | Own `user_id` | `PlanResourceController` |
+| 10. Care Plans (PR #5) | `GET` | `/api/v1/reminders/upcoming` | Yes (JWT) | Authenticated user | Own `user_id` | `PlanResourceController` |
 | Other (Health Check) | `GET` | `/api/v1/health` | No | Public | N/A | `HealthController#health` |
 
-Total implemented endpoints: **12** (11 across the 7 documented areas + 1 utility health endpoint).
+Total implemented endpoints: **29** (15 across core/catalog/doctors/admin/audit/health + 14 across Care Plans & reminders merged from PR #5).
 
 ---
 
@@ -50,11 +62,12 @@ Defined in `SecurityConfig.java`, `JwtAuthFilter.java`, and `AuthenticatedUser.j
 - **Session policy:** `STATELESS` (`SessionCreationPolicy.STATELESS`).
 - **CSRF:** Disabled.
 - **CORS:** Allows origins from `app.cors-origin` (split on `,`), methods `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `OPTIONS`, and all headers (`*`). Applies to `/**`.
-- **Route authorization:**
+- **Route authorization (deny-by-default):**
+  - `GET`: `/api/v1/health`, `/api/v1/facilities`, `/api/v1/facilities/*`, `/api/v1/facilities/*/services`, `/api/v1/specialties`, `/api/v1/procedures`, `/api/v1/doctors` → `permitAll()`.
+  - `POST`: `/api/v1/compare` → `permitAll()`.
   - `/api/v1/admin/**` → `hasRole("ADMIN")` (requires Spring authority `ROLE_ADMIN`).
-  - All other requests (`.anyRequest()`) → `permitAll()`.
-  - **Public APIs:** `/api/v1/facilities`, `/api/v1/facilities/{id}`, `/api/v1/facilities/{id}/services`, `/api/v1/compare`, `/api/v1/health`, and SpringDoc endpoints (`/swagger-ui.html`, `/v3/api-docs`).
-  - **JWT-protected APIs:** All `/api/v1/admin/**` endpoints (`GET/PUT /api/v1/admin/facility`, `GET/POST /api/v1/admin/services`, `PUT/DELETE /api/v1/admin/services/{id}`, `GET /api/v1/admin/audit`).
+  - All other requests (`.anyRequest()`) → `authenticated()` (including `/api/v1/plans/**`, `/api/v1/reminders/**`, `/swagger-ui.html`, `/v3/api-docs`, and unallowlisted routes/methods).
+  - **JWT-protected APIs:** All `/api/v1/admin/**` endpoints (`GET/PUT /api/v1/admin/facility`, `GET/POST /api/v1/admin/services`, `PUT/DELETE /api/v1/admin/services/{id}`, `GET /api/v1/admin/audit`) and all `/api/v1/plans/**` + `/api/v1/reminders/upcoming` endpoints.
 - **Security error handlers:**
   - Missing/invalid authentication on `/api/v1/admin/**` → `401 Unauthorized`:
     ```json
@@ -84,7 +97,7 @@ Defined in `SecurityConfig.java`, `JwtAuthFilter.java`, and `AuthenticatedUser.j
    - Otherwise: parses `sub` as a `long` and queries `SELECT id, email, role, facility_id FROM users WHERE id = ?`.
 4. **Live database resolution:** `role` and `facility_id` are loaded fresh from PostgreSQL on every request. Any `role` or `facilityId` claims embedded inside the JWT are ignored.
 5. Places `AuthenticatedUser(id, email, role, facilityId)` as the principal with granted authority `ROLE_<role>`.
-6. If the token is invalid, expired, malformed, `sub` is blank/non-numeric (when missing `@`), or no matching row exists in `users`, the filter clears `SecurityContextHolder` and continues the chain (public routes still succeed; `/api/v1/admin/**` responds `401`). Only `JwtException` and `IllegalArgumentException` are caught here; unexpected database errors during `users` lookup propagate outside `@RestControllerAdvice`.
+6. If the token is invalid, expired, malformed, `sub` is blank/non-numeric (when missing `@`), or no matching row exists in `users`, the filter clears `SecurityContextHolder` and continues the chain (public routes still succeed; protected routes respond `401`). If a database failure (`DataAccessException`) occurs during user resolution, the filter clears `SecurityContextHolder`, logs only the exception class name (never tokens, secrets, or SQL details), and responds `503 SERVICE_UNAVAILABLE` with `{ "error": { "code": "SERVICE_UNAVAILABLE", "message": "Authentication service temporarily unavailable" } }`.
 
 ### 3.3 Facility-Level Access & Admin Authorization
 
@@ -97,7 +110,7 @@ Authorization is enforced in **two layers**:
      - `admin.facilityId() != null` (otherwise `403 FORBIDDEN`, `"No facility is assigned to this admin account"`).
    - **No endpoint accepts a target `facilityId` from the admin request body/query/path:** facility updates and service listing/creation always operate on `admin.facilityId()` from the DB `users` record.
    - **Cross-facility protection on service mutations (`PUT`/`DELETE /api/v1/admin/services/{id}`):** After loading the target `service_prices` row, `AdminService` checks `before.facilityId().equals(facilityId)`. If it belongs to another facility, it throws `403 FORBIDDEN` (`"You can only manage services for your own facility"`).
-   - **Audit scoping (`GET /api/v1/admin/audit`):** Returns entries matching `(entity = 'facility' AND entity_id = admin.facilityId()) OR (entity = 'service_price' AND payload->>'facilityId' = String.valueOf(admin.facilityId())) OR user_id = admin.id()`.
+   - **Audit scoping (`GET /api/v1/admin/audit`):** Strictly returns entries matching `(entity = 'facility' AND entity_id = admin.facilityId()) OR (entity = 'service_price' AND payload->>'facilityId' = String.valueOf(admin.facilityId()))`. (The former `OR user_id = admin.id()` clause was removed to prevent cross-facility historical leakage on admin reassignment.)
 
 ---
 
@@ -148,9 +161,16 @@ All handled errors return:
 | `MethodArgumentTypeMismatchException` (e.g., non-numeric `{id}`) | `400 Bad Request` | `VALIDATION_ERROR` | `"<paramName> has an invalid value"` | Parameter name |
 | `MissingServletRequestParameterException` | `400 Bad Request` | `VALIDATION_ERROR` | `"<paramName> is required"` | Parameter name |
 | `HttpMessageNotReadableException` (invalid JSON body) | `400 Bad Request` | `VALIDATION_ERROR` | `"Malformed request body"` | Omitted |
-| Unauthenticated `/api/v1/admin/**` (`SecurityConfig`) | `401 Unauthorized` | `UNAUTHORIZED` | `"Authentication required"` | Omitted |
+| `ResponseStatusException` | Exception status | Mapped (`VALIDATION_ERROR` / `UNAUTHORIZED` / `FORBIDDEN` / `NOT_FOUND` / `CONFLICT` / status name) | Exception reason or HTTP reason phrase | Omitted |
+| `HttpRequestMethodNotSupportedException` | `405 Method Not Allowed` | `METHOD_NOT_ALLOWED` | `"HTTP method not supported for this endpoint"` | Omitted |
+| `HttpMediaTypeNotSupportedException` | `415 Unsupported Media Type` | `UNSUPPORTED_MEDIA_TYPE` | `"Unsupported content type"` | Omitted |
+| `NoResourceFoundException` | `404 Not Found` | `NOT_FOUND` | `"Resource not found"` | Omitted |
+| `DataIntegrityViolationException` | `409 Conflict` | `CONFLICT` | `"Request conflicts with existing data"` | Omitted |
+| `DataAccessException` | `503 Service Unavailable` | `SERVICE_UNAVAILABLE` | `"Service temporarily unavailable. Please try again."` | Omitted |
+| Unauthenticated protected request (`SecurityConfig`) | `401 Unauthorized` | `UNAUTHORIZED` | `"Authentication required"` | Omitted |
 | Wrong role on `/api/v1/admin/**` (`SecurityConfig`) | `403 Forbidden` | `FORBIDDEN` | `"Admin access required"` | Omitted |
-| Any other uncaught `Exception` | `500 Internal Server Error` | `INTERNAL` | `"Something went wrong. Please try again."` | Omitted |
+| DB failure in `JwtAuthFilter` | `503 Service Unavailable` | `SERVICE_UNAVAILABLE` | `"Authentication service temporarily unavailable"` | Omitted |
+| Any other uncaught `Exception` (logged server-side) | `500 Internal Server Error` | `INTERNAL` | `"Something went wrong. Please try again."` | Omitted |
 
 > **Note:** Spring MVC exceptions not explicitly listed above (such as `HttpRequestMethodNotSupportedException` for wrong HTTP method or `NoResourceFoundException` for unknown path) fall through to `@ExceptionHandler(Exception.class)` and return `500 INTERNAL`.
 
@@ -886,7 +906,7 @@ Example response (`200 OK`):
 | `type` | `String` | Yes (`@NotBlank`) | Trimmed, uppercased; must be one of `HOSPITAL`, `CLINIC`, `DIAGNOSTIC`. |
 | `category` | `String` | Yes (`@NotBlank`) | Trimmed, uppercased; must be one of `GOVT`, `TRUST`, `PRIVATE_STANDARD`, `PRIVATE_PREMIUM`. |
 | `city` | `String` | Yes (`@NotBlank`) | Trimmed; max 60 characters (`@Size(max = 60)`). |
-| `address` | `String` | No | Trimmed; blank values are stored as `null`. No `@Size` limit on DTO (`TEXT` column). |
+| `address` | `String` | No | Trimmed; blank values are stored as `null`. Max 500 characters (`@Size(max = 500)`). |
 | `lat` | `Double` | Yes (`@NotNull`) | Finite, non-NaN, `-90 ≤ lat ≤ 90`. |
 | `lng` | `Double` | Yes (`@NotNull`) | Finite, non-NaN, `-180 ≤ lng ≤ 180`. |
 | `pmjayEmpanelled` | `Boolean` | Yes (`@NotNull`) | Non-null boolean. |
@@ -928,7 +948,7 @@ Returns updated `AdminFacilityResponse`.
 
 #### `GET /api/v1/admin/audit`
 
-- **Purpose:** Retrieve recent tamper-evident, SHA-256 hash-chained audit entries scoped to the authenticated admin's facility (or performed by that admin user), and optionally verify the cryptographic integrity of the entire audit chain.
+- **Purpose:** Retrieve recent tamper-evident, SHA-256 hash-chained audit entries strictly scoped to the authenticated admin's currently assigned facility, and optionally verify the cryptographic integrity of the entire audit chain in bounded batches.
 - **Authentication:** `Authorization: Bearer <jwt>`
 - **Role:** `ADMIN` (`ROLE_ADMIN`)
 - **Facility scope:** Admin's `users.facility_id` must be non-null.
@@ -936,9 +956,8 @@ Returns updated `AdminFacilityResponse`.
     ```sql
     (al.entity = 'facility' AND al.entity_id = :facilityId)
     OR (al.entity = 'service_price' AND al.payload->>'facilityId' = :facilityIdAsString)
-    OR al.user_id = :adminUserId
     ```
-  - **Global chain verification:** When `verify=true`, `AuditService#verifyChain` reads and validates the **entire `audit_log` table** ordered by `id ASC` (because the hash chain links all admin edits globally across facilities).
+  - **Global chain verification:** When `verify=true`, `AuditService#verifyChain` validates the entire `audit_log` chain in bounded keyset-paginated batches (default batch size `500`, `WHERE al.id > ? ORDER BY al.id ASC LIMIT ?`) so memory usage stays constant regardless of table size.
 - **Pagination / Sorting / Filtering:** No pagination or filter parameters. Fixed `ORDER BY al.id DESC LIMIT 200`.
 
 ##### Query Parameters
@@ -1023,6 +1042,60 @@ Example response (`200 OK`, `GET /api/v1/admin/audit?verify=true`):
 | `400` | `VALIDATION_ERROR` | Non-boolean `verify` parameter (`field: "verify"`) |
 | `401` | `UNAUTHORIZED` | Missing/invalid JWT or user not found |
 | `403` | `FORBIDDEN` | Non-`ADMIN` role or `facility_id = null` |
+
+---
+
+### Area 8: Public Catalog (`/specialties`, `/procedures`)
+
+#### `GET /api/v1/specialties`
+
+- **Purpose:** Return all specialties from the database ordered by `code ASC`.
+- **Authentication:** None (public).
+- **Success Response (`200 OK`):** JSON array of `{ code, nameEn, nameHi }` (`[]` when empty).
+
+#### `GET /api/v1/procedures?specialty=&q=`
+
+- **Purpose:** Search and filter procedures from the database ordered by `p.code ASC`.
+- **Authentication:** None (public).
+- **Query Parameters:**
+  - `specialty` (optional, max 40 chars): Trimmed and uppercased (`Locale.ROOT`), case-insensitive exact match on `specialties.code`.
+  - `q` (optional, max 100 chars): Trimmed, escaped parameterized `LIKE` search (`ESCAPE '\'`) across `p.code`, `p.name_en`, and `p.name_hi`.
+- **Success Response (`200 OK`):** JSON array of `{ code, nameEn, nameHi, specialty, type, typicalStayDays }`.
+- **Error Responses:** `400 VALIDATION_ERROR` when `specialty` (> 40 chars) or `q` (> 100 chars) exceeds max length.
+
+---
+
+### Area 9: Doctors (Merged via PR #5)
+
+#### `GET /api/v1/doctors?specialty=&facilityId=&lat=&lng=`
+
+- **Purpose:** Return doctors matching optional specialty and facility filters; computes Haversine `distanceKm` and sorts nearest-first when `lat` and `lng` are both supplied.
+- **Authentication:** None (public; explicitly allowlisted in `SecurityConfig`).
+- **Controller:** `com.neuralknights.parakh.doctor.DoctorController#getDoctors`.
+- **Query Parameters:**
+  - `specialty` (optional): Case-insensitive exact match on `specialties.code`.
+  - `facilityId` (optional, `Long`): Exact match on `doctors.facility_id`.
+  - `lat`, `lng` (optional pair): Must be provided together; `lat ∈ [-90, 90]`, `lng ∈ [-180, 180]`.
+- **Success Response (`200 OK`):** `{ "items": [{ id, name, specialty, qualification, facilityId, facilityName, distanceKm, opdDays, opdTime, consultFee, languages, synthetic }] }`.
+- **Error Responses:** `400 VALIDATION_ERROR` for partial, `NaN`/`Infinity`, or out-of-range coordinates (translated via `GlobalExceptionHandler` from `ResponseStatusException`). Specialty filtering normalizes with `Locale.ROOT`; distance calculations reuse `GeoUtils.distanceKm(...)`.
+
+---
+
+### Area 10: Care Plans & Reminders (Merged via PR #5)
+
+All routes under `/api/v1/plans/**` and `/api/v1/reminders/upcoming` require a valid JWT (`authenticated()`) and strictly scope database access to `user.id()` from the Spring Security context (`PlanController`, `PlanResourceController`).
+
+- `POST /api/v1/plans` — Create a care plan (`201 Created`).
+- `GET /api/v1/plans` — List the authenticated user's plans with aggregated `spent`.
+- `GET /api/v1/plans/{id}` — Retrieve a single owned plan with `items`, `expenses`, and `reminders` (`404` if missing or owned by another user).
+- `PATCH /api/v1/plans/{id}` — Update owned plan `title` / `budget`.
+- `DELETE /api/v1/plans/{id}` — Delete owned plan (`204 No Content`).
+- `POST /api/v1/plans/{id}/items`, `PATCH /api/v1/plans/{id}/items/{itemId}`, `DELETE /api/v1/plans/{id}/items/{itemId}` — Manage checklist items on an owned plan.
+- `POST /api/v1/plans/{id}/expenses`, `DELETE /api/v1/plans/{id}/expenses/{expenseId}` — Manage expenses (`TREATMENT`, `MEDICINE`, `TEST`, `TRAVEL`, `STAY`, `OTHER`).
+- `POST /api/v1/plans/{id}/reminders`, `PATCH /api/v1/plans/{id}/reminders/{reminderId}`, `DELETE /api/v1/plans/{id}/reminders/{reminderId}` — Manage reminders on an owned plan.
+- `GET /api/v1/reminders/upcoming` — Return up to 5 undone reminders across the authenticated user's plans ordered by `remind_at ASC`.
+
+> **Error & validation behavior:** All `400` and `404` responses use the standard `{ "error": { "code", "message", "field"? } }` envelope via `ApiException` and `GlobalExceptionHandler`. Invalid `Long` (`estimateId`, `budget`, `amount`), `LocalDate` (`dueDate`, `spentOn`), `OffsetDateTime` (`remindAt`), `Boolean` (`done`), or blank/non-string values return `400 VALIDATION_ERROR` (never `500`). Expense `category` values are trimmed and uppercased using `Locale.ROOT`.
 
 ---
 

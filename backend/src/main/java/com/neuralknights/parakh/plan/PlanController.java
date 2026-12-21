@@ -1,15 +1,14 @@
 
 package com.neuralknights.parakh.plan;
 
-import java.util.HashMap;
+import com.neuralknights.parakh.common.ApiException;
+import com.neuralknights.parakh.common.AuthenticatedUser;
 import java.util.List;
 import java.util.Map;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import com.neuralknights.parakh.common.AuthenticatedUser;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -27,25 +26,10 @@ public class PlanController {
             @AuthenticationPrincipal AuthenticatedUser user,
             @RequestBody Map<String, Object> body) {
 
-        String title = null;
-        if (body.containsKey("title")) {
-            Object suppliedTitle = body.get("title");
-            if (!(suppliedTitle instanceof String) || ((String) suppliedTitle).isBlank()) {
-                return ResponseEntity.badRequest()
-                        .body(Map.of("error", "Title cannot be blank"));
-            }
-            title = ((String) suppliedTitle).trim();
-        }
-        if (title == null || title.isBlank()) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Title is required"));
-        }
-
-        Long estimateId = body.get("estimateId") == null
-                ? null : ((Number) body.get("estimateId")).longValue();
-
-        Long budget = body.get("budget") == null
-                ? null : ((Number) body.get("budget")).longValue();
+        Map<String, Object> input = PlanInputParser.requireBody(body);
+        String title = PlanInputParser.requireNonBlankString(input, "title");
+        Long estimateId = PlanInputParser.optionalLong(input, "estimateId");
+        Long budget = PlanInputParser.optionalLong(input, "budget");
 
         Long id = jdbc.queryForObject("""
                 INSERT INTO plans (user_id, title, estimate_id, budget_inr)
@@ -79,7 +63,7 @@ public class PlanController {
             @AuthenticationPrincipal AuthenticatedUser user) {
 
         if (!planExists(id, user.id())) {
-            return ResponseEntity.notFound().build();
+            throw planNotFound();
         }
 
         return ResponseEntity.ok(getPlan(id, user.id()));
@@ -92,20 +76,12 @@ public class PlanController {
             @RequestBody Map<String, Object> body) {
 
         if (!planExists(id, user.id())) {
-            return ResponseEntity.notFound().build();
+            throw planNotFound();
         }
 
-        String title = null;
-        if (body.containsKey("title")) {
-            Object suppliedTitle = body.get("title");
-            if (!(suppliedTitle instanceof String) || ((String) suppliedTitle).isBlank()) {
-                return ResponseEntity.badRequest()
-                        .body(Map.of("error", "Title cannot be blank"));
-            }
-            title = ((String) suppliedTitle).trim();
-        }
-        Long budget = body.get("budget") == null
-                ? null : ((Number) body.get("budget")).longValue();
+        Map<String, Object> input = PlanInputParser.requireBody(body);
+        String title = PlanInputParser.optionalNonBlankStringWhenPresent(input, "title");
+        Long budget = PlanInputParser.optionalLong(input, "budget");
 
         jdbc.update("""
                 UPDATE plans
@@ -127,10 +103,14 @@ public class PlanController {
                 id, user.id());
 
         if (deleted == 0) {
-            return ResponseEntity.notFound().build();
+            throw planNotFound();
         }
 
         return ResponseEntity.noContent().build();
+    }
+
+    private static ApiException planNotFound() {
+        return new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND", "Plan not found", "id");
     }
 
     private boolean planExists(Long id, Long userId) {
