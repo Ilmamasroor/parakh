@@ -22,6 +22,12 @@ export default function Estimate() {
   const lang = useLang()
   const [params] = useSearchParams()
   const specialty = params.get('specialty')
+  // From the Facility page's "Estimate cost here": use that hospital's own price rows.
+  const facilityId = Number(params.get('facilityId')) || null
+  const facility = useQuery({
+    queryKey: ['facility', facilityId], enabled: facilityId != null,
+    queryFn: () => api<{ name: string }>(`/facilities/${facilityId}`),
+  })
 
   const procs = useQuery({ queryKey: ['procedures'], queryFn: () => api<Procedure[]>('/procedures') })
   const list = useMemo(() => {
@@ -42,7 +48,7 @@ export default function Estimate() {
     mutationFn: () => api<EstimateT>('/estimates', {
       method: 'POST',
       body: {
-        procedureCode: code, city, hospitalCategory: category,
+        procedureCode: code, city, facilityId, hospitalCategory: category,
         roomCategory: isProcedure ? room : 'NA',
         stayDays: stayDays === '' ? undefined : Number(stayDays),
       },
@@ -55,6 +61,11 @@ export default function Estimate() {
   return (
     <div className="space-y-6">
       <PageTitle title={t('patient.est.title')} subtitle={t('patient.est.subtitle')} />
+      {facilityId != null && facility.data && (
+        <p className="-mt-2 flex items-center gap-2 rounded-2xl bg-primary/5 px-4 py-3 text-[15px] text-primary">
+          <Icon name="pin" className="h-4 w-4 flex-none" />{t('patient.est.atFacility', { name: facility.data.name })}
+        </p>
+      )}
 
       <form onSubmit={onSubmit} className="space-y-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
         {procs.isError ? <ErrorState onRetry={() => procs.refetch()} /> : (

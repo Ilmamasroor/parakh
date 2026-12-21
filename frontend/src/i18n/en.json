@@ -228,7 +228,8 @@
       "planTitle": "Make my plan",
       "planText": "We will build your steps, budget and reminders from this estimate.",
       "startDate": "First visit on",
-      "makePlan": "Make my plan"
+      "makePlan": "Make my plan",
+      "atFacility": "Prices from {{name}}"
     },
     "category": {
       "GOVT": "Government",
