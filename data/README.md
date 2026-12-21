@@ -1,4 +1,4 @@
-﻿# Parakh Data
+# Parakh Data
 
 Owner: Zuha
 
@@ -24,7 +24,7 @@ All generated demo records are synthetic unless explicitly stated otherwise.
 - Facilities: OpenStreetMap data exported using Overpass Turbo.
 - Facility IDs: Converted to sequential numeric IDs to match the database BIGINT identifiers. Related doctor and service-price records use these IDs.
 - Facility categories: Assigned using facility-name-based rules for demo purposes. These classifications are preliminary and not independently verified.
-- PM-JAY: Some facilities have a synthetic PM-JAY flag for demo testing. These flags do not represent verified government empanelment.
+- PM-JAY: All 446 facility flags are false because no facility-level government empanelment has been verified. False means not verified, not confirmed non-empanelment.
 - Doctors: Fully synthetic names, qualifications, OPD schedules and consultation fees. Not real doctor listings.
 - Doctor specialties: Assigned using the specialty codes defined in specialties.csv. Multiple facility specialties are separated by semicolons.
 - Procedures and specialties: Project shared codes.
@@ -58,7 +58,7 @@ Random price variation: approximately ±15%.
 ## Important facility limitations
 
 Facility categories are preliminary name-based demo classifications and require verification.
-PM-JAY flags are synthetic placeholders and must not be interpreted as actual empanelment or non-empanelment.
+All PM-JAY flags are false pending official verification. Do not interpret false as confirmed non-empanelment.
 Emergency availability flags are preliminary placeholders and require verification before real-world use.
 
 ## Generation scripts
